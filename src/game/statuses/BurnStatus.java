@@ -9,11 +9,11 @@ import edu.monash.fit2099.engine.capabilities.Status;
 import edu.monash.fit2099.engine.positions.Location;
 
 /**
- * A class representing Burning
+ * A class representing BurnStatus
  * @author Lee Zhe Qi
  * @version 1.0.0
  */
-public class Burning implements Status {
+public class BurnStatus implements Status {
 
     /**
      * The remaining duration that the burn lasts for
@@ -26,10 +26,10 @@ public class Burning implements Status {
     private final Flammable flammable;
 
     /**
-     * Constructor for the Burning class
+     * Constructor for the BurnStatus class
      * @param flammable the flammable that is burning
      */
-    public Burning(Flammable flammable) {
+    public BurnStatus(Flammable flammable) {
         this.flammable = flammable;
     }
 

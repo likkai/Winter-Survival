@@ -61,7 +61,7 @@ public class TeleportAction extends Action {
             // Teleport to random location in the map if fail
             Location randomLocation = getRandomDestination(actor,map);
             if (randomLocation != null) {
-                Action action = new MoveActorAction(getRandomDestination(actor, map), "to " + randomLocation);
+                Action action = new MoveActorAction(randomLocation, "to " + randomLocation);
                 return returnString + "\nFailed! " + actor +" now teleports to a random location! \n"+ action.execute(actor, map);
             } else {
                 // Do nothing if current map has no available locations

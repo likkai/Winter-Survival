@@ -23,7 +23,10 @@ public class TeleDoor extends Item implements Teleportable {
      */
     private final List<Location> destinations;
 
-
+    /**
+     * The radius of the burning tiles
+     */
+    private final static int RADIUS = 1;
 
     /**
      * Constructor for the TeleDoor class
@@ -71,7 +74,7 @@ public class TeleDoor extends Item implements Teleportable {
      * @param destination the location that will have all of their surrounding locations burnt
      */
     private void setSurroundingsOnFire(Location destination) {
-        for (Location location: destination.getNearbyLocations(1)){
+        for (Location location: destination.getNearbyLocations(RADIUS)){
             location.setGround(new Fire());
         }
     }

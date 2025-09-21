@@ -32,6 +32,11 @@ public class TeleportationCircle extends Item implements Teleportable {
     private static final Random random = new Random();
 
     /**
+     * The radius of the burning tiles
+     */
+    private final static int RADIUS = 1;
+
+    /**
      * Constructor for the TeleportationCircle class
      * @param name the name of the teleportation circle
      * @param destinations the list of locations to teleport to
@@ -76,7 +81,7 @@ public class TeleportationCircle extends Item implements Teleportable {
      * @param origin the location that will have one of their random surrounding location burnt
      */
     private void setRandomSurroundingOnFire(Location origin) {
-        List<Location> locations = origin.getNearbyLocations(1);
+        List<Location> locations = origin.getNearbyLocations(RADIUS);
         Location location = locations.get(random.nextInt(locations.size()));
         location.setGround(new Fire());
     }

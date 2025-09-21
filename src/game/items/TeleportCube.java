@@ -9,7 +9,6 @@ import edu.monash.fit2099.engine.items.Item;
 import edu.monash.fit2099.engine.positions.GameMap;
 import edu.monash.fit2099.engine.positions.Location;
 import game.actionables.Teleportable;
-import game.actions.TeleportAction;
 
 import java.util.Random;
 
@@ -31,9 +30,14 @@ public class TeleportCube extends Item implements Teleportable {
     private final Location destination;
 
     /**
-     * The % chance of a successful teleport out of 100%
+     * The % chance of a successful teleport
      */
     private static final int SUCCESS_CHANCE = 50;
+
+    /**
+     * The total % chance of a teleport
+     */
+    private static final int TOTAL_CHANCE = 100;
 
     /**
      * Constructor for the TeleportCube class
@@ -56,9 +60,7 @@ public class TeleportCube extends Item implements Teleportable {
     @Override
     public ActionList allowableActions(Actor owner, GameMap map) {
         ActionList actionsList = new ActionList();
-        if (destination.canActorEnter(owner)) {
-            actionsList.add(new TeleportAction(destination, destination.toString(), this));
-        }
+        actionsList.add(Teleportable.generateTeleportAction(destination,owner,this));
         return actionsList;
     }
 
@@ -68,7 +70,7 @@ public class TeleportCube extends Item implements Teleportable {
      */
     @Override
     public boolean generateTeleportOutcome() {
-        double successfulRoll = random.nextDouble(100);
+        double successfulRoll = random.nextDouble(TOTAL_CHANCE);
         return successfulRoll >= SUCCESS_CHANCE;
     }
 

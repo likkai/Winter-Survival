@@ -4,7 +4,6 @@
 package game.positions;
 
 import game.statuses.BurnStatus;
-import game.actionables.Flammable;
 
 import edu.monash.fit2099.engine.positions.Ground;
 import edu.monash.fit2099.engine.positions.Location;
@@ -43,10 +42,7 @@ public class Fire extends Ground {
 
         if (age < LIFESPAN) {
             if (location.containsAnActor()) {
-                Flammable flammable = location.getActorAs(Flammable.class);
-                if (flammable != null) {
-                    location.getActor().addStatus(new BurnStatus(flammable));
-                }
+                location.getActor().addStatus(new BurnStatus());
             }
 
         } else {

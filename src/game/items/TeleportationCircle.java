@@ -9,7 +9,6 @@ import edu.monash.fit2099.engine.items.Item;
 import edu.monash.fit2099.engine.positions.GameMap;
 import edu.monash.fit2099.engine.positions.Location;
 import game.actionables.Teleportable;
-import game.actions.TeleportAction;
 import game.positions.Fire;
 
 import java.util.List;
@@ -54,9 +53,7 @@ public class TeleportationCircle extends Item implements Teleportable {
         ActionList actionsList = new ActionList();
 
         for (Location destination : destinations) {
-            if (destination.canActorEnter(actor)) {
-                actionsList.add(new TeleportAction(destination, destination.toString(), this));
-            }
+            actionsList.add(Teleportable.generateTeleportAction(destination,actor,this));
         }
         return actionsList;
     }

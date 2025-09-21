@@ -6,13 +6,12 @@ import edu.monash.fit2099.engine.actors.Actor;
 import edu.monash.fit2099.engine.displays.Display;
 import edu.monash.fit2099.engine.positions.GameMap;
 import edu.monash.fit2099.engine.displays.Menu;
-import game.actionables.Flammable;
 
 /**
  * Class representing the Player.
  * @author Adrian Kristanto
  */
-public class Player extends Actor implements Flammable {
+public class Player extends Actor {
     /**
      * Constructor.
      *
@@ -34,14 +33,5 @@ public class Player extends Actor implements Flammable {
         // return/print the console menu
         Menu menu = new Menu(actions);
         return menu.showMenu(this, display);
-    }
-
-    /**
-     * A method that represents the player burning
-     * @param damage the damage done to the player per tick
-     */
-    @Override
-    public void burn(int damage) {
-        this.hurt(damage);
     }
 }

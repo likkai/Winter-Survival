@@ -3,9 +3,11 @@
  */
 package game.actionables;
 
+import edu.monash.fit2099.engine.actions.ActionList;
 import edu.monash.fit2099.engine.actors.Actor;
 import edu.monash.fit2099.engine.positions.GameMap;
 import edu.monash.fit2099.engine.positions.Location;
+import game.actions.TeleportAction;
 
 /**
  * Interface representing a teleportable
@@ -30,5 +32,20 @@ public interface Teleportable {
      */
     default boolean generateTeleportOutcome(){
         return true;
+    }
+
+    /**
+     * A static method to generate a TeleportAction for the Teleportable
+     * @param destination the destination of the teleportation
+     * @param actor the actor that is being teleported
+     * @param teleportable the teleportable that is used to teleport
+     * @return an ActionList of TeleportAction
+     */
+    static ActionList generateTeleportAction(Location destination,Actor actor,Teleportable teleportable){
+        ActionList actionsList = new ActionList();
+        if (destination.canActorEnter(actor)) {
+            actionsList.add(new TeleportAction(destination, destination.toString(), teleportable));
+        }
+        return actionsList;
     }
 }

@@ -1,0 +1,49 @@
+package game.fruits;
+
+import edu.monash.fit2099.engine.actions.ActionList;
+import edu.monash.fit2099.engine.actors.Actor;
+import edu.monash.fit2099.engine.actors.attributes.ActorAttributeOperation;
+import edu.monash.fit2099.engine.actors.attributes.BaseAttributes;
+import edu.monash.fit2099.engine.positions.GameMap;
+import game.actions.EatAction;
+
+/**
+ * <h1>YewBerry</h1>
+ * YewBerry class to represent a YewBerry
+ * @author Lim Kian Bong
+ * @version 1.0.0
+ * */
+public class YewBerry extends Fruit{
+
+    /**
+     * Constructor for this class
+     */
+    public YewBerry() {
+        super("Yew Berry",'x', true);
+    }
+
+    /**
+     * Method to show the yewberry has been eaten by the edible
+     * @param actor the actor that owns the edible
+     * @return A string showing that the actor died after eating this yewberry
+     */
+    @Override
+    public String ateBy(Actor actor) {
+        actor.modifyAttribute(BaseAttributes.HEALTH,ActorAttributeOperation.UPDATE,0);
+        actor.removeItemFromInventory(this);
+        return actor + " ate this " + this + " and died of food poisoning";
+    }
+
+    /**
+     * Method to return a list of actions that the owner can perform on the YewBerry
+     * @param owner the actor that owns the item
+     * @param map the map where the actor is performing the action on
+     * @return A list of actions that the owner can perform on the YewBerry
+     */
+    @Override
+    public ActionList allowableActions(Actor owner, GameMap map) {
+        ActionList actionsList = new ActionList();
+        actionsList.add(new EatAction(this));
+        return actionsList;
+    }
+}

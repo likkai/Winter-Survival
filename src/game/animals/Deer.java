@@ -1,0 +1,74 @@
+package game.animals;
+
+import edu.monash.fit2099.engine.actions.ActionList;
+import edu.monash.fit2099.engine.actors.Actor;
+import edu.monash.fit2099.engine.items.Item;
+import edu.monash.fit2099.engine.positions.GameMap;
+import game.Abilities;
+import game.actions.TameAction;
+import game.behaviours.AttackBehaviour;
+import game.behaviours.CollectFruitBehaviour;
+import game.behaviours.FollowBehaviour;
+import game.capabilities.Tameable;
+import game.status.TamedStatus;
+
+/**
+ * <h1>Deer</h1>
+ * Deer class to represent a deer
+ *
+ * @author Lim Kian Bong
+ * @version 1.0.0
+ */
+public class Deer extends Animal implements Tameable {
+
+
+    /**
+     * The constructor of the Deer class.
+     *
+     * @param name        the name of the Deer
+     * @param displayChar the character that will represent the Deer in the
+     *                    display
+     * @param hitPoints   the Deer's starting hit points
+     */
+    public Deer(String name, char displayChar, int hitPoints) {
+        super(name, displayChar, hitPoints);
+    }
+
+    /**
+     * Method to shows the list of actions that the otherActor can perform
+     * @param otherActor the Actor that might be performing attack
+     * @param direction  String representing the direction of the other Actor
+     * @param map        current GameMap
+     * @return A list of actions that the otherActor can perform
+     */
+    @Override
+    public ActionList allowableActions(Actor otherActor, String direction, GameMap map) {
+        ActionList actions = super.allowableActions(otherActor, direction, map);
+        if (otherActor.hasAbility(Abilities.CAN_TAME) && !this.hasStatus(TamedStatus.class)) {
+            for (Item item : otherActor.getItemInventory()) {
+                if (item.hasAbility(Abilities.CAN_TAME)) {
+
+                    actions.add(new TameAction(this, item));
+                }
+            }
+        }
+        return actions;
+    }
+
+    /**
+     * Method to show that the deer is tamed by the actor using an item
+     * @param actor The actor that is taming the deer
+     * @param item The item that is used to tame the deer
+     * @return A string showing that the deer has been tamed by the actor using an item
+     */
+    @Override
+    public String tamedBy(Actor actor, Item item) {
+        this.addStatus(new TamedStatus());
+        actor.removeItemFromInventory(item);
+        this.removeBehaviour(AttackBehaviour.PRIORITY);
+        this.addBehaviour(FollowBehaviour.PRIORITY,new FollowBehaviour(actor));
+        this.addBehaviour(CollectFruitBehaviour.PRIORITY,new CollectFruitBehaviour(actor));
+        return this + " has been tamed by the " + actor + " using " + item;
+    }
+
+}

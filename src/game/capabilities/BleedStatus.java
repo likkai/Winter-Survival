@@ -5,12 +5,12 @@ import edu.monash.fit2099.engine.actors.Actor;
 import edu.monash.fit2099.engine.capabilities.Status;
 import edu.monash.fit2099.engine.positions.Location;
 
-public class Burning implements Status {
+public class BleedStatus implements Status {
 
     private int duration;
     private final int damage;
 
-    public Burning(int duration, int damage) {
+    public BleedStatus(int duration, int damage) {
         this.duration = duration;
         this.damage = damage;
     }

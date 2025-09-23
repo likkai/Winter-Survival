@@ -23,13 +23,15 @@ public class Fire extends Ground {
     /**
      * The maximum duration that a fire can last
      */
-    private final static int LIFESPAN = 3;
+    private final int lifeSpan;
 
     /**
      * Constructor for the Fire class
+     * @param lifeSpan the maximum duration that a fire can last
      */
-    public Fire() {
+    public Fire(int lifeSpan) {
         super('^', "Fire");
+        this.lifeSpan = lifeSpan;
     }
 
     /**
@@ -40,7 +42,7 @@ public class Fire extends Ground {
     @Override
     public void tick(Location location) {
 
-        if (age < LIFESPAN) {
+        if (age < lifeSpan) {
             if (location.containsAnActor()) {
                 location.getActor().addStatus(new BurnStatus(5,5));
             }

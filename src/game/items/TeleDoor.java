@@ -75,7 +75,7 @@ public class TeleDoor extends Item implements Teleportable {
      */
     private void setSurroundingsOnFire(Location destination) {
         for (Location location: destination.getNearbyLocations(RADIUS)){
-            location.setGround(new Fire());
+            location.setGround(new Fire(3));
         }
     }
 }

@@ -83,7 +83,7 @@ public class TeleportationCircle extends Item implements Teleportable {
     private void setRandomSurroundingOnFire(Location origin) {
         List<Location> locations = origin.getNearbyLocations(RADIUS);
         Location location = locations.get(random.nextInt(locations.size()));
-        location.setGround(new Fire());
+        location.setGround(new Fire(3));
     }
 }
 

@@ -1,0 +1,21 @@
+package game.capabilities;
+
+
+import edu.monash.fit2099.engine.positions.Location;
+import game.fruits.Fruit;
+
+/**
+ * <h1>FruitBearable</h1>
+ * Fruit Bearable interface to represent a FruitBearable
+ * @author Lim Kian Bong
+ * @version 1.0.0
+ * */
+public interface FruitBearable {
+
+    /**
+     * Method to show that a fruit has been drop by this fruitbearable to a location
+     * @param location The location that the fruit will drop at
+     * @param fruit The fruit to be dropped
+     */
+    void dropFruitBy(Location location, Fruit fruit);
+}

@@ -5,4 +5,12 @@ package game;
  * Example #1: if the player can jump over walls, you can attach Abilities.WALL_JUMP to the Player class
  */
 public enum Abilities {
+    /**
+     * Ability to show this actor can attack
+     */
+    CAN_ATTACK,
+    /**
+     * Ability to show this actor can tame
+     */
+    CAN_TAME
 }

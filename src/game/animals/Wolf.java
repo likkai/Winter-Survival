@@ -1,0 +1,77 @@
+package game.animals;
+
+import edu.monash.fit2099.engine.actions.ActionList;
+import edu.monash.fit2099.engine.actors.Actor;
+import edu.monash.fit2099.engine.items.Item;
+import edu.monash.fit2099.engine.positions.GameMap;
+import game.Abilities;
+import game.actions.TameAction;
+import game.behaviours.AttackBehaviour;
+import game.behaviours.FollowBehaviour;
+import game.behaviours.ProtectBehaviour;
+import game.capabilities.Tameable;
+import game.status.TamedStatus;
+import game.weapons.Fangs;
+
+/**
+ * <h1>Wolf</h1>
+ * Wolf class to represent a wolf
+ *
+ * @author Lim Kian Bong
+ * @version 1.0.0
+ */
+public class Wolf extends  Animal implements Tameable {
+
+
+    /**
+     * The constructor of the Wolf class.
+     *
+     * @param name        the name of the Wolf
+     * @param displayChar the character that will represent the Wolf in the
+     *                    display
+     * @param hitPoints   the Wolf's starting hit points
+     */
+    public Wolf(String name, char displayChar, int hitPoints) {
+        super(name, displayChar, hitPoints);
+        setIntrinsicWeapon(new Fangs());
+        this.addBehaviour(AttackBehaviour.PRIORITY,new AttackBehaviour());
+    }
+
+    /**
+     * Method to shows the list of actions that the otherActor can perform
+     * @param otherActor the Actor that might be performing attack
+     * @param direction  String representing the direction of the other Actor
+     * @param map        current GameMap
+     * @return A list of actions that the otherActor can perform
+     */
+    @Override
+    public ActionList allowableActions(Actor otherActor, String direction, GameMap map) {
+        ActionList actions = super.allowableActions(otherActor, direction, map);
+        if (otherActor.hasAbility(Abilities.CAN_TAME) && !this.hasStatus(TamedStatus.class)) {
+            for (Item item : otherActor.getItemInventory()) {
+                if (item.hasAbility(Abilities.CAN_TAME)) {
+
+                    actions.add(new TameAction(this, item));
+                }
+            }
+        }
+
+        return actions;
+    }
+
+    /**
+     * Method to show that the wolf is tamed by the actor using an item
+     * @param actor The actor that is taming the wolf
+     * @param item The item that is used to tame the wolf
+     * @return A string showing that the wolf has been tamed by the actor using an item
+     */
+    @Override
+    public String tamedBy(Actor actor, Item item) {
+        this.addStatus(new TamedStatus());
+        actor.removeItemFromInventory(item);
+        this.removeBehaviour(AttackBehaviour.PRIORITY);
+        this.addBehaviour(FollowBehaviour.PRIORITY,new FollowBehaviour(actor));
+        this.addBehaviour(ProtectBehaviour.PRIORITY,new ProtectBehaviour(actor));
+        return this + " has been tamed by the " + actor  + " using " + item;
+    }
+}

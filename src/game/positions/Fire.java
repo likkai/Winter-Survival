@@ -42,7 +42,7 @@ public class Fire extends Ground {
 
         if (age < LIFESPAN) {
             if (location.containsAnActor()) {
-                location.getActor().addStatus(new BurnStatus());
+                location.getActor().addStatus(new BurnStatus(5,5));
             }
 
         } else {

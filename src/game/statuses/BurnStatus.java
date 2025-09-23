@@ -18,17 +18,22 @@ public class BurnStatus implements Status {
     /**
      * The amount of damage dealt in one burn tick
      */
-    private final static int BURN_DAMAGE = 5;
+    private final int burnDamage;
 
     /**
      * The remaining duration that the burn lasts for
      */
-    private int duration = 5;
+    private int duration;
 
     /**
      * Constructor for the BurnStatus class
+     * @param burnDamage the amount of damage dealt in one burn tick
+     * @param duration the remaining duration that the burn lasts for
      */
-    public BurnStatus() {}
+    public BurnStatus(int burnDamage, int duration) {
+        this.burnDamage = burnDamage;
+        this.duration = duration;
+    }
 
     /**
      * Called once per tick to update the status of the game entity.
@@ -38,9 +43,10 @@ public class BurnStatus implements Status {
      */
     @Override
     public void tickStatus(GameEntity gameEntity, Location location) {
-        Actor actor = location.getActor();
-        if (actor != null) {
-            actor.hurt(BURN_DAMAGE);
+
+        if (location.containsAnActor()) {
+            Actor actor = location.getActor();
+            actor.hurt(burnDamage);
             duration--;
         }
     }

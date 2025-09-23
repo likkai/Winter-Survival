@@ -1,7 +1,6 @@
 package game.grounds;
 
 import edu.monash.fit2099.engine.positions.Exit;
-import edu.monash.fit2099.engine.positions.Ground;
 import edu.monash.fit2099.engine.positions.Location;
 import game.capabilities.FruitBearable;
 import game.fruits.Apple;
@@ -16,7 +15,7 @@ import java.util.Random;
  * @author Lim Kian Bong
  * @version 1.0.0
  * */
-public class WildAppleTree extends Ground implements FruitBearable {
+public class WildAppleTree extends Tree implements FruitBearable {
 
     /**
      * How many turns have passed

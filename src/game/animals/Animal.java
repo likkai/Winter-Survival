@@ -5,10 +5,13 @@ import edu.monash.fit2099.engine.actions.ActionList;
 import edu.monash.fit2099.engine.actions.DoNothingAction;
 import edu.monash.fit2099.engine.actors.Actor;
 import edu.monash.fit2099.engine.actors.Behaviour;
+import edu.monash.fit2099.engine.actors.attributes.ActorAttributeOperation;
+import edu.monash.fit2099.engine.actors.attributes.BaseAttributes;
 import edu.monash.fit2099.engine.displays.Display;
 import edu.monash.fit2099.engine.positions.GameMap;
 import game.Abilities;
 import game.actions.AttackAction;
+import game.actions.DieAction;
 import game.behaviours.WanderBehaviour;
 import game.status.TamedStatus;
 import java.util.Map;
@@ -69,6 +72,16 @@ public abstract class Animal extends Actor {
      */
     @Override
     public Action playTurn(ActionList actions, Action lastAction, GameMap map, Display display) {
+        // Decrease warmth by 1 each turn
+        this.modifyAttribute(AnimalAttributes.WARMTH_LEVEL, ActorAttributeOperation.DECREASE, 1);
+
+        // Check if the animal is still alive
+        this.attributesCheck();
+        if (!this.isConscious()) {
+            String description = this.unconscious(map);
+            return new DieAction(description);
+        }
+
         for (Behaviour behaviour : behaviours.values()) {
             Action action = behaviour.generateAction(this, map);
             if(action != null)
@@ -92,5 +105,29 @@ public abstract class Animal extends Actor {
             actions.add(new AttackAction(this, direction));
         }
         return actions;
+    }
+
+    /**
+     * Method to change animal health to 0 , if the animal's attributes reaches 0
+     */
+    private void attributesCheck()
+    {
+        for (AnimalAttributes attribute : AnimalAttributes.values()) {
+            if (getAttribute(attribute) == 0) {
+                this.modifyAttribute(BaseAttributes.HEALTH, ActorAttributeOperation.UPDATE, 0);
+            }
+        }
+    }
+
+    /**
+     * Method to describe the animal
+     * @return A string describing the animal and its animal attributes
+     */
+    @Override
+    public String toString() {
+        return super.toString() + " Warmth Level :" + " ("
+                + this.getAttribute(AnimalAttributes.WARMTH_LEVEL) + "/"
+                + this.getMaximumAttribute(AnimalAttributes.WARMTH_LEVEL)
+                + ")";
     }
 }

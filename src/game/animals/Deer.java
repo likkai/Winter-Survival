@@ -2,6 +2,7 @@ package game.animals;
 
 import edu.monash.fit2099.engine.actions.ActionList;
 import edu.monash.fit2099.engine.actors.Actor;
+import edu.monash.fit2099.engine.actors.attributes.BaseActorAttribute;
 import edu.monash.fit2099.engine.items.Item;
 import edu.monash.fit2099.engine.positions.GameMap;
 import game.Abilities;
@@ -32,6 +33,7 @@ public class Deer extends Animal implements Tameable {
      */
     public Deer(String name, char displayChar, int hitPoints) {
         super(name, displayChar, hitPoints);
+        this.addNewStatistic(AnimalAttributes.WARMTH_LEVEL, new BaseActorAttribute(10));
     }
 
     /**

@@ -54,9 +54,9 @@ public class Tundra extends Ground {
 
                 // Different spawn behaviour depending on the map identity
                 if (identity == MapIdentity.FOREST) {
-                    animal = new Bear("Spawned Bear " + chance, 'B', 200+10);
+                    animal = new Bear("Tundra Bear " + chance, 'B', 200+10);
                 } else {
-                    animal = new Wolf("Spawned Wolf " + chance, 'W', 100+10);
+                    animal = new Wolf("Tundra Wolf " + chance, 'e', 100+10);
                 }
 
                 location.addActor(animal);

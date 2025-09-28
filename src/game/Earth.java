@@ -20,6 +20,7 @@ import game.grounds.YewBerryTree;
 import game.maps.IdentifiedMap;
 import game.maps.MapIdentity;
 import game.players.Player;
+import game.positions.Caves;
 import game.positions.Tundra;
 
 import java.util.ArrayList;
@@ -38,6 +39,7 @@ public class Earth extends World {
         groundCreator.registerGround('A', HazelnutTree::new);
         groundCreator.registerGround('Y', YewBerryTree::new);
         groundCreator.registerGround('_', () -> new Tundra("Tundra"));
+        groundCreator.registerGround('C', () -> new Caves("Caves"));
 
         List<String> map = Arrays.asList(
                 "........................................",
@@ -52,19 +54,31 @@ public class Earth extends World {
                 "........................................"
         );
 
+        // Setup Forest map
         GameMap gameMap = new IdentifiedMap("Forest", groundCreator, map, MapIdentity.FOREST);
         this.addGameMap(gameMap);
 
-        Tundra forestTundra = new Tundra("Tundra");
-        forestTundra.setIdentity(MapIdentity.FOREST);
-        gameMap.at(35, 1).setGround(forestTundra);
+        Tundra forestTundra = new Tundra("Forest Tundra");
+        Caves forestCaves = new Caves("Forest Caves");
 
+        forestTundra.setIdentity(MapIdentity.FOREST);
+        forestCaves.setIdentity(MapIdentity.FOREST);
+
+        gameMap.at(35, 1).setGround(forestTundra);
+        gameMap.at(21, 9).setGround(forestCaves);
+
+        // Setup Plains map
         GameMap plains = new IdentifiedMap("Plains", groundCreator, map, MapIdentity.PLAINS);
         this.addGameMap(plains);
 
-        Tundra plainsTundra = new Tundra("Tundra");
+        Tundra plainsTundra = new Tundra("Plains Tundra");
+        Caves plainsCaves = new Caves("Plains Caves");
+
         plainsTundra.setIdentity(MapIdentity.PLAINS);
+        plainsCaves.setIdentity(MapIdentity.PLAINS);
+
         plains.at(25, 6).setGround(plainsTundra);
+        plains.at(8, 2).setGround(plainsCaves);
 
         Player player = new Player("Explorer", 'ඞ', 100);
         this.addPlayer(player, gameMap.at(1, 1));

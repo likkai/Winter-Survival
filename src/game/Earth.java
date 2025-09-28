@@ -17,6 +17,8 @@ import game.grounds.HazelnutTree;
 import game.grounds.Snow;
 import game.grounds.WildAppleTree;
 import game.grounds.YewBerryTree;
+import game.maps.IdentifiedMap;
+import game.maps.MapIdentity;
 import game.players.Player;
 
 import java.util.ArrayList;
@@ -49,10 +51,10 @@ public class Earth extends World {
                 "........................................"
         );
 
-        GameMap gameMap = new GameMap("Forest", groundCreator, map);
+        GameMap gameMap = new IdentifiedMap("Forest", groundCreator, map, MapIdentity.FOREST);
         this.addGameMap(gameMap);
 
-        GameMap plains = new GameMap("Plains", groundCreator, map);
+        GameMap plains = new IdentifiedMap("Plains", groundCreator, map, MapIdentity.PLAINS);
         this.addGameMap(plains);
 
         Player player = new Player("Explorer", 'ඞ', 100);

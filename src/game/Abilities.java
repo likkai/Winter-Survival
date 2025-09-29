@@ -21,4 +21,8 @@ public enum Abilities {
      * Ability to show that this actor is spawned by the meadows
      */
     SPAWNED_BY_MEADOWS,
+    /**
+     * Ability to show that this actor is the player
+     */
+    IS_PLAYER,
 }

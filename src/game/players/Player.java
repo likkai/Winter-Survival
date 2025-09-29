@@ -40,6 +40,7 @@ public class Player extends Actor {
         this.addItemToInventory(bedroll);
         this.addItemToInventory(bottle);
         this.enableAbility(Abilities.CAN_ATTACK);
+        this.enableAbility(Abilities.IS_PLAYER);
     }
 
     /**

@@ -17,4 +17,8 @@ public enum Abilities {
      * Ability to show that this actor is not afraid of coldness
      */
     COLD_RESISTANT,
+    /**
+     * Ability to show that this actor is spawned by the meadows
+     */
+    SPAWNED_BY_MEADOWS,
 }

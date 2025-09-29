@@ -21,6 +21,7 @@ import game.maps.IdentifiedMap;
 import game.maps.MapIdentity;
 import game.players.Player;
 import game.positions.Caves;
+import game.positions.Meadows;
 import game.positions.Tundra;
 
 import java.util.ArrayList;
@@ -40,6 +41,7 @@ public class Earth extends World {
         groundCreator.registerGround('Y', YewBerryTree::new);
         groundCreator.registerGround('_', () -> new Tundra("Tundra"));
         groundCreator.registerGround('C', () -> new Caves("Caves"));
+        groundCreator.registerGround('w', () -> new Meadows("Meadows"));
 
         List<String> map = Arrays.asList(
                 "........................................",
@@ -60,12 +62,15 @@ public class Earth extends World {
 
         Tundra forestTundra = new Tundra("Forest Tundra");
         Caves forestCaves = new Caves("Forest Caves");
+        Meadows forestMeadows = new Meadows("Forest Meadows");
 
         forestTundra.setIdentity(MapIdentity.FOREST);
         forestCaves.setIdentity(MapIdentity.FOREST);
+        forestMeadows.setIdentity(MapIdentity.FOREST);
 
         gameMap.at(35, 1).setGround(forestTundra);
         gameMap.at(21, 9).setGround(forestCaves);
+        gameMap.at(10, 5).setGround(forestMeadows);
 
         // Setup Plains map
         GameMap plains = new IdentifiedMap("Plains", groundCreator, map, MapIdentity.PLAINS);
@@ -73,12 +78,15 @@ public class Earth extends World {
 
         Tundra plainsTundra = new Tundra("Plains Tundra");
         Caves plainsCaves = new Caves("Plains Caves");
+        Meadows plainsMeadows = new Meadows("Plains Meadows");
 
         plainsTundra.setIdentity(MapIdentity.PLAINS);
         plainsCaves.setIdentity(MapIdentity.PLAINS);
+        plainsMeadows.setIdentity(MapIdentity.PLAINS);
 
         plains.at(25, 6).setGround(plainsTundra);
         plains.at(8, 2).setGround(plainsCaves);
+        plains.at(13, 5).setGround(plainsMeadows);
 
         Player player = new Player("Explorer", 'ඞ', 100);
         this.addPlayer(player, gameMap.at(1, 1));

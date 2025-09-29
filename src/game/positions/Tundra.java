@@ -17,7 +17,8 @@ import java.util.Random;
  * @version 1.0.0
  */
 public class Tundra extends Ground {
-    private static final Random rand = new Random();
+
+    private static final Random random = new Random();
     private MapIdentity identity;
 
     /**
@@ -46,7 +47,7 @@ public class Tundra extends Ground {
     @Override
     public void tick(Location location) {
         super.tick(location);
-        int chance = rand.nextInt(100);
+        int chance = random.nextInt(100);
 
         // Spawn rate is 5%
         if (chance < 5) {

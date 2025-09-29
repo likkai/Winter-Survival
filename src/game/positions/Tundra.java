@@ -3,6 +3,7 @@ package game.positions;
 import edu.monash.fit2099.engine.actors.Actor;
 import edu.monash.fit2099.engine.positions.Ground;
 import edu.monash.fit2099.engine.positions.Location;
+import game.Abilities;
 import game.animals.Bear;
 import game.animals.Wolf;
 import game.maps.MapIdentity;
@@ -59,6 +60,7 @@ public class Tundra extends Ground {
                     animal = new Wolf("Tundra Wolf " + chance, 'e', 100+10);
                 }
 
+                animal.enableAbility(Abilities.COLD_RESISTANT);
                 location.addActor(animal);
             } catch (Exception ignored) {
             }

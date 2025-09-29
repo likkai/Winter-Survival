@@ -4,9 +4,8 @@ import edu.monash.fit2099.engine.actors.Actor;
 import edu.monash.fit2099.engine.positions.Exit;
 import edu.monash.fit2099.engine.positions.GameMap;
 import edu.monash.fit2099.engine.positions.Location;
-import game.capabilities.BleedStatus;
 import game.capabilities.BurnStatus;
-import game.positions.Fire;
+import game.grounds.Fire;
 
 public class Torch extends WeaponItem{
     public Torch(){

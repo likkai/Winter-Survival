@@ -1,12 +1,11 @@
 /**
  * A package to store all positions
  */
-package game.positions;
-
-import game.statuses.BurnStatus;
+package game.grounds;
 
 import edu.monash.fit2099.engine.positions.Ground;
 import edu.monash.fit2099.engine.positions.Location;
+import game.capabilities.BurnStatus;
 
 /**
  * A class representing Fire

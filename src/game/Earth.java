@@ -17,7 +17,6 @@ import game.grounds.HazelnutTree;
 import game.grounds.Snow;
 import game.grounds.WildAppleTree;
 import game.grounds.YewBerryTree;
-import game.maps.IdentifiedMap;
 import game.maps.MapIdentity;
 import game.players.Player;
 import game.positions.Caves;
@@ -57,7 +56,7 @@ public class Earth extends World {
         );
 
         // Setup Forest map
-        GameMap gameMap = new IdentifiedMap("Forest", groundCreator, map, MapIdentity.FOREST);
+        GameMap gameMap = new GameMap("Forest", groundCreator, map);
         this.addGameMap(gameMap);
 
         Tundra forestTundra = new Tundra("Forest Tundra");
@@ -73,7 +72,7 @@ public class Earth extends World {
         gameMap.at(10, 5).setGround(forestMeadows);
 
         // Setup Plains map
-        GameMap plains = new IdentifiedMap("Plains", groundCreator, map, MapIdentity.PLAINS);
+        GameMap plains = new GameMap("Plains", groundCreator, map);
         this.addGameMap(plains);
 
         Tundra plainsTundra = new Tundra("Plains Tundra");

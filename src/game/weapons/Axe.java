@@ -1,7 +1,11 @@
 package game.weapons;
 
+import edu.monash.fit2099.engine.actions.ActionList;
 import edu.monash.fit2099.engine.actors.Actor;
+import edu.monash.fit2099.engine.positions.Exit;
 import edu.monash.fit2099.engine.positions.GameMap;
+import edu.monash.fit2099.engine.positions.Location;
+import game.actions.AttackAction;
 import game.capabilities.BleedStatus;
 
 import java.util.Random;
@@ -23,5 +27,21 @@ public class Axe extends WeaponItem{
             }
         }
         return result;
+    }
+
+    @Override
+    public ActionList allowableActions(Actor owner, GameMap map) {
+        ActionList actionsList = new ActionList();
+        Location here = map.locationOf(owner);
+        for (Exit exit : here.getExits()){
+            Location there = exit.getDestination();
+            if (there.containsAnActor()){
+                Actor target = there.getActor();
+                AttackAction axe = new AttackAction(target, exit.getName());
+                axe.setWeapon(this);
+                actionsList.add(axe);
+            }
+        }
+        return actionsList;
     }
 }

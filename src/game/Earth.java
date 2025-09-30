@@ -7,6 +7,7 @@ import edu.monash.fit2099.engine.positions.DefaultGroundCreator;
 import edu.monash.fit2099.engine.positions.GameMap;
 import edu.monash.fit2099.engine.positions.Location;
 import edu.monash.fit2099.engine.positions.World;
+import edu.monash.fit2099.engine.weapons.Weapon;
 import game.items.TeleDoor;
 import game.items.TeleportCube;
 import game.items.TeleportationCircle;
@@ -18,6 +19,10 @@ import game.grounds.Snow;
 import game.grounds.WildAppleTree;
 import game.grounds.YewBerryTree;
 import game.players.Player;
+import game.weapons.Axe;
+import game.weapons.Bow;
+import game.weapons.Torch;
+import game.weapons.WeaponItem;
 
 import java.util.ArrayList;
 import java.util.Arrays;
@@ -87,5 +92,9 @@ public class Earth extends World {
 
         Item teleCircle2 = new TeleportationCircle("Teleportation Circle",locations1);
         plains.at(1, 0).addItem(teleCircle2);
+
+        gameMap.at(2, 1).addItem(new Axe());
+        gameMap.at(0, 2).addItem(new Bow());
+        gameMap.at(1, 2).addItem(new Torch());
     }
 }

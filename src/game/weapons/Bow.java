@@ -1,7 +1,11 @@
 package game.weapons;
 
+import edu.monash.fit2099.engine.actions.ActionList;
 import edu.monash.fit2099.engine.actors.Actor;
 import edu.monash.fit2099.engine.positions.GameMap;
+import edu.monash.fit2099.engine.positions.Location;
+import edu.monash.fit2099.engine.positions.NumberRange;
+import game.actions.AttackAction;
 
 public class Bow extends WeaponItem{
     public Bow(){
@@ -9,9 +13,54 @@ public class Bow extends WeaponItem{
     }
 
     @Override
-    public String attack(Actor attacker, Actor target, GameMap map) {
+    public ActionList allowableActions(Actor owner, GameMap map) {
+        ActionList actionsList = new ActionList();
+        Location here = map.locationOf(owner);
 
-        //show that can be attack in 5 tiles
-        return super.attack(attacker, target, map);
+        for (int dist_x = -3; dist_x <= 3; dist_x++){
+            for (int dist_y = -3; dist_y <= 3; dist_y++){
+                if((dist_x == 0 && dist_y != 0 || dist_x != 0 && dist_y == 0)){
+                    int x, y;
+                    x = here.x() + dist_x;
+                    y = here.y() + dist_y;
+                    if(map.getXRange().contains(x) && map.getYRange().contains(y)){
+                        Location there = map.at(x, y);
+                        if(there.containsAnActor()){
+                            NumberRange xs, ys;
+                            xs = new NumberRange(Math.min(here.x(), there.x()), Math.abs(here.x() - there.x()) + 1);
+                            ys = new NumberRange(Math.min(here.y(), there.y()), Math.abs(here.y() - there.y()) + 1);
+
+                            for (int i : xs){
+                                for (int j : ys){
+                                    if(map.at(i, j).getGround().blocksThrownObjects())
+                                        return actionsList;
+                                }
+                            }
+
+                            String destination;
+                            if(here.x() == there.x()){
+                                if(there.y() < here.y()){
+                                    destination = "North";
+                                } else {
+                                    destination = "South";
+                                }
+                            } else {
+                                if(there.x() < here.x()){
+                                    destination = "West";
+                                } else {
+                                    destination = "East";
+                                }
+                            }
+
+                            Actor target = there.getActor();
+                            AttackAction bow = new AttackAction(target, destination);
+                            bow.setWeapon(this);
+                            actionsList.add(bow);
+                        }
+                    }
+                }
+            }
+        }
+        return actionsList;
     }
 }

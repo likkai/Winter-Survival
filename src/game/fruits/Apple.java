@@ -39,8 +39,8 @@ public class Apple extends Fruit{
      */
     @Override
     public String ateBy(Actor actor) {
-        String outcome = actor + " ate this " + this + " and regained health";
         actor.heal(HEALTH_INCREASED);
+        String outcome = actor + " ate this " + this + " and regained health";
 
         // Only players have hydration level
         if (actor.hasAbility(Abilities.IS_PLAYER)) {

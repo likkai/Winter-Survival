@@ -1,6 +1,8 @@
 package game.positions;
 
 import edu.monash.fit2099.engine.actors.Actor;
+import edu.monash.fit2099.engine.actors.attributes.ActorAttributeOperation;
+import edu.monash.fit2099.engine.actors.attributes.BaseAttributes;
 import edu.monash.fit2099.engine.positions.Ground;
 import edu.monash.fit2099.engine.positions.Location;
 import game.Abilities;
@@ -57,7 +59,7 @@ public class Tundra extends Ground {
                 Actor animal = supplier.get();
 
                 // Animals spawned in Tundra have 10 more HP than usual and are cold resistant
-                animal.heal(10);
+                animal.modifyStatsMaximum(BaseAttributes.HEALTH, ActorAttributeOperation.INCREASE, 10);
                 animal.enableAbility(Abilities.COLD_RESISTANT);
 
                 location.addActor(animal);

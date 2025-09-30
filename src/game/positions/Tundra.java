@@ -4,11 +4,11 @@ import edu.monash.fit2099.engine.actors.Actor;
 import edu.monash.fit2099.engine.positions.Ground;
 import edu.monash.fit2099.engine.positions.Location;
 import game.Abilities;
-import game.animals.Bear;
-import game.animals.Wolf;
-import game.maps.MapIdentity;
 
+import java.util.ArrayList;
+import java.util.List;
 import java.util.Random;
+import java.util.function.Supplier;
 
 /**
  * Tundra class which can spawn animals which are resistant to cold.
@@ -19,7 +19,7 @@ import java.util.Random;
 public class Tundra extends Ground {
 
     private static final Random random = new Random();
-    private MapIdentity identity;
+    private final List<Supplier<Actor>> spawnPool = new ArrayList<>();
 
     /**
      * Constructor for Tundra class
@@ -30,17 +30,18 @@ public class Tundra extends Ground {
     }
 
     /**
-     * Setter for the identity attribute
-     * @param identity the map which this Tundra is on
+     * Add animal suppliers to the spawn pool of this Tundra.
+     * Each supplier creates a new animal when called.
+     *
+     * @param animals the list of animal suppliers that can spawn in this Tundra
      */
-    public void setIdentity(MapIdentity identity) {
-        this.identity = identity;
+    public void addPool(List<Supplier<Actor>> animals) {
+        this.spawnPool.addAll(animals);
     }
 
     /**
      * Each Tundra has a 5% chance of spawning a cold-resistant animal every turn.
-     * Bear will be spawned in the Forest, while Wolf will be spawned in the Plains.
-     * Spawned animals will have a random name and 10 more HP than usual because they are cold-resistant.
+     * Will spawn animals from the spawn pool.
      *
      * @param location The location of the Ground
      */
@@ -52,16 +53,13 @@ public class Tundra extends Ground {
         // Spawn rate is 5%
         if (chance < 5) {
             try {
-                Actor animal;
+                Supplier<Actor> supplier = spawnPool.get(random.nextInt(spawnPool.size()));
+                Actor animal = supplier.get();
 
-                // Different spawn behaviour depending on the map identity
-                if (identity == MapIdentity.FOREST) {
-                    animal = new Bear("Tundra Bear " + chance, 'B', 200+10);
-                } else {
-                    animal = new Wolf("Tundra Wolf " + chance, 'e', 100+10);
-                }
-
+                // Animals spawned in Tundra have 10 more HP than usual and are cold resistant
+                animal.heal(10);
                 animal.enableAbility(Abilities.COLD_RESISTANT);
+
                 location.addActor(animal);
             } catch (Exception ignored) {
             }

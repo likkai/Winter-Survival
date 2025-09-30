@@ -63,7 +63,9 @@ public class Earth extends World {
         Caves forestCaves = new Caves("Forest Caves");
         Meadows forestMeadows = new Meadows("Forest Meadows");
 
-        forestTundra.setIdentity(MapIdentity.FOREST);
+        forestTundra.addPool(List.of(
+                () -> new Bear("Tundra Bear (Forest) " + GlobalCounter.getNext(), 'B', 200)
+        ));
         forestCaves.setIdentity(MapIdentity.FOREST);
         forestMeadows.setIdentity(MapIdentity.FOREST);
 
@@ -79,7 +81,9 @@ public class Earth extends World {
         Caves plainsCaves = new Caves("Plains Caves");
         Meadows plainsMeadows = new Meadows("Plains Meadows");
 
-        plainsTundra.setIdentity(MapIdentity.PLAINS);
+        plainsTundra.addPool(List.of(
+                () -> new Wolf("Tundra Wolf (Plains) " + GlobalCounter.getNext(), 'e', 100)
+        ));
         plainsCaves.setIdentity(MapIdentity.PLAINS);
         plainsMeadows.setIdentity(MapIdentity.PLAINS);
 

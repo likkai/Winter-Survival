@@ -21,6 +21,11 @@ public class BleedStatus implements Status {
             Actor actor = location.getActor();
             actor.hurt(damage);
             duration--;
+
+            if(!actor.isConscious()){
+                actor.unconscious(location.map());
+                duration =0;
+            }
         }
     }
 

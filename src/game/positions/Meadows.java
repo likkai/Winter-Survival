@@ -4,13 +4,11 @@ import edu.monash.fit2099.engine.actors.Actor;
 import edu.monash.fit2099.engine.positions.Ground;
 import edu.monash.fit2099.engine.positions.Location;
 import game.Abilities;
-import game.animals.Bear;
-import game.animals.Deer;
-import game.maps.MapIdentity;
 
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Random;
+import java.util.function.Supplier;
 
 /**
  * Meadows class which can spawn animals.
@@ -22,7 +20,7 @@ public class Meadows extends Ground {
 
     private int rounds = 0;
     private static final Random random = new Random();
-    private MapIdentity identity;
+    private final List<Supplier<Actor>> spawnPool = new ArrayList<>();
 
     /**
      * Constructor.
@@ -33,18 +31,19 @@ public class Meadows extends Ground {
     }
 
     /**
-     * Setter for the identity attribute
-     * @param identity the map which this Meadows is on
+     * Add animal suppliers to the spawn pool of this Meadow.
+     * Each supplier creates a new animal when called.
+     *
+     * @param animals the list of animal suppliers that can spawn in this Meadow
      */
-    public void setIdentity(MapIdentity identity) {
-        this.identity = identity;
+    public void addPool(List<Supplier<Actor>> animals) {
+        this.spawnPool.addAll(animals);
     }
     
     /**
      * An animal will spawn every 7 rounds with 50% chance.
-     * If the map is a FOREST, only deer can spawn.
-     * If the map is a PLAINS, bears and deers can spawn.
      * Animals spawned here can eat fruits on the ground.
+     * Will spawn animals from the spawn pool.
      * 
      * @param location The location of the Ground
      */
@@ -53,24 +52,14 @@ public class Meadows extends Ground {
         super.tick(location);
         rounds++;
 
-        Actor bear = new Bear("Meadows Bear " + rounds, 'B', 200);
-        Actor deer = new Deer("Meadows Deer " + rounds, 'd', 50);
-
-        // Configure spawn bool based on identity of the map
-        List<Actor> spawnPool = new ArrayList<>();
-        if (identity == MapIdentity.FOREST) {
-            spawnPool.add(deer);
-        } else {
-            spawnPool.add(deer);
-            spawnPool.add(bear);
-        }
-
         // Spawn an animal every 7 rounds with 50% chance
         if (rounds % 7 == 0 && random.nextInt(100) < 50) {
-            Actor animal = spawnPool.get(random.nextInt(spawnPool.size()));
-            animal.enableAbility(Abilities.SPAWNED_BY_MEADOWS);
-
             try {
+                // Use this ability to mutate meadows spawned animals' behaviour (Eat foods on ground)
+                Supplier<Actor> supplier = spawnPool.get(random.nextInt(spawnPool.size()));
+                Actor animal = supplier.get();
+                animal.enableAbility(Abilities.SPAWNED_BY_MEADOWS);
+
                 location.addActor(animal);
             } catch (Exception ignored) {
             }

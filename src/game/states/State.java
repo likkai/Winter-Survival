@@ -1,11 +1,24 @@
 package game.states;
 
 import edu.monash.fit2099.engine.actors.Actor;
+import edu.monash.fit2099.engine.actors.Behaviour;
 import edu.monash.fit2099.engine.positions.GameMap;
 
-public interface State {
+public abstract class State {
 
-    void adoptState();
+    public State(Behaviour behaviour) {
+        setBehaviour(behaviour);
+    }
 
-    State nextState(Actor actor, GameMap map);
+    private Behaviour behaviour;
+    public Behaviour getBehaviour() {
+        return behaviour;
+    }
+
+    public void setBehaviour(Behaviour behaviour) {
+        this.behaviour = behaviour;
+    }
+    public abstract void adoptState();
+
+    public abstract State nextState(Actor actor, GameMap map);
 }

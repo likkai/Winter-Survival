@@ -16,4 +16,14 @@ public interface Drinkable {
      * @return A string that shows that the drinkable has been drunk
      */
     String drunkBy(Actor actor);
+
+    /**
+     * Method to check if the drinkable can be drunk
+     * For example, Bottle has a limit number of sips
+     *
+     * @return true by default
+     */
+    default boolean canDrink() {
+        return true;
+    }
 }

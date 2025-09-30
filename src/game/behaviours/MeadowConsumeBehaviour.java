@@ -6,7 +6,9 @@ import edu.monash.fit2099.engine.actors.Behaviour;
 import edu.monash.fit2099.engine.positions.GameMap;
 import edu.monash.fit2099.engine.positions.Location;
 import game.Abilities;
+import game.actions.DrinkAction;
 import game.actions.EatAction;
+import game.capabilities.Drinkable;
 import game.fruits.Fruit;
 
 import java.util.List;
@@ -19,12 +21,12 @@ import java.util.List;
  * @author Brand Chong
  * @version 1.0.0
  */
-public class MeadowConsumeFruitBehaviour implements Behaviour {
+public class MeadowConsumeBehaviour implements Behaviour {
 
     public static final int PRIORITY = 4;
 
     /**
-     * Generate an action to consume fruit on the ground if there is any.
+     * Generate an action to consume fruit or drink from drinkable on the ground if there is any.
      * Only works for animals spawned in the Meadow.
      *
      * @param actor the Actor acting
@@ -43,6 +45,14 @@ public class MeadowConsumeFruitBehaviour implements Behaviour {
         for (Fruit fruit : fruits) {
             here.removeItem(fruit);
             return new EatAction(fruit);
+        }
+
+        // Also able to drink from drinkable, but the empty item will remain on the ground
+        // Because animals cannot pick up items
+        List<Drinkable> drinkables = here.getItemsAs(Drinkable.class);
+        for (Drinkable drinkable : drinkables) {
+            if (drinkable.canDrink())
+                return new DrinkAction(drinkable);
         }
 
         return null;

@@ -12,7 +12,7 @@ import edu.monash.fit2099.engine.positions.GameMap;
 import game.Abilities;
 import game.actions.AttackAction;
 import game.actions.DieAction;
-import game.behaviours.MeadowConsumeFruitBehaviour;
+import game.behaviours.MeadowConsumeBehaviour;
 import game.behaviours.WanderBehaviour;
 import game.status.TamedStatus;
 import java.util.Map;
@@ -42,7 +42,7 @@ public abstract class Animal extends Actor {
      */
     public Animal(String name, char displayChar, int hitPoints) {
         super(name, displayChar, hitPoints);
-        this.behaviours.put(MeadowConsumeFruitBehaviour.PRIORITY, new MeadowConsumeFruitBehaviour());
+        this.behaviours.put(MeadowConsumeBehaviour.PRIORITY, new MeadowConsumeBehaviour());
         this.behaviours.put(WanderBehaviour.PRIORITY, new WanderBehaviour());
     }
 

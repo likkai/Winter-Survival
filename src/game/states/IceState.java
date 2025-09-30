@@ -1,4 +1,4 @@
 package game.states;
 
-public class Ice {
+public class IceState {
 }

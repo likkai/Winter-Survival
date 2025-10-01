@@ -21,6 +21,9 @@ import game.players.Player;
 import game.positions.Caves;
 import game.positions.Meadows;
 import game.positions.Tundra;
+import game.weapons.Axe;
+import game.weapons.Bow;
+import game.weapons.Torch;
 
 import java.util.ArrayList;
 import java.util.Arrays;
@@ -134,5 +137,9 @@ public class Earth extends World {
 
         Item teleCircle2 = new TeleportationCircle("Teleportation Circle",locations1);
         plains.at(1, 0).addItem(teleCircle2);
+
+        gameMap.at(2, 1).addItem(new Axe());
+        gameMap.at(0, 2).addItem(new Bow());
+        gameMap.at(1, 2).addItem(new Torch());
     }
 }

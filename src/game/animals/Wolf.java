@@ -11,7 +11,7 @@ import game.behaviours.AttackBehaviour;
 import game.behaviours.FollowBehaviour;
 import game.behaviours.ProtectBehaviour;
 import game.capabilities.Tameable;
-import game.status.TamedStatus;
+import game.statuses.TamedStatus;
 import game.weapons.Fangs;
 
 /**

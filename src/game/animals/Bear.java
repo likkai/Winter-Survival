@@ -11,8 +11,8 @@ import game.behaviours.AttackBehaviour;
 import game.behaviours.FollowBehaviour;
 import game.behaviours.ProtectBehaviour;
 import game.capabilities.Tameable;
-import game.status.TamedStatus;
-import game.status.TamerStatus;
+import game.statuses.TamedStatus;
+import game.statuses.TamerStatus;
 import game.weapons.Claw;
 
 /**

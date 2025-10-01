@@ -14,7 +14,7 @@ import game.actions.AttackAction;
 import game.actions.DieAction;
 import game.behaviours.MeadowConsumeBehaviour;
 import game.behaviours.WanderBehaviour;
-import game.status.TamedStatus;
+import game.statuses.TamedStatus;
 import java.util.Map;
 import java.util.TreeMap;
 

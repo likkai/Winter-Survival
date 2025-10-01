@@ -11,7 +11,7 @@ import game.behaviours.AttackBehaviour;
 import game.behaviours.CollectFruitBehaviour;
 import game.behaviours.FollowBehaviour;
 import game.capabilities.Tameable;
-import game.status.TamedStatus;
+import game.statuses.TamedStatus;
 
 /**
  * <h1>Deer</h1>

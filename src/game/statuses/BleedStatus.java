@@ -1,4 +1,4 @@
-package game.capabilities;
+package game.statuses;
 
 import edu.monash.fit2099.engine.GameEntity;
 import edu.monash.fit2099.engine.actors.Actor;
@@ -9,6 +9,7 @@ public class BleedStatus implements Status {
 
     private int duration;
     private final int damage;
+    private final static int minDuration = 0;
 
     public BleedStatus(int duration, int damage) {
         this.duration = duration;
@@ -21,16 +22,16 @@ public class BleedStatus implements Status {
             Actor actor = location.getActor();
             actor.hurt(damage);
             duration--;
+
+            if(!actor.isConscious()){
+                actor.unconscious(location.map());
+                duration = minDuration;
+            }
         }
     }
 
     @Override
     public boolean isStatusActive() {
-        return duration > 0;
-    }
-
-    @Override
-    public String toString() {
-        return "Bleedable";
+        return duration > minDuration;
     }
 }

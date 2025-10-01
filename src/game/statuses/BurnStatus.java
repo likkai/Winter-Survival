@@ -10,6 +10,7 @@ import edu.monash.fit2099.engine.positions.Location;
 
 /**
  * A class representing BurnStatus
+ * @author Ben Chong Wei Heng
  * @author Lee Zhe Qi
  * @version 1.0.0
  */
@@ -53,6 +54,11 @@ public class BurnStatus implements Status {
             Actor actor = location.getActor();
             actor.hurt(burnDamage);
             duration--;
+
+            if(!actor.isConscious()){
+                actor.unconscious(location.map());
+                duration = minDuration;
+            }
         }
     }
 

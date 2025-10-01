@@ -2,6 +2,8 @@ package game.states;
 
 import edu.monash.fit2099.engine.actors.Actor;
 import edu.monash.fit2099.engine.actors.Behaviour;
+import edu.monash.fit2099.engine.actors.attributes.ActorAttributeOperation;
+import edu.monash.fit2099.engine.actors.attributes.BaseAttributes;
 import edu.monash.fit2099.engine.positions.GameMap;
 
 /**
@@ -12,6 +14,7 @@ import edu.monash.fit2099.engine.positions.GameMap;
  * */
 public class EarthState extends State {
 
+    public static final int HEALTH_INCREASE = 50;
 
     public EarthState(Behaviour behaviour) {
         super(behaviour);
@@ -20,6 +23,8 @@ public class EarthState extends State {
     @Override
     public void adoptState(Actor actor, GameMap gameMap) {
 
+        actor.modifyStatsMaximum(BaseAttributes.HEALTH, ActorAttributeOperation.INCREASE,50);
+        actor.modifyAttribute(BaseAttributes.HEALTH, ActorAttributeOperation.INCREASE,50);
     }
 
     @Override

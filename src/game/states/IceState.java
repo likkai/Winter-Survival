@@ -17,7 +17,7 @@ public class IceState extends State {
     }
 
     @Override
-    public void adoptState() {
+    public void adoptState(Actor actor, GameMap gameMap) {
 
     }
 

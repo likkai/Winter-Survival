@@ -2,7 +2,6 @@ package game.players;
 
 import edu.monash.fit2099.engine.actions.Action;
 import edu.monash.fit2099.engine.actions.ActionList;
-import edu.monash.fit2099.engine.actions.DoNothingAction;
 import edu.monash.fit2099.engine.actors.Actor;
 import edu.monash.fit2099.engine.actors.attributes.ActorAttributeOperation;
 import edu.monash.fit2099.engine.actors.attributes.BaseActorAttribute;
@@ -12,6 +11,7 @@ import edu.monash.fit2099.engine.displays.Menu;
 import edu.monash.fit2099.engine.items.Item;
 import edu.monash.fit2099.engine.positions.GameMap;
 import game.Abilities;
+import game.actions.DieAction;
 import game.items.BedRoll;
 import game.items.Bottle;
 import game.weapons.BareFist;
@@ -68,9 +68,10 @@ public class Player extends Actor {
 
         }
         //If the player is not conscious, then remove it from the map
-        if (!consciousCheck(map))
+        if (!this.isConscious())
         {
-            return new DoNothingAction();
+            String result = this.unconscious(map);
+            return new DieAction(result);
         }
         firstTurn = false;
         // return/print the console menu
@@ -91,20 +92,6 @@ public class Player extends Actor {
                 + this.getAttribute(PlayerAttributes.WARMTH_LEVEL) + "/"
                 + this.getMaximumAttribute(PlayerAttributes.WARMTH_LEVEL)
                 + ")";
-    }
-
-    /**
-     * Method to remove player from map if he is unconscious
-     * @param map A map within the system
-     * @return True if the player is conscious, false otherwise
-     */
-    private Boolean consciousCheck(GameMap map)
-    {
-        if (!this.isConscious()) {
-            this.unconscious(map);
-            return false;
-        }
-        return true;
     }
 
     /**

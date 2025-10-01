@@ -8,7 +8,7 @@ import edu.monash.fit2099.engine.actions.MoveActorAction;
 import edu.monash.fit2099.engine.actors.Actor;
 import edu.monash.fit2099.engine.positions.GameMap;
 import edu.monash.fit2099.engine.positions.Location;
-import game.actionables.Teleportable;
+import game.capabilities.Teleportable;
 
 import java.util.ArrayList;
 import java.util.List;

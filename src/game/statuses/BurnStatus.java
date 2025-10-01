@@ -26,6 +26,11 @@ public class BurnStatus implements Status {
     private int duration;
 
     /**
+     * The minimum duration that this burn status can reduce to
+     */
+    private final static int minDuration = 0;
+
+    /**
      * Constructor for the BurnStatus class
      * @param burnDamage the amount of damage dealt in one burn tick
      * @param duration the remaining duration that the burn lasts for
@@ -58,7 +63,7 @@ public class BurnStatus implements Status {
      */
     @Override
     public boolean isStatusActive() {
-        return duration > 0;
+        return duration > minDuration;
     }
 
 }

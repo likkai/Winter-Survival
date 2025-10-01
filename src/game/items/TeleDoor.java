@@ -29,6 +29,11 @@ public class TeleDoor extends Item implements Teleportable {
     private final static int RADIUS = 1;
 
     /**
+     * The number of turns that the fire lasts for
+     */
+    private final static int FIRE_DURATION = 3;
+
+    /**
      * Constructor for the TeleDoor class
      * @param name the name of the Tele-Door
      * @param destinations the list of locations to teleport to
@@ -75,7 +80,7 @@ public class TeleDoor extends Item implements Teleportable {
      */
     private void setSurroundingsOnFire(Location destination) {
         for (Location location: destination.getNearbyLocations(RADIUS)){
-            location.setGround(new Fire(3));
+            location.setGround(new Fire(FIRE_DURATION));
         }
     }
 }

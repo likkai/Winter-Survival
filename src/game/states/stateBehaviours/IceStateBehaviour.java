@@ -4,11 +4,25 @@ import edu.monash.fit2099.engine.actions.Action;
 import edu.monash.fit2099.engine.actors.Actor;
 import edu.monash.fit2099.engine.actors.Behaviour;
 import edu.monash.fit2099.engine.positions.GameMap;
+import edu.monash.fit2099.engine.positions.Location;
+import game.actions.BlizzardAction;
+import game.actions.CreateRockAction;
+
+import java.util.ArrayList;
+import java.util.List;
 
 public class IceStateBehaviour implements Behaviour {
-
+    public static final int RADIUS = 3;
     @Override
     public Action generateAction(Actor actor, GameMap map) {
-        return null;
+        Location here = map.locationOf(actor);
+        List<Location> nearbyLocations = here.getNearbyLocations(RADIUS);
+        List<Actor> otherActors = new ArrayList<>();
+        for (Location location : nearbyLocations) {
+            if (location.containsAnActor()){
+                otherActors.add(actor);
+            }
+        }
+        return new BlizzardAction(otherActors);
     }
 }

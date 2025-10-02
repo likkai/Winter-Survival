@@ -8,7 +8,7 @@ import game.positions.Rock;
 
 public class CreateRockAction extends Action {
 
-    Location location;
+    private Location location;
 
     public CreateRockAction(Location location) {
         setLocation(location);

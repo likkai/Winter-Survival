@@ -1,8 +1,8 @@
 package game.states;
 
 import edu.monash.fit2099.engine.actors.Actor;
-import edu.monash.fit2099.engine.actors.Behaviour;
 import edu.monash.fit2099.engine.positions.GameMap;
+import game.states.stateBehaviours.IceStateBehaviour;
 
 /**
  * <h1>IceState</h1>
@@ -12,13 +12,12 @@ import edu.monash.fit2099.engine.positions.GameMap;
  * */
 public class IceState extends State {
 
-    public IceState(Behaviour behaviour) {
-        super(behaviour);
+    public IceState() {
+        super(new IceStateBehaviour());
     }
 
     @Override
     public void adoptState(Actor actor, GameMap gameMap) {
-
     }
 
     @Override

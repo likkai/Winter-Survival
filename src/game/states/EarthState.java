@@ -32,6 +32,7 @@ public class EarthState extends State {
         actor.modifyAttribute(BaseAttributes.HEALTH, ActorAttributeOperation.INCREASE,getHealthIncrease());
     }
 
+    //Make sure to reduce health back to normal after going next state
     @Override
     public State nextState(Actor actor, GameMap map) {
         return null;

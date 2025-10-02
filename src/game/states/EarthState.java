@@ -5,6 +5,7 @@ import edu.monash.fit2099.engine.actors.Behaviour;
 import edu.monash.fit2099.engine.actors.attributes.ActorAttributeOperation;
 import edu.monash.fit2099.engine.actors.attributes.BaseAttributes;
 import edu.monash.fit2099.engine.positions.GameMap;
+import game.states.stateBehaviours.EarthStateBehaviour;
 
 /**
  * <h1>EarthState</h1>
@@ -16,8 +17,8 @@ public class EarthState extends State {
 
     public static final int HEALTH_INCREASE = 50;
 
-    public EarthState(Behaviour behaviour) {
-        super(behaviour);
+    public EarthState() {
+        super(new EarthStateBehaviour());
     }
 
     public int getHealthIncrease() {

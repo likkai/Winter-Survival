@@ -20,11 +20,15 @@ public class EarthState extends State {
         super(behaviour);
     }
 
+    public int getHealthIncrease() {
+        return HEALTH_INCREASE;
+    }
+
     @Override
     public void adoptState(Actor actor, GameMap gameMap) {
 
-        actor.modifyStatsMaximum(BaseAttributes.HEALTH, ActorAttributeOperation.INCREASE,50);
-        actor.modifyAttribute(BaseAttributes.HEALTH, ActorAttributeOperation.INCREASE,50);
+        actor.modifyStatsMaximum(BaseAttributes.HEALTH, ActorAttributeOperation.INCREASE,getHealthIncrease());
+        actor.modifyAttribute(BaseAttributes.HEALTH, ActorAttributeOperation.INCREASE,getHealthIncrease());
     }
 
     @Override

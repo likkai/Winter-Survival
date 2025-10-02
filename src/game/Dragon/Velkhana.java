@@ -1,4 +1,4 @@
-package game.Dragooner;
+package game.Dragon;
 
 import edu.monash.fit2099.engine.actions.Action;
 import edu.monash.fit2099.engine.actions.ActionList;

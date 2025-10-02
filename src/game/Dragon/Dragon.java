@@ -7,6 +7,7 @@ import game.states.State;
 import java.util.Arrays;
 
 public abstract class Dragon extends Actor {
+
     Dragon(String name, char displayChar, int hitPoints) {
         super(name, displayChar, hitPoints);
     }

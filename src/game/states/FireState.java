@@ -4,6 +4,13 @@ import edu.monash.fit2099.engine.actors.Actor;
 import edu.monash.fit2099.engine.actors.Behaviour;
 import edu.monash.fit2099.engine.positions.GameMap;
 
+/**
+ * <h1>Fire State</h1>
+ * TO BE ADDED
+ * @author Ethan Yeng
+ * @version 1.0.0
+ * */
+
 public class FireState extends State {
 
     public FireState(Behaviour behaviour) {

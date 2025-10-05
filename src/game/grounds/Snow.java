@@ -20,8 +20,10 @@ public class Snow extends Ground {
     @Override
     public ActionList allowableActions(Actor actor, Location location, String direction) {
         ActionList actionsList = new ActionList();
-        for(Coatable item : actor.getItemInventoryAs(Coatable.class)){
-            actionsList.add(new CoatAction(item, CoatingTypes.SNOW, null));
+        if(location.getActor() == actor){
+            for(Coatable item : actor.getItemInventoryAs(Coatable.class)){
+                actionsList.add(new CoatAction(item, CoatingTypes.SNOW, null));
+            }
         }
         return actionsList;
     }

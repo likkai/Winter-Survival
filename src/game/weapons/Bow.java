@@ -8,6 +8,7 @@ import edu.monash.fit2099.engine.positions.NumberRange;
 import game.actions.AttackAction;
 
 public class Bow extends WeaponItem{
+    public static final int RANGE = 3;
     public Bow(){
         super(5,"shoots",25,"bow",'c',true);
     }
@@ -17,8 +18,8 @@ public class Bow extends WeaponItem{
         ActionList actionsList = new ActionList();
         Location here = map.locationOf(owner);
 
-        for (int dist_x = -3; dist_x <= 3; dist_x++){
-            for (int dist_y = -3; dist_y <= 3; dist_y++){
+        for (int dist_x = -RANGE; dist_x <= RANGE; dist_x++){
+            for (int dist_y = -RANGE; dist_y <= RANGE; dist_y++){
                 if((dist_x == 0 && dist_y != 0 || dist_x != 0 && dist_y == 0)){
                     int x, y;
                     x = here.x() + dist_x;

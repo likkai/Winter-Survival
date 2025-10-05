@@ -28,7 +28,7 @@ public class Axe extends WeaponItem implements Coatable {
         if(!result.contains("misses")){
             if(random.nextBoolean()){
                 target.addStatus(new BleedStatus(2, 10));
-                result += " and cause bleeding.";
+                result += " Able to cause bleeding.";
             }
             if (this.getCoating() == CoatingTypes.YEWBERRY){
                 target.addStatus(new PoisonStatus(5,4));

@@ -23,7 +23,7 @@ public class Torch extends WeaponItem{
             for (Exit exit : location.getExits()){
                 exit.getDestination().setGround(new Fire(5));
             }
-            result += " and sets the ground on fire.";
+            result += " Able to set the ground on fire.";
         }
         return result;
     }

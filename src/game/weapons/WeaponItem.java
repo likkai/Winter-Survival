@@ -37,6 +37,6 @@ public abstract class WeaponItem extends Item implements Weapon {
             return attacker + " misses " + target + ".";
         }
         target.hurt(damage);
-        return String.format("%s %s %s for %d damage", attacker, verb, target, damage);
+        return String.format("%s %s %s for %d damage.", attacker, verb, target, damage);
     }
 }

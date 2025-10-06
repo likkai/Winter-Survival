@@ -22,7 +22,7 @@ public class FireStateBehaviour implements Behaviour {
 
     public Action generateAction(Actor actor, GameMap gameMap){
         Location here = gameMap.locationOf(actor);
-        List<Location> adjacentLocation = here.getNearbyLocations(1);
+        List<Location> adjacentLocation = here.getNearbyLocations(2);
         List<Actor> otherActor = new ArrayList<>();
         for (Location location : adjacentLocation) {
             if (location.containsAnActor()) {

@@ -6,7 +6,10 @@ import edu.monash.fit2099.engine.positions.GameMap;
 
 /**
  * <h1>Fire State</h1>
- * TO BE ADDED
+ *
+ * Dragon entering fire state will hit all tiles directly adjacent to it.
+ * Has a 30% of applying burn effect.
+ *
  * @author Ethan Yeng
  * @version 1.0.0
  * */

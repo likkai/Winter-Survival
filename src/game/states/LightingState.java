@@ -6,7 +6,10 @@ import edu.monash.fit2099.engine.positions.GameMap;
 
 /**
  * <h1>Lightning State</h1>
- * TO BE ADDED
+ *
+ * Dragon entering lightning state will hit 3 times randomly.
+ *
+ *
  * @author Ethan Yeng
  * @version 1.0.0
  * */

@@ -6,6 +6,12 @@ package game;
  * @version 1.0.0
  */
 public enum CoatingTypes {
+    /**
+     * Ability to show that the weaponItem is coated by Snow
+     */
     SNOW,
+    /**
+     * Ability to show that the weaponItem is coated by YewBerry
+     */
     YEWBERRY
 }

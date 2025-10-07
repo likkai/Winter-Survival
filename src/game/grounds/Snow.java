@@ -17,6 +17,14 @@ public class Snow extends Ground {
         super('.', "Snow");
     }
 
+    /**
+     * Method to return a list of actions that the owner can perform on the Snow
+     *
+     * @param actor the Actor acting
+     * @param location the current Location
+     * @param direction the direction of the Ground from the Actor
+     * @return A list of actions that the owner can perform on the Snow
+     */
     @Override
     public ActionList allowableActions(Actor actor, Location location, String direction) {
         ActionList actionsList = new ActionList();

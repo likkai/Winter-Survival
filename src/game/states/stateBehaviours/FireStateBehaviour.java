@@ -6,6 +6,7 @@ import edu.monash.fit2099.engine.actors.Actor;
 import edu.monash.fit2099.engine.actors.Behaviour;
 import edu.monash.fit2099.engine.positions.GameMap;
 import edu.monash.fit2099.engine.positions.Location;
+import game.actions.FireDAction;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -29,7 +30,7 @@ public class FireStateBehaviour implements Behaviour {
                 otherActor.add(actor);
             }
         }
-        return new DoNothingAction();
+        return new FireDAction(otherActor);
     }
 
 }

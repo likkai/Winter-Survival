@@ -3,6 +3,7 @@ package game.actions;
 import edu.monash.fit2099.engine.actions.Action;
 import edu.monash.fit2099.engine.actors.Actor;
 import edu.monash.fit2099.engine.positions.GameMap;
+import edu.monash.fit2099.engine.positions.Location;
 
 import java.util.List;
 import java.util.Random;
@@ -20,9 +21,10 @@ public class LightningDAction extends Action {
 
     Random rand = new Random();
     private List<Actor> actors;
+    private List<Location> location;
 
-    public LightningDAction(List<Actor> actors) {
-        this.actors = actors;
+    public LightningDAction(List<Location> locations) {
+        this.location = locations;
     }
 
     @Override
@@ -31,8 +33,12 @@ public class LightningDAction extends Action {
         int hits = rand.nextInt(3);
 
         while (hits > 0) {
-            for (Actor hit : actors) {
-                hit.hurt(40);
+            for (Location location : location) {
+                if (location.containsAnActor()) {
+                    for (Actor hit : actors) {
+                        hit.hurt(40);
+                    }
+                }
             }
             hits--;
         }

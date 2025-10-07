@@ -5,7 +5,10 @@ import edu.monash.fit2099.engine.actors.Actor;
 import edu.monash.fit2099.engine.actors.attributes.ActorAttributeOperation;
 import edu.monash.fit2099.engine.actors.attributes.BaseAttributes;
 import edu.monash.fit2099.engine.positions.GameMap;
+import game.CoatingTypes;
+import game.actions.CoatAction;
 import game.actions.EatAction;
+import game.capabilities.Coatable;
 
 /**
  * <h1>YewBerry</h1>
@@ -44,6 +47,9 @@ public class YewBerry extends Fruit{
     public ActionList allowableActions(Actor owner, GameMap map) {
         ActionList actionsList = new ActionList();
         actionsList.add(new EatAction(this));
+        for(Coatable item : owner.getItemInventoryAs(Coatable.class)){
+            actionsList.add(new CoatAction(item, CoatingTypes.YEWBERRY, this));
+        }
         return actionsList;
     }
 }

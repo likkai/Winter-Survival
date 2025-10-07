@@ -5,12 +5,17 @@ import edu.monash.fit2099.engine.actors.Actor;
 import edu.monash.fit2099.engine.positions.Exit;
 import edu.monash.fit2099.engine.positions.GameMap;
 import edu.monash.fit2099.engine.positions.Location;
+import game.Abilities;
+import game.CoatingTypes;
 import game.actions.AttackAction;
+import game.capabilities.Coatable;
 import game.statuses.BleedStatus;
+import game.statuses.FrostbittenStatus;
+import game.statuses.PoisonStatus;
 
 import java.util.Random;
 
-public class Axe extends WeaponItem{
+public class Axe extends WeaponItem implements Coatable {
     private final Random random = new Random();
 
     public Axe(){
@@ -23,7 +28,18 @@ public class Axe extends WeaponItem{
         if(!result.contains("misses")){
             if(random.nextBoolean()){
                 target.addStatus(new BleedStatus(2, 10));
-                result += " and cause bleeding.";
+                result += " Able to cause bleeding.";
+            }
+            if (this.getCoating() == CoatingTypes.YEWBERRY){
+                target.addStatus(new PoisonStatus(5,4));
+                result += " It also successfully poison the target.";
+            } else if (this.getCoating() == CoatingTypes.SNOW){
+                if (!target.hasAbility(Abilities.COLD_RESISTANT)){
+                    target.addStatus(new FrostbittenStatus(3));
+                    result += " It also successfully frostbitten the target.";
+                } else {
+                    result += " The target was not frostbitten.";
+                }
             }
         }
         return result;
@@ -43,5 +59,11 @@ public class Axe extends WeaponItem{
             }
         }
         return actionsList;
+    }
+
+    @Override
+    public String coatedBy(CoatingTypes coating) {
+        setCoating(coating);
+        return this + " is coated with " + coating;
     }
 }

@@ -5,6 +5,7 @@ import edu.monash.fit2099.engine.actors.Actor;
 import edu.monash.fit2099.engine.positions.GameMap;
 import edu.monash.fit2099.engine.positions.Location;
 import game.positions.Rock;
+import game.statuses.FrostbittenStatus;
 
 import java.util.List;
 
@@ -20,6 +21,10 @@ public class BlizzardAction extends Action {
         return actors;
     }
 
+    public int getDamage() {
+        return DAMAGE;
+    }
+
     public void setActors(List<Actor> actors) {
         this.actors = actors;
     }
@@ -28,10 +33,11 @@ public class BlizzardAction extends Action {
     public String execute(Actor actor, GameMap map) {
         String result = actor + " is doing a blizzard attack.";
         for (Actor victim : actors) {
-            //Add frostbite victim.addStatus();
-            victim.hurt(DAMAGE);
+            //Add frostbite status
+//            victim.addStatus(new FrostbittenStatus());
+            victim.hurt(getDamage());
             result += ("\n" + victim + " has been hit by the blizzard created by " + actor +
-                    " and took " + DAMAGE + " damage.");
+                    " and took " + getDamage() + " damage.");
             if (!victim.isConscious()) {
                 result += "\n" + victim.unconscious(actor, map);
             }

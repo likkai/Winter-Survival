@@ -60,6 +60,9 @@ public class Player extends Actor {
             return lastAction.getNextAction();
         }
 
+        //If warmth level or hydration level reaches 0, then make health = 0
+        attributesCheck();
+
         //If the player is not conscious, then remove it from the map
         if (!this.isConscious())
         {
@@ -70,6 +73,18 @@ public class Player extends Actor {
         // return/print the console menu
         Menu menu = new Menu(actions);
         return menu.showMenu(this, display);
+    }
+
+    /**
+     * Method to change player health to 0 , if the player's attributes reaches 0
+     */
+    private void attributesCheck()
+    {
+        for (PlayerAttributes attribute : PlayerAttributes.values()) {
+            if (getAttribute(attribute) == 0) {
+                this.modifyAttribute(BaseAttributes.HEALTH, ActorAttributeOperation.UPDATE, 0);
+            }
+        }
     }
 
     /**

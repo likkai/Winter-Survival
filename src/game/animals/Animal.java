@@ -5,6 +5,8 @@ import edu.monash.fit2099.engine.actions.ActionList;
 import edu.monash.fit2099.engine.actions.DoNothingAction;
 import edu.monash.fit2099.engine.actors.Actor;
 import edu.monash.fit2099.engine.actors.Behaviour;
+import edu.monash.fit2099.engine.actors.attributes.ActorAttributeOperation;
+import edu.monash.fit2099.engine.actors.attributes.BaseAttributes;
 import edu.monash.fit2099.engine.displays.Display;
 import edu.monash.fit2099.engine.positions.GameMap;
 import game.Abilities;
@@ -75,6 +77,7 @@ public abstract class Animal extends Actor {
     @Override
     public Action playTurn(ActionList actions, Action lastAction, GameMap map, Display display) {
         // Check if the animal is still alive
+        this.attributesCheck();
         if (!this.isConscious()) {
             String description = this.unconscious(map);
             return new DieAction(description);
@@ -103,6 +106,18 @@ public abstract class Animal extends Actor {
             actions.add(new AttackAction(this, direction));
         }
         return actions;
+    }
+
+    /**
+     * Method to change animal health to 0 , if the animal's attributes reaches 0
+     */
+    private void attributesCheck()
+    {
+        for (AnimalAttributes attribute : AnimalAttributes.values()) {
+            if (getAttribute(attribute) == 0) {
+                this.modifyAttribute(BaseAttributes.HEALTH, ActorAttributeOperation.UPDATE, 0);
+            }
+        }
     }
 
     /**

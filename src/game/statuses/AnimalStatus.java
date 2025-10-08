@@ -3,7 +3,6 @@ package game.statuses;
 import edu.monash.fit2099.engine.GameEntity;
 import edu.monash.fit2099.engine.actors.Actor;
 import edu.monash.fit2099.engine.actors.attributes.ActorAttributeOperation;
-import edu.monash.fit2099.engine.actors.attributes.BaseAttributes;
 import edu.monash.fit2099.engine.capabilities.Status;
 import edu.monash.fit2099.engine.positions.Location;
 import game.Abilities;
@@ -24,13 +23,6 @@ public class AnimalStatus implements Status {
         // Decrease warmth by 1 each turn if the animal is not cold resistant
         if (!actor.hasAbility(Abilities.COLD_RESISTANT))
             actor.modifyAttribute(AnimalAttributes.WARMTH_LEVEL, ActorAttributeOperation.DECREASE, 1);
-
-        // Check whether the animal is dead
-        for (AnimalAttributes attribute : AnimalAttributes.values()) {
-            if (actor.getAttribute(attribute) == 0) {
-                actor.modifyAttribute(BaseAttributes.HEALTH, ActorAttributeOperation.UPDATE, 0);
-            }
-        }
     }
 
     /**

@@ -10,6 +10,7 @@ import edu.monash.fit2099.engine.actors.attributes.BaseAttributes;
 import edu.monash.fit2099.engine.displays.Display;
 import edu.monash.fit2099.engine.positions.GameMap;
 import game.Abilities;
+import game.CommonAttributes;
 import game.actions.AttackAction;
 import game.actions.DieAction;
 import game.behaviours.MeadowConsumeBehaviour;
@@ -44,8 +45,8 @@ public abstract class Animal extends Actor {
     public Animal(String name, char displayChar, int hitPoints) {
         super(name, displayChar, hitPoints);
         this.addStatus(new AnimalStatus());
-        this.behaviours.put(MeadowConsumeBehaviour.PRIORITY, new MeadowConsumeBehaviour());
-        this.behaviours.put(WanderBehaviour.PRIORITY, new WanderBehaviour());
+        this.addBehaviour(MeadowConsumeBehaviour.getPriority(), new MeadowConsumeBehaviour());
+        this.addBehaviour(WanderBehaviour.getPriority(), new WanderBehaviour());
     }
 
     /**
@@ -113,7 +114,7 @@ public abstract class Animal extends Actor {
      */
     private void attributesCheck()
     {
-        for (AnimalAttributes attribute : AnimalAttributes.values()) {
+        for (CommonAttributes attribute : CommonAttributes.values()) {
             if (getAttribute(attribute) == 0) {
                 this.modifyAttribute(BaseAttributes.HEALTH, ActorAttributeOperation.UPDATE, 0);
             }
@@ -127,8 +128,8 @@ public abstract class Animal extends Actor {
     @Override
     public String toString() {
         return super.toString() + " Warmth Level :" + " ("
-                + this.getAttribute(AnimalAttributes.WARMTH_LEVEL) + "/"
-                + this.getMaximumAttribute(AnimalAttributes.WARMTH_LEVEL)
+                + this.getAttribute(CommonAttributes.WARMTH_LEVEL) + "/"
+                + this.getMaximumAttribute(CommonAttributes.WARMTH_LEVEL)
                 + ")";
     }
 }

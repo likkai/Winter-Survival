@@ -22,7 +22,7 @@ public class WanderBehaviour implements Behaviour {
     /**
      * Constant to show the Priority of this behaviour
      */
-    public static final int PRIORITY = 999;
+    private static final int PRIORITY = 999;
     /**
      * Randomizer to randomize
      */
@@ -53,5 +53,13 @@ public class WanderBehaviour implements Behaviour {
         else {
             return null;
         }
+    }
+
+    /**
+     * Get the priority of this behaviour.
+     * @return the priority of this behaviour
+     */
+    public static int getPriority() {
+        return PRIORITY;
     }
 }

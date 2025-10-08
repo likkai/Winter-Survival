@@ -5,9 +5,20 @@ import edu.monash.fit2099.engine.actors.Actor;
 import edu.monash.fit2099.engine.actors.attributes.ActorAttributeOperation;
 import edu.monash.fit2099.engine.capabilities.Status;
 import edu.monash.fit2099.engine.positions.Location;
+import game.CommonAttributes;
 import game.players.PlayerAttributes;
 
 public class PlayerStatus implements Status {
+
+    /**
+     * The amount of hydration level to decrease each tick
+     */
+    private static final int HYDRATION_DECREASE_AMOUNT = 1;
+
+    /**
+     * The amount of warmth level to decrease each tick
+     */
+    private static final int WARMTH_DECREASE_AMOUNT = 1;
 
     /**
      * Called once per tick to update the status of the game entity.
@@ -20,8 +31,8 @@ public class PlayerStatus implements Status {
         Actor actor = location.getActor();
 
         //Decrease warmth level and hydration level by 1
-        actor.modifyAttribute(PlayerAttributes.HYDRATION_LEVEL, ActorAttributeOperation.DECREASE, 1);
-        actor.modifyAttribute(PlayerAttributes.WARMTH_LEVEL, ActorAttributeOperation.DECREASE, 1);
+        actor.modifyAttribute(PlayerAttributes.HYDRATION_LEVEL, ActorAttributeOperation.DECREASE, HYDRATION_DECREASE_AMOUNT);
+        actor.modifyAttribute(CommonAttributes.WARMTH_LEVEL, ActorAttributeOperation.DECREASE, WARMTH_DECREASE_AMOUNT);
     }
 
     /**

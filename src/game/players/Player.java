@@ -11,6 +11,7 @@ import edu.monash.fit2099.engine.displays.Menu;
 import edu.monash.fit2099.engine.items.Item;
 import edu.monash.fit2099.engine.positions.GameMap;
 import game.Abilities;
+import game.CommonAttributes;
 import game.actions.DieAction;
 import game.items.BedRoll;
 import game.items.Bottle;
@@ -24,6 +25,16 @@ import game.weapons.BareFist;
 public class Player extends Actor {
 
     /**
+     * The initial hydration level of the player
+     */
+    private static final int INITIAL_HYDRATION = 20;
+
+    /**
+     * The initial warmth level of the player
+     */
+    private static final int INITIAL_WARMTH = 30;
+
+    /**
      * Constructor.
      *
      * @param name        Name to call the player in the UI
@@ -33,8 +44,8 @@ public class Player extends Actor {
     public Player(String name, char displayChar, int hitPoints) {
         super(name, displayChar, hitPoints);
         this.setIntrinsicWeapon(new BareFist());
-        this.addNewStatistic(PlayerAttributes.HYDRATION_LEVEL, new BaseActorAttribute(20));
-        this.addNewStatistic(PlayerAttributes.WARMTH_LEVEL, new BaseActorAttribute(30));
+        this.addNewStatistic(PlayerAttributes.HYDRATION_LEVEL, new BaseActorAttribute(INITIAL_HYDRATION));
+        this.addNewStatistic(CommonAttributes.WARMTH_LEVEL, new BaseActorAttribute(INITIAL_WARMTH));
         this.addStatus(new PlayerStatus());
         Item bedroll = new BedRoll("Good Bedroll", '=', true);
         Item bottle = new Bottle("Good Bottle", 'o', true);
@@ -97,8 +108,8 @@ public class Player extends Actor {
                 + this.getAttribute(PlayerAttributes.HYDRATION_LEVEL) + "/"
                 + this.getMaximumAttribute(PlayerAttributes.HYDRATION_LEVEL)
                 + ")" + " Warmth Level :" + " ("
-                + this.getAttribute(PlayerAttributes.WARMTH_LEVEL) + "/"
-                + this.getMaximumAttribute(PlayerAttributes.WARMTH_LEVEL)
+                + this.getAttribute(CommonAttributes.WARMTH_LEVEL) + "/"
+                + this.getMaximumAttribute(CommonAttributes.WARMTH_LEVEL)
                 + ")";
     }
 }

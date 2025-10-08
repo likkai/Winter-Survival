@@ -23,6 +23,9 @@ import java.util.List;
  */
 public class MeadowConsumeBehaviour implements Behaviour {
 
+    /**
+     * The priority of this behaviour.
+     */
     private static final int PRIORITY = 4;
 
     /**

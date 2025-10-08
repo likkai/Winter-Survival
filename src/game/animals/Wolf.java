@@ -6,6 +6,7 @@ import edu.monash.fit2099.engine.actors.attributes.BaseActorAttribute;
 import edu.monash.fit2099.engine.items.Item;
 import edu.monash.fit2099.engine.positions.GameMap;
 import game.Abilities;
+import game.CommonAttributes;
 import game.actions.TameAction;
 import game.behaviours.AttackBehaviour;
 import game.behaviours.FollowBehaviour;
@@ -23,6 +24,10 @@ import game.weapons.Fangs;
  */
 public class Wolf extends  Animal implements Tameable {
 
+    /**
+     * The initial health level of the wolf
+     */
+    private static final int INITIAL_HEALTH = 25;
 
     /**
      * The constructor of the Wolf class.
@@ -36,7 +41,7 @@ public class Wolf extends  Animal implements Tameable {
         super(name, displayChar, hitPoints);
         setIntrinsicWeapon(new Fangs());
         this.addBehaviour(AttackBehaviour.PRIORITY,new AttackBehaviour());
-        this.addNewStatistic(AnimalAttributes.WARMTH_LEVEL, new BaseActorAttribute(25));
+        this.addNewStatistic(CommonAttributes.WARMTH_LEVEL, new BaseActorAttribute(INITIAL_HEALTH));
     }
 
     /**

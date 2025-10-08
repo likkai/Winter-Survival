@@ -20,6 +20,7 @@ import game.grounds.YewBerryTree;
 import game.players.Player;
 import game.positions.Caves;
 import game.positions.Meadows;
+import game.positions.Spawners;
 import game.positions.Tundra;
 import game.weapons.Axe;
 import game.weapons.Bow;
@@ -61,9 +62,9 @@ public class Earth extends World {
         GameMap gameMap = new GameMap("Forest", groundCreator, map);
         this.addGameMap(gameMap);
 
-        Tundra forestTundra = new Tundra("Forest Tundra");
-        Caves forestCaves = new Caves("Forest Caves");
-        Meadows forestMeadows = new Meadows("Forest Meadows");
+        Spawners forestTundra = new Tundra("Forest Tundra");
+        Spawners forestCaves = new Caves("Forest Caves");
+        Spawners forestMeadows = new Meadows("Forest Meadows");
 
         forestTundra.addPool(List.of(
                 () -> new Bear("Tundra Bear (Forest) " + GlobalCounter.getNext(), 'B', 200)

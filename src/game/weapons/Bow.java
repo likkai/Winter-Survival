@@ -6,7 +6,6 @@ import edu.monash.fit2099.engine.positions.GameMap;
 import edu.monash.fit2099.engine.positions.Location;
 import edu.monash.fit2099.engine.positions.NumberRange;
 import game.Abilities;
-import game.coatings.CoatingTypes;
 import game.actions.AttackAction;
 
 /**
@@ -36,6 +35,10 @@ public class Bow extends WeaponItem{
      * Method to return a list of actions that the owner can perform on the Bow
      * The AttackAction happens when the weapon owner is 3 tiles or less, away from the target.
      * The owner scans a 3x3 tile, and only checks if the actor is in a straight line.
+     * If its in a straight line, it performs the action.
+     * After that, it also checks that during the straight line its looping, it will check if
+     * there is an object that can block our bows, if there is, we return and if there isn't, we perform
+     * the action.
      *
      * @param owner the actor that owns the weaponItem
      * @param map the map where the actor is performing the action on

@@ -18,6 +18,11 @@ import game.players.PlayerAttributes;
 public class FrostbittenStatus implements Status {
 
     /**
+     * The duration that will happen for frostbitten
+     */
+    private static final int FROSTDURATION = 3;
+
+    /**
      * The remaining duration that the frost lasts for
      */
     private int duration;
@@ -29,10 +34,9 @@ public class FrostbittenStatus implements Status {
 
     /**
      * Constructor for the FrostbittenStatus class
-     * @param duration the remaining duration that the frost lasts for
      */
-    public FrostbittenStatus(int duration) {
-        this.duration = duration;
+    public FrostbittenStatus() {
+        this.setDuration(FROSTDURATION);
     }
 
     /**
@@ -57,12 +61,35 @@ public class FrostbittenStatus implements Status {
     }
 
     /**
+     * A getter for duration
+     * @return the amount of duration
+     */
+    public int getDuration(){
+        return duration;
+    }
+
+    /**
+     * A setter for duration
+     */
+    public void setDuration(int duration){
+        this.duration = duration;
+    }
+
+    /**
+     * A getter for minDuration
+     * @return the amount of minDuration
+     */
+    public int getMinDuration(){
+        return duration;
+    }
+
+    /**
      * Indicates whether the target is still frostbitten.
      *
      * @return true if the remaining duration is greater than 0, false otherwise
      */
     @Override
     public boolean isStatusActive() {
-        return duration > minDuration;
+        return this.getDuration() > this.getMinDuration();
     }
 }

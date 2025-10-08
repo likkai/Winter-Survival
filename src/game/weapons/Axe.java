@@ -6,7 +6,6 @@ import edu.monash.fit2099.engine.positions.Exit;
 import edu.monash.fit2099.engine.positions.GameMap;
 import edu.monash.fit2099.engine.positions.Location;
 import game.Abilities;
-import game.coatings.CoatingTypes;
 import game.actions.AttackAction;
 import game.statuses.BleedStatus;
 
@@ -49,7 +48,7 @@ public class Axe extends WeaponItem{
         String result = super.attack(attacker, target, map);
         if(!result.contains("misses")){
             if(random.nextBoolean()){
-                target.addStatus(new BleedStatus(2, 10));
+                target.addStatus(new BleedStatus());
                 result += " Able to cause bleeding.";
             }
         }

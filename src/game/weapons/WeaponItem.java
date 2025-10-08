@@ -42,6 +42,9 @@ public abstract class WeaponItem extends Item implements Weapon {
      */
     private CoatingTypes coating = null;
 
+    /**
+     * A hashmap called coatingEffects that stores all the effects
+     */
     private final Map<CoatingTypes, Supplier<CoatingEffect>> coatingEffects = new HashMap<>();
 
     /**

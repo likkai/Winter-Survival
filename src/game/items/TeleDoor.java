@@ -8,7 +8,7 @@ import edu.monash.fit2099.engine.actors.Actor;
 import edu.monash.fit2099.engine.items.Item;
 import edu.monash.fit2099.engine.positions.GameMap;
 import edu.monash.fit2099.engine.positions.Location;
-import game.actionables.Teleportable;
+import game.capabilities.Teleportable;
 import game.positions.Fire;
 
 import java.util.List;
@@ -27,6 +27,11 @@ public class TeleDoor extends Item implements Teleportable {
      * The radius of the burning tiles
      */
     private final static int RADIUS = 1;
+
+    /**
+     * The number of turns that the fire lasts for
+     */
+    private final static int FIRE_DURATION = 3;
 
     /**
      * Constructor for the TeleDoor class
@@ -75,7 +80,7 @@ public class TeleDoor extends Item implements Teleportable {
      */
     private void setSurroundingsOnFire(Location destination) {
         for (Location location: destination.getNearbyLocations(RADIUS)){
-            location.setGround(new Fire(3));
+            location.setGround(new Fire(FIRE_DURATION));
         }
     }
 }

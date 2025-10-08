@@ -5,6 +5,7 @@ import edu.monash.fit2099.engine.actors.Actor;
 import edu.monash.fit2099.engine.actors.attributes.ActorAttributeOperation;
 import edu.monash.fit2099.engine.items.Item;
 import edu.monash.fit2099.engine.positions.GameMap;
+import game.Abilities;
 import game.actions.DrinkAction;
 import game.capabilities.Drinkable;
 import game.players.PlayerAttributes;
@@ -53,6 +54,15 @@ public class Bottle extends Item implements Drinkable {
     }
 
     /**
+     * Method to check if the bottle can be drunk
+     * @return true if the bottle has more than 0 uses left
+     */
+    @Override
+    public boolean canDrink() {
+        return getUses() > 0;
+    }
+
+    /**
      * Method to show that the bottle has been drunk by the camper
      * @param actor the actor that owns the item
      * @return A string showing that the bottle has been drunk by the actor and how many hydration levels has been
@@ -61,10 +71,16 @@ public class Bottle extends Item implements Drinkable {
     @Override
     public String drunkBy(Actor actor) {
         setUses(getUses() - 1);
-        actor.modifyAttribute(PlayerAttributes.HYDRATION_LEVEL, ActorAttributeOperation.INCREASE, INCREASE_HYDRATION_LEVEL);
-        return this.getClass().getSimpleName() + " is drunk by " + actor.getClass().getSimpleName() +
-                " and gain " + INCREASE_HYDRATION_LEVEL + " hydration levels.";
+        String description = this.getClass().getSimpleName() + " is drunk by " + actor;
 
+        // Only players can gain hydration levels from drinking the bottle
+        // Animal drinking it will have no effect
+        if (actor.hasAbility(Abilities.IS_PLAYER)) {
+            actor.modifyAttribute(PlayerAttributes.HYDRATION_LEVEL, ActorAttributeOperation.INCREASE, INCREASE_HYDRATION_LEVEL);
+            return description + " and gain " + INCREASE_HYDRATION_LEVEL + " hydration levels.";
+        }
+
+        return description + " but has no effect.";
     }
 
     /**
@@ -76,7 +92,7 @@ public class Bottle extends Item implements Drinkable {
     @Override
     public ActionList allowableActions(Actor owner, GameMap map) {
         ActionList actionList = new ActionList();
-        if (getUses() > 0) {
+        if (canDrink()) {
             actionList.add(new DrinkAction(this));
         }
         return actionList;

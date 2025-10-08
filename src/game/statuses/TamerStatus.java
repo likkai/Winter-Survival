@@ -1,4 +1,4 @@
-package game.status;
+package game.statuses;
 
 import edu.monash.fit2099.engine.capabilities.Status;
 

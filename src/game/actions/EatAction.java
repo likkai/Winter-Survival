@@ -51,8 +51,13 @@ public class EatAction extends Action {
      */
     @Override
     public String execute(Actor actor, GameMap map) {
-        return getEdible().ateBy(actor);
+        String description = getEdible().ateBy(actor);
 
+        // If the actor consumed something deadly, remove immediately to avoid further actions
+        if (!actor.isConscious()) {
+            actor.unconscious(map);
+        }
+        return description;
     }
 
     /**

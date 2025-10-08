@@ -4,6 +4,7 @@ import edu.monash.fit2099.engine.actions.ActionList;
 import edu.monash.fit2099.engine.actors.Actor;
 import edu.monash.fit2099.engine.actors.attributes.ActorAttributeOperation;
 import edu.monash.fit2099.engine.positions.GameMap;
+import game.Abilities;
 import game.actions.EatAction;
 import game.players.PlayerAttributes;
 
@@ -39,9 +40,16 @@ public class Apple extends Fruit{
     @Override
     public String ateBy(Actor actor) {
         actor.heal(HEALTH_INCREASED);
-        actor.modifyAttribute(PlayerAttributes.HYDRATION_LEVEL,ActorAttributeOperation.INCREASE,HYDRATION_INCREASED);
+        String outcome = actor + " ate this " + this + " and regained health";
+
+        // Only players have hydration level
+        if (actor.hasAbility(Abilities.IS_PLAYER)) {
+            actor.modifyAttribute(PlayerAttributes.HYDRATION_LEVEL, ActorAttributeOperation.INCREASE, HYDRATION_INCREASED);
+            outcome += " and hydration level.";
+        }
+
         actor.removeItemFromInventory(this);
-        return actor + " ate this " + this + " and regained health and hydration level.";
+        return outcome;
     }
 
     /**

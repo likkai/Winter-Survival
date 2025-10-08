@@ -10,6 +10,7 @@ import edu.monash.fit2099.engine.positions.Location;
 
 /**
  * A class representing BurnStatus
+ * @author Ben Chong Wei Heng
  * @author Lee Zhe Qi
  * @version 1.0.0
  */
@@ -24,6 +25,11 @@ public class BurnStatus implements Status {
      * The remaining duration that the burn lasts for
      */
     private int duration;
+
+    /**
+     * The minimum duration that this burn status can reduce to
+     */
+    private final static int minDuration = 0;
 
     /**
      * Constructor for the BurnStatus class
@@ -48,6 +54,11 @@ public class BurnStatus implements Status {
             Actor actor = location.getActor();
             actor.hurt(burnDamage);
             duration--;
+
+            if(!actor.isConscious()){
+                actor.unconscious(location.map());
+                duration = minDuration;
+            }
         }
     }
 
@@ -58,7 +69,7 @@ public class BurnStatus implements Status {
      */
     @Override
     public boolean isStatusActive() {
-        return duration > 0;
+        return duration > minDuration;
     }
 
 }

@@ -2,7 +2,6 @@ package game.players;
 
 import edu.monash.fit2099.engine.actions.Action;
 import edu.monash.fit2099.engine.actions.ActionList;
-import edu.monash.fit2099.engine.actions.DoNothingAction;
 import edu.monash.fit2099.engine.actors.Actor;
 import edu.monash.fit2099.engine.actors.attributes.ActorAttributeOperation;
 import edu.monash.fit2099.engine.actors.attributes.BaseActorAttribute;
@@ -12,8 +11,10 @@ import edu.monash.fit2099.engine.displays.Menu;
 import edu.monash.fit2099.engine.items.Item;
 import edu.monash.fit2099.engine.positions.GameMap;
 import game.Abilities;
+import game.actions.DieAction;
 import game.items.BedRoll;
 import game.items.Bottle;
+import game.statuses.PlayerStatus;
 import game.weapons.BareFist;
 
 /**
@@ -21,7 +22,6 @@ import game.weapons.BareFist;
  * @author Adrian Kristanto
  */
 public class Player extends Actor {
-    private boolean firstTurn = true;
 
     /**
      * Constructor.
@@ -35,11 +35,13 @@ public class Player extends Actor {
         this.setIntrinsicWeapon(new BareFist());
         this.addNewStatistic(PlayerAttributes.HYDRATION_LEVEL, new BaseActorAttribute(20));
         this.addNewStatistic(PlayerAttributes.WARMTH_LEVEL, new BaseActorAttribute(30));
+        this.addStatus(new PlayerStatus());
         Item bedroll = new BedRoll("Good Bedroll", '=', true);
         Item bottle = new Bottle("Good Bottle", 'o', true);
         this.addItemToInventory(bedroll);
         this.addItemToInventory(bottle);
         this.enableAbility(Abilities.CAN_ATTACK);
+        this.enableAbility(Abilities.IS_PLAYER);
     }
 
     /**
@@ -57,24 +59,32 @@ public class Player extends Actor {
         if (lastAction.getNextAction() != null) {
             return lastAction.getNextAction();
         }
-        //If not first turn
-        if (!firstTurn) {
-            //Decrease warmth level and hydration level by 1
-            reduceAttributes();
 
-            //If warmth level or hydration level reaches 0, then make health = 0
-            attributesCheck();
+        //If warmth level or hydration level reaches 0, then make health = 0
+        attributesCheck();
 
-        }
         //If the player is not conscious, then remove it from the map
-        if (!consciousCheck(map))
+        if (!this.isConscious())
         {
-            return new DoNothingAction();
+            String result = this.unconscious(map);
+            return new DieAction(result);
         }
-        firstTurn = false;
+
         // return/print the console menu
         Menu menu = new Menu(actions);
         return menu.showMenu(this, display);
+    }
+
+    /**
+     * Method to change player health to 0 , if the player's attributes reaches 0
+     */
+    private void attributesCheck()
+    {
+        for (PlayerAttributes attribute : PlayerAttributes.values()) {
+            if (getAttribute(attribute) == 0) {
+                this.modifyAttribute(BaseAttributes.HEALTH, ActorAttributeOperation.UPDATE, 0);
+            }
+        }
     }
 
     /**
@@ -91,41 +101,4 @@ public class Player extends Actor {
                 + this.getMaximumAttribute(PlayerAttributes.WARMTH_LEVEL)
                 + ")";
     }
-
-    /**
-     * Method to remove player from map if he is unconscious
-     * @param map A map within the system
-     * @return True if the player is conscious, false otherwise
-     */
-    private Boolean consciousCheck(GameMap map)
-    {
-        if (!this.isConscious()) {
-            this.unconscious(map);
-            return false;
-        }
-        return true;
-    }
-
-    /**
-     * Method to reduce all player attributes by one
-     */
-    private void reduceAttributes()
-    {
-        this.modifyAttribute(PlayerAttributes.WARMTH_LEVEL, ActorAttributeOperation.DECREASE, 1);
-        this.modifyAttribute(PlayerAttributes.HYDRATION_LEVEL, ActorAttributeOperation.DECREASE, 1);
-    }
-
-    /**
-     * Method to change player health to 0 , if the player's attributes reaches 0
-     */
-    private void attributesCheck()
-    {
-        for (PlayerAttributes attribute : PlayerAttributes.values()) {
-            if (getAttribute(attribute) == 0) {
-                this.modifyAttribute(BaseAttributes.HEALTH, ActorAttributeOperation.UPDATE, 0);
-            }
-        }
-    }
-
-
 }

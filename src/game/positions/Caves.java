@@ -1,0 +1,49 @@
+package game.positions;
+
+import edu.monash.fit2099.engine.actors.Actor;
+import edu.monash.fit2099.engine.positions.Location;
+
+import java.util.List;
+import java.util.function.Supplier;
+
+/**
+ * Caves class which can spawn animals.
+ *
+ * @author Brand Chong
+ * @version 1.0.0
+ */
+public class Caves extends Spawners {
+
+    private int rounds = 0;
+
+    /**
+     * Constructor for Caves class
+     * @param name name of the caves
+     */
+    public Caves(String name) {
+        super('C', name);
+    }
+
+    /**
+     * An animal will spawn every 5 rounds.
+     * Will spawn animals from the spawn pool.
+     *
+     * @param location The location of the Ground
+     */
+    @Override
+    public void tick(Location location) {
+        super.tick(location);
+        rounds++;
+        List<Supplier<Actor>> spawnPool = this.getPool();
+
+        // Spawn an animal every 5 rounds
+        if (rounds % 5 == 0) {
+            try {
+                Supplier<Actor> supplier = spawnPool.get(random.nextInt(spawnPool.size()));
+                Actor animal = supplier.get();
+                location.addActor(animal);
+            } catch (Exception ignored) {
+            }
+        }
+    }
+}

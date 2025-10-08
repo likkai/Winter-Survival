@@ -1,7 +1,7 @@
 /**
- * A package that stores all actionable
+ * A package that stores all capabilities
  */
-package game.actionables;
+package game.capabilities;
 
 import edu.monash.fit2099.engine.actions.ActionList;
 import edu.monash.fit2099.engine.actors.Actor;

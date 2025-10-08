@@ -18,6 +18,13 @@ import game.grounds.Snow;
 import game.grounds.WildAppleTree;
 import game.grounds.YewBerryTree;
 import game.players.Player;
+import game.positions.Caves;
+import game.positions.Meadows;
+import game.positions.Spawners;
+import game.positions.Tundra;
+import game.weapons.Axe;
+import game.weapons.Bow;
+import game.weapons.Torch;
 
 import java.util.ArrayList;
 import java.util.Arrays;
@@ -34,7 +41,9 @@ public class Earth extends World {
         groundCreator.registerGround('T', WildAppleTree::new);
         groundCreator.registerGround('A', HazelnutTree::new);
         groundCreator.registerGround('Y', YewBerryTree::new);
-
+        groundCreator.registerGround('_', () -> new Tundra("Tundra"));
+        groundCreator.registerGround('C', () -> new Caves("Caves"));
+        groundCreator.registerGround('w', () -> new Meadows("Meadows"));
 
         List<String> map = Arrays.asList(
                 "........................................",
@@ -49,11 +58,53 @@ public class Earth extends World {
                 "........................................"
         );
 
+        // Setup Forest map
         GameMap gameMap = new GameMap("Forest", groundCreator, map);
         this.addGameMap(gameMap);
 
+        Spawners forestTundra = new Tundra("Forest Tundra");
+        Spawners forestCaves = new Caves("Forest Caves");
+        Spawners forestMeadows = new Meadows("Forest Meadows");
+
+        forestTundra.addPool(List.of(
+                () -> new Bear("Tundra Bear (Forest) " + GlobalCounter.getNext(), 'B', 200)
+        ));
+        forestCaves.addPool(List.of(
+                () -> new Bear("Cave Bear (Forest) " + GlobalCounter.getNext(), 'B', 200),
+                () -> new Wolf("Cave Wolf (Forest) " + GlobalCounter.getNext(), 'e', 100),
+                () -> new Deer("Cave Deer (Forest) " + GlobalCounter.getNext(), 'd', 50)
+        ));
+        forestMeadows.addPool(List.of(
+                () -> new Deer("Meadows Deer (Forest) " + GlobalCounter.getNext(), 'd', 50)
+        ));
+
+        gameMap.at(35, 1).setGround(forestTundra);
+        gameMap.at(21, 9).setGround(forestCaves);
+        gameMap.at(10, 5).setGround(forestMeadows);
+
+        // Setup Plains map
         GameMap plains = new GameMap("Plains", groundCreator, map);
         this.addGameMap(plains);
+
+        Spawners plainsTundra = new Tundra("Plains Tundra");
+        Spawners plainsCaves = new Caves("Plains Caves");
+        Spawners plainsMeadows = new Meadows("Plains Meadows");
+
+        plainsTundra.addPool(List.of(
+                () -> new Wolf("Tundra Wolf (Plains) " + GlobalCounter.getNext(), 'e', 100)
+        ));
+        plainsCaves.addPool(List.of(
+                () -> new Bear("Cave Bear (Plains) " + GlobalCounter.getNext(), 'B', 200),
+                () -> new Wolf("Cave Wolf (Plains) " + GlobalCounter.getNext(), 'e', 100)
+        ));
+        plainsMeadows.addPool(List.of(
+                () -> new Bear("Meadows Bear (Plains) " + GlobalCounter.getNext(), 'B', 200),
+                () -> new Deer("Meadows Deer (Plains) " + GlobalCounter.getNext(), 'd', 50)
+        ));
+
+        plains.at(25, 6).setGround(plainsTundra);
+        plains.at(8, 2).setGround(plainsCaves);
+        plains.at(13, 5).setGround(plainsMeadows);
 
         Player player = new Player("Explorer", 'ඞ', 100);
         this.addPlayer(player, gameMap.at(1, 1));
@@ -87,5 +138,9 @@ public class Earth extends World {
 
         Item teleCircle2 = new TeleportationCircle("Teleportation Circle",locations1);
         plains.at(1, 0).addItem(teleCircle2);
+
+        gameMap.at(2, 1).addItem(new Axe());
+        gameMap.at(0, 2).addItem(new Bow());
+        gameMap.at(1, 2).addItem(new Torch());
     }
 }

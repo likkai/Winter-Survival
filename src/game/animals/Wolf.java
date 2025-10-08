@@ -2,6 +2,7 @@ package game.animals;
 
 import edu.monash.fit2099.engine.actions.ActionList;
 import edu.monash.fit2099.engine.actors.Actor;
+import edu.monash.fit2099.engine.actors.attributes.BaseActorAttribute;
 import edu.monash.fit2099.engine.items.Item;
 import edu.monash.fit2099.engine.positions.GameMap;
 import game.Abilities;
@@ -10,7 +11,7 @@ import game.behaviours.AttackBehaviour;
 import game.behaviours.FollowBehaviour;
 import game.behaviours.ProtectBehaviour;
 import game.capabilities.Tameable;
-import game.status.TamedStatus;
+import game.statuses.TamedStatus;
 import game.weapons.Fangs;
 
 /**
@@ -35,6 +36,7 @@ public class Wolf extends  Animal implements Tameable {
         super(name, displayChar, hitPoints);
         setIntrinsicWeapon(new Fangs());
         this.addBehaviour(AttackBehaviour.PRIORITY,new AttackBehaviour());
+        this.addNewStatistic(AnimalAttributes.WARMTH_LEVEL, new BaseActorAttribute(25));
     }
 
     /**

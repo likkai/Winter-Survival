@@ -34,17 +34,17 @@ public class TeleportAction extends Action {
     /**
      * The teleportable used to teleport
      */
-    private final Teleportable teleportable;
+    private Teleportable teleportable;
 
     /**
      * The destination of the teleportation
      */
-    private final Location destination;
+    private Location destination;
 
     /**
      * The direction of the teleportation
      */
-    private final String direction;
+    private String direction;
 
     /**
      * Constructor for the TeleportAction class
@@ -53,9 +53,73 @@ public class TeleportAction extends Action {
      * @param teleportable the teleportable used to teleport
      */
     public TeleportAction(Location destination , String direction, Teleportable teleportable) {
-        this.destination = destination;
-        this.direction = direction;
+        this.setDestination(destination);
+        this.setDirection(direction);
+        this.setTeleportable(teleportable);
+    }
+
+    /**
+     * A getter for the random number generator
+     * @return the random number generator
+     */
+    private Random getRandom() {
+        return random;
+    }
+
+    /**
+     * A getter for the AREA_OF_EFFECT
+     * @return the radius of the surrounding location search
+     */
+    private int getAreaOfEffect() {
+        return AREA_OF_EFFECT;
+    }
+
+    /**
+     * A getter for the teleportable
+     * @return the teleportable used to teleport
+     */
+    private Teleportable getTeleportable() {
+        return this.teleportable;
+    }
+
+    /**
+     * A setter for the teleportable
+     * @param teleportable the teleportable used to teleport
+     */
+    private void setTeleportable(Teleportable teleportable) {
         this.teleportable = teleportable;
+    }
+
+    /**
+     * A getter for the destination
+     * @return the destination of the teleportation
+     */
+    private Location getDestination() {
+        return this.destination;
+    }
+
+    /**
+     * A setter for the destination
+     * @param destination the destination of the teleportation
+     */
+    private void setDestination(Location destination) {
+        this.destination = destination;
+    }
+
+    /**
+     * A getter for the direction
+     * @return the direction of the teleportation
+     */
+    private String getDirection() {
+        return this.direction;
+    }
+
+    /**
+     * A setter for the direction
+     * @param direction the direction of the teleportation
+     */
+    private void setDirection(String direction) {
+        this.direction = direction;
     }
 
     /**
@@ -66,7 +130,9 @@ public class TeleportAction extends Action {
      */
     @Override
     public String execute(Actor actor, GameMap map) {
-
+        Location destination = this.getDestination();
+        String direction = this.getDirection();
+        Teleportable teleportable = this.getTeleportable();
         String returnString = teleportable.teleportedBy(actor, map, destination);
         boolean result = teleportable.generateTeleportOutcome();
 
@@ -95,10 +161,10 @@ public class TeleportAction extends Action {
      * @return a destination that the actor would be teleported to, null if no available locations are found
      */
     public Location getRandomDestination(Actor actor, GameMap map) {
-        List<Location> surroundingLocations = new ArrayList<>(map.locationOf(actor).getNearbyLocations(AREA_OF_EFFECT));
+        List<Location> surroundingLocations = new ArrayList<>(map.locationOf(actor).getNearbyLocations(this.getAreaOfEffect()));
         Location finalLocation = null;
         while (!surroundingLocations.isEmpty()) {
-            Location location = surroundingLocations.remove(random.nextInt(surroundingLocations.size()));
+            Location location = surroundingLocations.remove(this.getRandom().nextInt(surroundingLocations.size()));
             if (location.canActorEnter(actor)){
                 finalLocation = location;
                 break;
@@ -114,6 +180,6 @@ public class TeleportAction extends Action {
      */
     @Override
     public String menuDescription(Actor actor) {
-        return actor + " teleports " + direction + " with " + teleportable;
+        return actor + " teleports " + this.getDirection() + " with " + this.getTeleportable();
     }
 }

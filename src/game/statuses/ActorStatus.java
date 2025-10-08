@@ -7,15 +7,21 @@ import edu.monash.fit2099.engine.capabilities.Status;
 import edu.monash.fit2099.engine.positions.Location;
 import game.Abilities;
 import game.CommonAttributes;
+import game.players.PlayerAttributes;
 
 /**
- * Status that every animal have except those spawned from Tundra.
- * Warmth level decreases by 1 each round.
+ * Status that every actor has.
+ * Hydration and warmth level decreases by 1 each round (if capable).
  *
  * @author Brand Chong
  * @version 1.0.0
  */
-public class AnimalStatus implements Status {
+public class ActorStatus implements Status {
+
+    /**
+     * The amount of hydration level to decrease each tick
+     */
+    private static final int HYDRATION_DECREASE_AMOUNT = 1;
 
     /**
      * The amount of warmth level to decrease each tick
@@ -32,7 +38,11 @@ public class AnimalStatus implements Status {
     public void tickStatus(GameEntity gameEntity, Location location) {
         Actor actor = location.getActor();
 
-        // Decrease warmth by 1 each turn if the animal is not cold resistant
+        // Decrease hydration by 1 each turn if the actor is a player
+        if (actor.hasAbility(Abilities.IS_PLAYER))
+            actor.modifyAttribute(PlayerAttributes.HYDRATION_LEVEL, ActorAttributeOperation.DECREASE, HYDRATION_DECREASE_AMOUNT);
+
+        // Decrease warmth by 1 each turn if the actor is not cold resistant
         if (!actor.hasAbility(Abilities.COLD_RESISTANT))
             actor.modifyAttribute(CommonAttributes.WARMTH_LEVEL, ActorAttributeOperation.DECREASE, WARMTH_DECREASE_AMOUNT);
     }

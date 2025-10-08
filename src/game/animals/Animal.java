@@ -15,7 +15,7 @@ import game.actions.AttackAction;
 import game.actions.DieAction;
 import game.behaviours.MeadowConsumeBehaviour;
 import game.behaviours.WanderBehaviour;
-import game.statuses.AnimalStatus;
+import game.statuses.ActorStatus;
 import game.statuses.TamedStatus;
 import java.util.Map;
 import java.util.TreeMap;
@@ -44,7 +44,7 @@ public abstract class Animal extends Actor {
      */
     public Animal(String name, char displayChar, int hitPoints) {
         super(name, displayChar, hitPoints);
-        this.addStatus(new AnimalStatus());
+        this.addStatus(new ActorStatus());
         this.addBehaviour(MeadowConsumeBehaviour.getPriority(), new MeadowConsumeBehaviour());
         this.addBehaviour(WanderBehaviour.getPriority(), new WanderBehaviour());
     }

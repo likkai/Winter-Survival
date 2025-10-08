@@ -15,7 +15,7 @@ import game.CommonAttributes;
 import game.actions.DieAction;
 import game.items.BedRoll;
 import game.items.Bottle;
-import game.statuses.PlayerStatus;
+import game.statuses.ActorStatus;
 import game.weapons.BareFist;
 
 /**
@@ -46,7 +46,7 @@ public class Player extends Actor {
         this.setIntrinsicWeapon(new BareFist());
         this.addNewStatistic(PlayerAttributes.HYDRATION_LEVEL, new BaseActorAttribute(INITIAL_HYDRATION));
         this.addNewStatistic(CommonAttributes.WARMTH_LEVEL, new BaseActorAttribute(INITIAL_WARMTH));
-        this.addStatus(new PlayerStatus());
+        this.addStatus(new ActorStatus());
         Item bedroll = new BedRoll("Good Bedroll", '=', true);
         Item bottle = new Bottle("Good Bottle", 'o', true);
         this.addItemToInventory(bedroll);

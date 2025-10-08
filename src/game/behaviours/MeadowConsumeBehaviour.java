@@ -23,7 +23,7 @@ import java.util.List;
  */
 public class MeadowConsumeBehaviour implements Behaviour {
 
-    public static final int PRIORITY = 4;
+    private static final int PRIORITY = 4;
 
     /**
      * Generate an action to consume fruit or drink from drinkable on the ground if there is any.
@@ -56,5 +56,13 @@ public class MeadowConsumeBehaviour implements Behaviour {
         }
 
         return null;
+    }
+
+    /**
+     * Get the priority of this behaviour.
+     * @return the priority of this behaviour
+     */
+    public static int getPriority() {
+        return PRIORITY;
     }
 }

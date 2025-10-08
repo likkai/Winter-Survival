@@ -44,8 +44,8 @@ public abstract class Animal extends Actor {
     public Animal(String name, char displayChar, int hitPoints) {
         super(name, displayChar, hitPoints);
         this.addStatus(new AnimalStatus());
-        this.behaviours.put(MeadowConsumeBehaviour.PRIORITY, new MeadowConsumeBehaviour());
-        this.behaviours.put(WanderBehaviour.PRIORITY, new WanderBehaviour());
+        this.addBehaviour(MeadowConsumeBehaviour.getPriority(), new MeadowConsumeBehaviour());
+        this.addBehaviour(WanderBehaviour.getPriority(), new WanderBehaviour());
     }
 
     /**

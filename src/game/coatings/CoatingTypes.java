@@ -1,4 +1,4 @@
-package game;
+package game.coatings;
 
 /**
  * Enum Class to represent CoatingTypes the weapon can have

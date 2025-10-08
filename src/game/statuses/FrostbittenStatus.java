@@ -7,8 +7,6 @@ import edu.monash.fit2099.engine.capabilities.Status;
 import edu.monash.fit2099.engine.positions.Location;
 import game.Abilities;
 import game.CommonAttributes;
-import game.animals.AnimalAttributes;
-import game.players.PlayerAttributes;
 
 
 /**

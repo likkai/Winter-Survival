@@ -4,8 +4,11 @@ import edu.monash.fit2099.engine.actors.Actor;
 import edu.monash.fit2099.engine.items.Item;
 import edu.monash.fit2099.engine.positions.GameMap;
 import edu.monash.fit2099.engine.weapons.Weapon;
+import game.Abilities;
+import game.effects.CoatingEffect;
 
 import java.util.Random;
+import java.util.function.Supplier;
 
 /**
  * WeaponItem abstract class to represent a weaponItem that extends item and implements weapon.
@@ -32,7 +35,7 @@ public abstract class WeaponItem extends Item implements Weapon {
     /**
      * The weaponItem's coating
      */
-    private CoatingTypes coating;
+    private Supplier<CoatingEffect> coating = null;
 
     /**
      * Constructor
@@ -56,14 +59,16 @@ public abstract class WeaponItem extends Item implements Weapon {
      *
      * @param coating The coating of the weapon
      */
-    public void setCoating(CoatingTypes coating) {
-        this.coating = coating;
+    public void setCoating(Supplier<CoatingEffect> coating) {
+        if(this.hasAbility(Abilities.CAN_BE_COATED)){
+            this.coating = coating;
+        }
     }
 
     /**
      * A getter method to get the weaponItem's coating
      */
-    public CoatingTypes getCoating(){
+    public Supplier<CoatingEffect> getCoating(){
         return coating;
     }
 
@@ -82,6 +87,12 @@ public abstract class WeaponItem extends Item implements Weapon {
             return attacker + " misses " + target + ".";
         }
         target.hurt(damage);
-        return String.format("%s %s %s for %d damage.", attacker, verb, target, damage);
+        String result = String.format("%s %s %s for %d damage.", attacker, verb, target, damage);
+
+        if(getCoating() != null){
+            CoatingEffect effect = getCoating().get();
+            result += effect.apply(target);
+        }
+        return result;
     }
 }

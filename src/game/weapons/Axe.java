@@ -5,8 +5,10 @@ import edu.monash.fit2099.engine.actors.Actor;
 import edu.monash.fit2099.engine.positions.Exit;
 import edu.monash.fit2099.engine.positions.GameMap;
 import edu.monash.fit2099.engine.positions.Location;
+import game.Abilities;
 import game.actions.AttackAction;
 import game.statuses.BleedStatus;
+
 import java.util.Random;
 
 /**
@@ -25,6 +27,7 @@ public class Axe extends WeaponItem{
      */
     public Axe(){
         super(15,"chops",75,"axe",'p',true);
+        this.enableAbility(Abilities.CAN_BE_COATED);
     }
 
     /**

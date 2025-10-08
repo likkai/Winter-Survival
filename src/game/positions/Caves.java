@@ -1,12 +1,9 @@
 package game.positions;
 
 import edu.monash.fit2099.engine.actors.Actor;
-import edu.monash.fit2099.engine.positions.Ground;
 import edu.monash.fit2099.engine.positions.Location;
 
-import java.util.ArrayList;
 import java.util.List;
-import java.util.Random;
 import java.util.function.Supplier;
 
 /**
@@ -15,11 +12,9 @@ import java.util.function.Supplier;
  * @author Brand Chong
  * @version 1.0.0
  */
-public class Caves extends Ground {
+public class Caves extends Spawners {
 
     private int rounds = 0;
-    private static final Random random = new Random();
-    private final List<Supplier<Actor>> spawnPool = new ArrayList<>();
 
     /**
      * Constructor for Caves class
@@ -27,16 +22,6 @@ public class Caves extends Ground {
      */
     public Caves(String name) {
         super('C', name);
-    }
-
-    /**
-     * Add animal suppliers to the spawn pool of this Cave.
-     * Each supplier creates a new animal when called.
-     *
-     * @param animals the list of animal suppliers that can spawn in this Cave
-     */
-    public void addPool(List<Supplier<Actor>> animals) {
-        this.spawnPool.addAll(animals);
     }
 
     /**
@@ -49,6 +34,7 @@ public class Caves extends Ground {
     public void tick(Location location) {
         super.tick(location);
         rounds++;
+        List<Supplier<Actor>> spawnPool = this.getPool();
 
         // Spawn an animal every 5 rounds
         if (rounds % 5 == 0) {

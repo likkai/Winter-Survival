@@ -14,6 +14,7 @@ import game.actions.AttackAction;
 import game.actions.DieAction;
 import game.behaviours.MeadowConsumeBehaviour;
 import game.behaviours.WanderBehaviour;
+import game.statuses.AnimalStatus;
 import game.statuses.TamedStatus;
 import java.util.Map;
 import java.util.TreeMap;
@@ -42,6 +43,7 @@ public abstract class Animal extends Actor {
      */
     public Animal(String name, char displayChar, int hitPoints) {
         super(name, displayChar, hitPoints);
+        this.addStatus(new AnimalStatus());
         this.behaviours.put(MeadowConsumeBehaviour.PRIORITY, new MeadowConsumeBehaviour());
         this.behaviours.put(WanderBehaviour.PRIORITY, new WanderBehaviour());
     }
@@ -74,10 +76,6 @@ public abstract class Animal extends Actor {
      */
     @Override
     public Action playTurn(ActionList actions, Action lastAction, GameMap map, Display display) {
-        // Decrease warmth by 1 each turn if the animal is not cold resistant
-        if (!this.hasAbility(Abilities.COLD_RESISTANT))
-            this.modifyAttribute(AnimalAttributes.WARMTH_LEVEL, ActorAttributeOperation.DECREASE, 1);
-
         // Check if the animal is still alive
         this.attributesCheck();
         if (!this.isConscious()) {

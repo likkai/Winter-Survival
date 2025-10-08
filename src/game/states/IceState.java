@@ -1,8 +1,12 @@
 package game.states;
 
 import edu.monash.fit2099.engine.actors.Actor;
+import edu.monash.fit2099.engine.actors.attributes.ActorAttributeOperation;
+import edu.monash.fit2099.engine.actors.attributes.BaseAttributes;
 import edu.monash.fit2099.engine.positions.GameMap;
 import game.states.stateBehaviours.IceStateBehaviour;
+
+import java.util.Random;
 
 /**
  * <h1>IceState</h1>
@@ -12,8 +16,9 @@ import game.states.stateBehaviours.IceStateBehaviour;
  * */
 public class IceState extends State {
 
+    private static final int PROBABILITY = 50;
     public IceState() {
-        super(new IceStateBehaviour());
+        super(new IceStateBehaviour(),PROBABILITY);
     }
 
     @Override
@@ -21,7 +26,9 @@ public class IceState extends State {
     }
 
     @Override
-    public State nextState(Actor actor, GameMap map) {
-        return null;
+    public boolean nextState(Actor actor) {
+        Random rand = new Random();
+        return rand.nextInt(getMaxProbability()) < getProbability();
     }
+
 }

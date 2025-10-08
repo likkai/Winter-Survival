@@ -5,6 +5,8 @@ import edu.monash.fit2099.engine.actors.Behaviour;
 import edu.monash.fit2099.engine.positions.GameMap;
 import game.states.stateBehaviours.WindStateBehaviour;
 
+import java.util.Random;
+
 /**
  * <h1>WindState</h1>
  * TO BE ADDED
@@ -13,8 +15,9 @@ import game.states.stateBehaviours.WindStateBehaviour;
  * */
 public class WindState extends State{
 
+    private static final int PROBABILITY = 25;
     public WindState() {
-        super(new WindStateBehaviour());
+        super(new WindStateBehaviour(), PROBABILITY);
     }
 
     @Override
@@ -23,7 +26,8 @@ public class WindState extends State{
     }
 
     @Override
-    public State nextState(Actor actor, GameMap map) {
-        return null;
+    public boolean nextState(Actor actor) {
+        Random rand = new Random();
+        return rand.nextInt(getMaxProbability()) < getProbability();
     }
 }

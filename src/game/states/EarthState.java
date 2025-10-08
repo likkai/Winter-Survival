@@ -1,11 +1,11 @@
 package game.states;
 
 import edu.monash.fit2099.engine.actors.Actor;
-import edu.monash.fit2099.engine.actors.Behaviour;
 import edu.monash.fit2099.engine.actors.attributes.ActorAttributeOperation;
 import edu.monash.fit2099.engine.actors.attributes.BaseAttributes;
-import edu.monash.fit2099.engine.positions.GameMap;
 import game.states.stateBehaviours.EarthStateBehaviour;
+
+import java.util.Random;
 
 /**
  * <h1>EarthState</h1>
@@ -15,26 +15,32 @@ import game.states.stateBehaviours.EarthStateBehaviour;
  * */
 public class EarthState extends State {
 
-    public static final int HEALTH_INCREASE = 50;
+    private static final int PROBABILITY = 75;
+    public static final int HEALTH_CHANGE = 50;
 
     public EarthState() {
-        super(new EarthStateBehaviour());
+        super(new EarthStateBehaviour(), PROBABILITY);
     }
 
-    public int getHealthIncrease() {
-        return HEALTH_INCREASE;
+    public int getHealthChange() {
+        return HEALTH_CHANGE;
     }
 
     @Override
     public void adoptState(Actor actor) {
-
-        actor.modifyStatsMaximum(BaseAttributes.HEALTH, ActorAttributeOperation.INCREASE,getHealthIncrease());
-        actor.modifyAttribute(BaseAttributes.HEALTH, ActorAttributeOperation.INCREASE,getHealthIncrease());
+        actor.modifyStatsMaximum(BaseAttributes.HEALTH, ActorAttributeOperation.INCREASE, getHealthChange());
+        actor.modifyAttribute(BaseAttributes.HEALTH, ActorAttributeOperation.INCREASE, getHealthChange());
     }
 
     //Make sure to reduce health back to normal after going next state
     @Override
-    public State nextState(Actor actor, GameMap map) {
-        return null;
+    public boolean nextState(Actor actor) {
+        Random rand = new Random();
+        if (rand.nextInt(getMaxProbability()) < getProbability()) {
+            actor.modifyStatsMaximum(BaseAttributes.HEALTH, ActorAttributeOperation.DECREASE, getHealthChange());
+            actor.modifyAttribute(BaseAttributes.HEALTH, ActorAttributeOperation.DECREASE, getHealthChange());
+            return true;
+        }
+        return false;
     }
 }

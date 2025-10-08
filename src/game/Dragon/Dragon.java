@@ -1,7 +1,12 @@
 package game.Dragon;
 
+import edu.monash.fit2099.engine.actions.Action;
+import edu.monash.fit2099.engine.actions.ActionList;
+import edu.monash.fit2099.engine.actions.DoNothingAction;
 import edu.monash.fit2099.engine.actors.Actor;
-import game.states.EarthState;
+import edu.monash.fit2099.engine.actors.Behaviour;
+import edu.monash.fit2099.engine.displays.Display;
+import edu.monash.fit2099.engine.positions.GameMap;
 import game.states.State;
 
 import java.util.Arrays;
@@ -12,9 +17,14 @@ public abstract class Dragon extends Actor {
         super(name, displayChar, hitPoints);
     }
 
-    private State[] states = new State[3];
-    private State state;
-
+    private static final int CAPACITY = 3;
+    private State[] states = new State[CAPACITY];
+    /**
+     * This shows how many states are inside states array
+     */
+    private int statesLength = 0;
+    private State currentState;
+    private int counter = 0;
     /**
      * Getter method with defensive copying for states
      * @return A copied version of states
@@ -27,9 +37,43 @@ public abstract class Dragon extends Actor {
         this.states = states;
     }
 
-    public void addStates(State state) {
-        this.state = state;
+    public void addState(State state) {
+        if (statesLength < CAPACITY)
+        {
+            states[statesLength] = state;
+            statesLength++;
+        }
+
     }
 
+    /**
+     * At each turn, select a valid action to perform.
+     *
+     * @param actions    collection of possible Actions for this Actor
+     * @param lastAction The Action this Actor took last turn. Can do interesting things in conjunction with Action.getNextAction()
+     * @param map        the map containing the Actor
+     * @param display    the I/O object to which messages may be written
+     * @return the valid action that can be performed in that iteration or null if no valid action is found
+     */
+    @Override
+    public Action playTurn(ActionList actions, Action lastAction, GameMap map, Display display) {
+        if (currentState == null)
+        {
+            //Get first state if current state is null
+            currentState = getStates()[counter];
+        }
+        else{
+            //Revert changes in previous state
+            if (currentState.nextState(this))
+            {
+                //Get next state
+                currentState = getStates()[counter%CAPACITY];
+            }
 
+        }
+        currentState.adoptState(this);
+        Behaviour behaviour = currentState.getBehaviour();
+        counter++;
+        return behaviour.generateAction(this,map);
+    }
 }

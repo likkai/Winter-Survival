@@ -5,6 +5,7 @@ import edu.monash.fit2099.engine.actors.Behaviour;
 import edu.monash.fit2099.engine.actors.attributes.ActorAttributeOperation;
 import edu.monash.fit2099.engine.actors.attributes.BaseAttributes;
 import edu.monash.fit2099.engine.positions.GameMap;
+import game.states.stateBehaviours.SteelStateBehaviour;
 
 /**
  * <h1>Steel State</h1>
@@ -21,11 +22,11 @@ public class SteelState extends State {
         return HEALTH_INCREASE;
     }
 
-    public SteelState(Behaviour behaviour) {
-        super (behaviour);
+    public SteelState() {
+        super (new SteelStateBehaviour());
     }
 
-    public void adoptState(Actor actor, GameMap gameMap) {
+    public void adoptState(Actor actor) {
         actor.modifyStatsMaximum(BaseAttributes.HEALTH, ActorAttributeOperation.INCREASE,getHealthIncrease());
         actor.modifyAttribute(BaseAttributes.HEALTH, ActorAttributeOperation.INCREASE,getHealthIncrease());
     }

@@ -1,12 +1,11 @@
 package game.states.stateBehaviours;
 
 import edu.monash.fit2099.engine.actions.Action;
-import edu.monash.fit2099.engine.actions.DoNothingAction;
 import edu.monash.fit2099.engine.actors.Actor;
 import edu.monash.fit2099.engine.actors.Behaviour;
 import edu.monash.fit2099.engine.positions.GameMap;
 import edu.monash.fit2099.engine.positions.Location;
-import game.actions.FireDAction;
+import game.actions.InfernoAction;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -30,7 +29,7 @@ public class FireStateBehaviour implements Behaviour {
                 otherActor.add(actor);
             }
         }
-        return new FireDAction(otherActor);
+        return new InfernoAction(otherActor);
     }
 
 }

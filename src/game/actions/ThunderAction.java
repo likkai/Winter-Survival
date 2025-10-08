@@ -17,15 +17,11 @@ import java.util.Random;
  * @version 1.0.0
  */
 
-public class LightningDAction extends Action {
+public class ThunderAction extends Action {
 
-    Random rand = new Random();
-    private List<Actor> actors;
+    private final Random rand = new Random();
+    private static final int dmg = 40;
     private List<Location> location;
-
-    public LightningDAction(List<Location> locations) {
-        this.location = locations;
-    }
 
     @Override
     public String execute (Actor actor, GameMap gameMap) {
@@ -35,13 +31,18 @@ public class LightningDAction extends Action {
         while (hits > 0) {
             for (Location location : location) {
                 if (location.containsAnActor()) {
-                    for (Actor hit : actors) {
-                        hit.hurt(40);
+                    Actor target = location.getActor();
+                    if (actor != target){
+                        target.hurt(40);
                     }
+                }
+                else {
+                    return actor + " hit nothing."; //placeholder
                 }
             }
             hits--;
         }
+
         return null;
     }
 

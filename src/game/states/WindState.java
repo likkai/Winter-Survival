@@ -17,7 +17,7 @@ public class WindState extends State{
     }
 
     @Override
-    public void adoptState(Actor actor, GameMap gameMap) {
+    public void adoptState(Actor actor) {
 
     }
 

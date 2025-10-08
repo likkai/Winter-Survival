@@ -23,9 +23,8 @@ public abstract class State {
      * Adopt the current state and change the actor behaviour and attributes if applicable, and also
      * change the map if applicable
      * @param actor The actor that have this state
-     * @param gameMap The map the actor is on
      */
-    public abstract void adoptState(Actor actor, GameMap gameMap);
+    public abstract void adoptState(Actor actor);
 
     /**
      * Allow the actor to change to next state

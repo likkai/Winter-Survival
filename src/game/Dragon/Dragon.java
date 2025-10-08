@@ -12,7 +12,8 @@ public abstract class Dragon extends Actor {
         super(name, displayChar, hitPoints);
     }
 
-    private final State[] states = new State[3];
+    private State[] states = new State[3];
+    private State state;
 
     /**
      * Getter method with defensive copying for states
@@ -21,4 +22,14 @@ public abstract class Dragon extends Actor {
     public State[] getStates() {
         return Arrays.copyOf(states, states.length);
     }
+
+    public void setStates(State[] states) {
+        this.states = states;
+    }
+
+    public void addStates(State state) {
+        this.state = state;
+    }
+
+
 }

@@ -3,6 +3,7 @@ package game.states;
 import edu.monash.fit2099.engine.actors.Actor;
 import edu.monash.fit2099.engine.actors.Behaviour;
 import edu.monash.fit2099.engine.positions.GameMap;
+import game.states.stateBehaviours.LightningStateBehaviour;
 
 /**
  * <h1>Lightning State</h1>
@@ -14,13 +15,13 @@ import edu.monash.fit2099.engine.positions.GameMap;
  * @version 1.0.0
  * */
 
-public class LightingState extends State{
+public class LightningState extends State{
 
-    public LightingState(Behaviour behaviour) {
-        super (behaviour);
+    public LightningState() {
+        super (new LightningStateBehaviour());
     }
 
-    public void adoptState(Actor actor, GameMap gameMap) {
+    public void adoptState(Actor actor) {
 
     }
 

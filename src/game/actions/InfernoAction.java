@@ -15,11 +15,11 @@ import java.util.List;
  * @version 1.0.0
  */
 
-public class FireDAction extends Action {
+public class InfernoAction extends Action {
 
     private List<Actor> actors;
 
-    public FireDAction(List<Actor> actors) {
+    public InfernoAction(List<Actor> actors) {
         this.actors = actors;
     }
 

@@ -5,17 +5,44 @@ import edu.monash.fit2099.engine.actors.Actor;
 import edu.monash.fit2099.engine.capabilities.Status;
 import edu.monash.fit2099.engine.positions.Location;
 
+/**
+ * A class representing BleedStatus
+ * @author Ben Chong Wei Heng
+ * @version 1.0.0
+ */
 public class BleedStatus implements Status {
 
+    /**
+     * The remaining duration that the bleed lasts for
+     */
     private int duration;
+
+    /**
+     * The amount of damage dealt in one tick
+     */
     private final int damage;
+
+    /**
+     * The minimum duration that this status can reduce to
+     */
     private final static int minDuration = 0;
 
+    /**
+     * Constructor for the BleedStatus class
+     * @param duration the remaining duration that the bleed lasts for
+     * @param damage the amount of damage dealt in one tick
+     */
     public BleedStatus(int duration, int damage) {
         this.duration = duration;
         this.damage = damage;
     }
 
+    /**
+     * Called once per tick to update the status of the game entity.
+     *
+     * @param gameEntity the entity this status is attached to
+     * @param location the location of the entity
+     */
     @Override
     public void tickStatus(GameEntity gameEntity, Location location) {
         if (location.containsAnActor()) {
@@ -30,6 +57,11 @@ public class BleedStatus implements Status {
         }
     }
 
+    /**
+     * Indicates whether the target is still bleeding.
+     *
+     * @return true if the remaining duration is greater than 0, false otherwise
+     */
     @Override
     public boolean isStatusActive() {
         return duration > minDuration;

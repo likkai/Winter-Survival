@@ -1,7 +1,7 @@
 /**
  * A package that stores all positions
  */
-package game.positions;
+package game.grounds;
 
 import edu.monash.fit2099.engine.positions.Ground;
 

@@ -1,9 +1,18 @@
 package game.capabilities;
 
-import edu.monash.fit2099.engine.GameEntity;
 import game.CoatingTypes;
-import game.weapons.WeaponItem;
 
+/**
+ * Coatable interface to represent a coatable.
+ * @author Ben Chong Wei Heng
+ * @version 1.0.0
+ */
 public interface Coatable {
-    String coatedBy(CoatingTypes coating);
+
+    /**
+     * Method to show that the coatable is coat by a coating types
+     * @param coatingTypes the coating types that coat the coatable
+     * @return A string that shows that the coatable has been coated
+     */
+    String coatedBy(CoatingTypes coatingTypes);
 }

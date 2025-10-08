@@ -9,7 +9,7 @@ import edu.monash.fit2099.engine.items.Item;
 import edu.monash.fit2099.engine.positions.GameMap;
 import edu.monash.fit2099.engine.positions.Location;
 import game.capabilities.Teleportable;
-import game.positions.Fire;
+import game.grounds.Fire;
 
 import java.util.List;
 

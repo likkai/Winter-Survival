@@ -9,14 +9,38 @@ import game.Abilities;
 import game.animals.AnimalAttributes;
 import game.players.PlayerAttributes;
 
+
+/**
+ * A class representing FrostbittenStatus
+ * @author Ben Chong Wei Heng
+ * @version 1.0.0
+ */
 public class FrostbittenStatus implements Status {
+
+    /**
+     * The remaining duration that the frost lasts for
+     */
     private int duration;
+
+    /**
+     * The minimum duration that this status can reduce to
+     */
     private final static int minDuration = 0;
 
+    /**
+     * Constructor for the FrostbittenStatus class
+     * @param duration the remaining duration that the frost lasts for
+     */
     public FrostbittenStatus(int duration) {
         this.duration = duration;
     }
 
+    /**
+     * Called once per tick to update the status of the game entity.
+     *
+     * @param gameEntity the entity this status is attached to
+     * @param location the location of the entity
+     */
     @Override
     public void tickStatus(GameEntity gameEntity, Location location) {
         if (location.containsAnActor()) {
@@ -32,6 +56,11 @@ public class FrostbittenStatus implements Status {
         }
     }
 
+    /**
+     * Indicates whether the target is still frostbitten.
+     *
+     * @return true if the remaining duration is greater than 0, false otherwise
+     */
     @Override
     public boolean isStatusActive() {
         return duration > minDuration;

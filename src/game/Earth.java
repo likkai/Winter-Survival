@@ -7,9 +7,9 @@ import edu.monash.fit2099.engine.positions.DefaultGroundCreator;
 import edu.monash.fit2099.engine.positions.GameMap;
 import edu.monash.fit2099.engine.positions.Location;
 import edu.monash.fit2099.engine.positions.World;
-import game.items.TeleDoor;
-import game.items.TeleportCube;
-import game.items.TeleportationCircle;
+import game.teleportitems.TeleDoor;
+import game.teleportitems.TeleportCube;
+import game.teleportitems.TeleportationCircle;
 import game.animals.Bear;
 import game.animals.Deer;
 import game.animals.Wolf;
@@ -18,9 +18,10 @@ import game.grounds.Snow;
 import game.grounds.WildAppleTree;
 import game.grounds.YewBerryTree;
 import game.players.Player;
-import game.positions.Caves;
-import game.positions.Meadows;
-import game.positions.Tundra;
+import game.grounds.Caves;
+import game.grounds.Meadows;
+import game.grounds.Spawners;
+import game.grounds.Tundra;
 import game.weapons.Axe;
 import game.weapons.Bow;
 import game.weapons.Torch;
@@ -61,9 +62,9 @@ public class Earth extends World {
         GameMap gameMap = new GameMap("Forest", groundCreator, map);
         this.addGameMap(gameMap);
 
-        Tundra forestTundra = new Tundra("Forest Tundra");
-        Caves forestCaves = new Caves("Forest Caves");
-        Meadows forestMeadows = new Meadows("Forest Meadows");
+        Spawners forestTundra = new Tundra("Forest Tundra");
+        Spawners forestCaves = new Caves("Forest Caves");
+        Spawners forestMeadows = new Meadows("Forest Meadows");
 
         forestTundra.addPool(List.of(
                 () -> new Bear("Tundra Bear (Forest) " + GlobalCounter.getNext(), 'B', 200)
@@ -85,9 +86,9 @@ public class Earth extends World {
         GameMap plains = new GameMap("Plains", groundCreator, map);
         this.addGameMap(plains);
 
-        Tundra plainsTundra = new Tundra("Plains Tundra");
-        Caves plainsCaves = new Caves("Plains Caves");
-        Meadows plainsMeadows = new Meadows("Plains Meadows");
+        Spawners plainsTundra = new Tundra("Plains Tundra");
+        Spawners plainsCaves = new Caves("Plains Caves");
+        Spawners plainsMeadows = new Meadows("Plains Meadows");
 
         plainsTundra.addPool(List.of(
                 () -> new Wolf("Tundra Wolf (Plains) " + GlobalCounter.getNext(), 'e', 100)
@@ -119,8 +120,9 @@ public class Earth extends World {
         Actor deer2 = new Deer("Deery",'d',50);
         gameMap.at(1, 3).addActor(deer2);
 
-
-        player.addItemToInventory(new TeleportCube("Teleport Cube",plains.at(0, 0)));
+        List<Location> oneLocation = new ArrayList<>();
+        oneLocation.add(plains.at(0, 0));
+        player.addItemToInventory(new TeleportCube("Teleport Cube",oneLocation));
 
         List<Location> locations1 = new ArrayList<>();
         locations1.add(plains.at(0, 0));

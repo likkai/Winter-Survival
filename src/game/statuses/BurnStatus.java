@@ -19,7 +19,7 @@ public class BurnStatus implements Status {
     /**
      * The amount of damage dealt in one burn tick
      */
-    private final int burnDamage;
+    private int burnDamage;
 
     /**
      * The remaining duration that the burn lasts for
@@ -32,13 +32,74 @@ public class BurnStatus implements Status {
     private final static int minDuration = 0;
 
     /**
+     * The number of duration that will decrease per turn
+     */
+    private final static int AGE_DECREMENT = 1;
+
+    /**
      * Constructor for the BurnStatus class
      * @param burnDamage the amount of damage dealt in one burn tick
      * @param duration the remaining duration that the burn lasts for
      */
     public BurnStatus(int burnDamage, int duration) {
+        this.setBurnDamage(burnDamage);
+        this.setDuration(duration);
+    }
+
+    /**
+     * A getter for burnDamage
+     * @return the amount of damage dealt in one burn tick
+     */
+    public int getBurnDamage() {
+        return burnDamage;
+    }
+
+    /**
+     * A setter for burnDamage
+     * @param burnDamage the amount of damage dealt in one burn tick
+     */
+    public void setBurnDamage(int burnDamage) {
         this.burnDamage = burnDamage;
+    }
+
+    /**
+     * A getter for the duration
+     * @return the remaining duration that the burn lasts for
+     */
+    public int getDuration() {
+        return this.duration;
+    }
+
+    /**
+     * A setter for the duration
+     * @param duration the remaining duration that the burn lasts for
+     */
+    public void setDuration(int duration) {
         this.duration = duration;
+    }
+
+    /**
+     * A method to decrease the duration based on the decrement
+     * @param decrement the number of duration that is decreased
+     */
+    public void decrementDuration(int decrement){
+        this.setDuration(this.getDuration() - decrement);
+    }
+
+    /**
+     * A getter for the MIN_DURATION
+     * @return the minimum duration that this burn status can reduce to
+     */
+    public int getMinDuration() {
+        return minDuration;
+    }
+
+    /**
+     * A getter for the AGE_DECREMENT
+     * @return the number of duration that will decrease per turn
+     */
+    public int getAgeDecrement() {
+        return AGE_DECREMENT;
     }
 
     /**
@@ -52,12 +113,12 @@ public class BurnStatus implements Status {
 
         if (location.containsAnActor()) {
             Actor actor = location.getActor();
-            actor.hurt(burnDamage);
-            duration--;
+            actor.hurt(this.getBurnDamage());
+            this.decrementDuration(this.getAgeDecrement());
 
             if(!actor.isConscious()){
                 actor.unconscious(location.map());
-                duration = minDuration;
+                this.setDuration(this.getMinDuration());
             }
         }
     }
@@ -69,7 +130,7 @@ public class BurnStatus implements Status {
      */
     @Override
     public boolean isStatusActive() {
-        return duration > minDuration;
+        return this.getDuration() > this.getMinDuration();
     }
 
 }

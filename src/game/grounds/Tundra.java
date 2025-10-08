@@ -1,15 +1,12 @@
-package game.positions;
+package game.grounds;
 
 import edu.monash.fit2099.engine.actors.Actor;
 import edu.monash.fit2099.engine.actors.attributes.ActorAttributeOperation;
 import edu.monash.fit2099.engine.actors.attributes.BaseAttributes;
-import edu.monash.fit2099.engine.positions.Ground;
 import edu.monash.fit2099.engine.positions.Location;
 import game.Abilities;
 
-import java.util.ArrayList;
 import java.util.List;
-import java.util.Random;
 import java.util.function.Supplier;
 
 /**
@@ -18,10 +15,9 @@ import java.util.function.Supplier;
  * @author Brand Chong
  * @version 1.0.0
  */
-public class Tundra extends Ground {
+public class Tundra extends Spawners {
 
-    private static final Random random = new Random();
-    private final List<Supplier<Actor>> spawnPool = new ArrayList<>();
+    private static final int ADDITIONAL_HEALTH = 10;
 
     /**
      * Constructor for Tundra class
@@ -29,16 +25,6 @@ public class Tundra extends Ground {
      */
     public Tundra(String name) {
         super('_', name);
-    }
-
-    /**
-     * Add animal suppliers to the spawn pool of this Tundra.
-     * Each supplier creates a new animal when called.
-     *
-     * @param animals the list of animal suppliers that can spawn in this Tundra
-     */
-    public void addPool(List<Supplier<Actor>> animals) {
-        this.spawnPool.addAll(animals);
     }
 
     /**
@@ -51,6 +37,7 @@ public class Tundra extends Ground {
     public void tick(Location location) {
         super.tick(location);
         int chance = random.nextInt(100);
+        List<Supplier<Actor>> spawnPool = this.getPool();
 
         // Spawn rate is 5%
         if (chance < 5) {
@@ -59,7 +46,7 @@ public class Tundra extends Ground {
                 Actor animal = supplier.get();
 
                 // Animals spawned in Tundra have 10 more HP than usual and are cold resistant
-                animal.modifyStatsMaximum(BaseAttributes.HEALTH, ActorAttributeOperation.INCREASE, 10);
+                animal.modifyStatsMaximum(BaseAttributes.HEALTH, ActorAttributeOperation.INCREASE, ADDITIONAL_HEALTH);
                 animal.enableAbility(Abilities.COLD_RESISTANT);
 
                 location.addActor(animal);

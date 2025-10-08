@@ -25,8 +25,25 @@ public class TeleportAction extends Action {
      * Random number generator
      */
     private final static Random random = new Random();
+
+    /**
+     * The radius of the surrounding location search
+     */
+    private final static int AREA_OF_EFFECT = 10;
+
+    /**
+     * The teleportable used to teleport
+     */
     private final Teleportable teleportable;
+
+    /**
+     * The destination of the teleportation
+     */
     private final Location destination;
+
+    /**
+     * The direction of the teleportation
+     */
     private final String direction;
 
     /**
@@ -78,7 +95,7 @@ public class TeleportAction extends Action {
      * @return a destination that the actor would be teleported to, null if no available locations are found
      */
     public Location getRandomDestination(Actor actor, GameMap map) {
-        List<Location> surroundingLocations = new ArrayList<>(map.locationOf(actor).getNearbyLocations(10));
+        List<Location> surroundingLocations = new ArrayList<>(map.locationOf(actor).getNearbyLocations(AREA_OF_EFFECT));
         Location finalLocation = null;
         while (!surroundingLocations.isEmpty()) {
             Location location = surroundingLocations.remove(random.nextInt(surroundingLocations.size()));

@@ -2,19 +2,31 @@ package game.states;
 
 import edu.monash.fit2099.engine.actors.Actor;
 import edu.monash.fit2099.engine.actors.Behaviour;
-import edu.monash.fit2099.engine.positions.GameMap;
 
 public abstract class State {
 
-    public State(Behaviour behaviour) {
+    public State(Behaviour behaviour,int probability) {
         setBehaviour(behaviour);
+        setProbability(probability);
     }
 
+    public static final int MAX_PROBABILITY = 100;
+    private int probability;
     private Behaviour behaviour;
     public Behaviour getBehaviour() {
         return behaviour;
     }
 
+    public int getProbability() {
+        return probability;
+    }
+
+    public int getMaxProbability() {
+        return MAX_PROBABILITY;
+    }
+    public void setProbability(int probability) {
+        this.probability = probability;
+    }
     public void setBehaviour(Behaviour behaviour) {
         this.behaviour = behaviour;
     }
@@ -29,8 +41,7 @@ public abstract class State {
     /**
      * Allow the actor to change to next state
      * @param actor The actor that have this state
-     * @param map The map the actor is on
      * @return The next state
      */
-    public abstract State nextState(Actor actor, GameMap map);
+    public abstract boolean nextState(Actor actor);
 }

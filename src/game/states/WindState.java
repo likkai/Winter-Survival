@@ -3,6 +3,7 @@ package game.states;
 import edu.monash.fit2099.engine.actors.Actor;
 import edu.monash.fit2099.engine.actors.Behaviour;
 import edu.monash.fit2099.engine.positions.GameMap;
+import game.states.stateBehaviours.WindStateBehaviour;
 
 /**
  * <h1>WindState</h1>
@@ -12,8 +13,8 @@ import edu.monash.fit2099.engine.positions.GameMap;
  * */
 public class WindState extends State{
 
-    public WindState(Behaviour behaviour) {
-        super(behaviour);
+    public WindState() {
+        super(new WindStateBehaviour());
     }
 
     @Override

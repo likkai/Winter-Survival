@@ -4,9 +4,10 @@ import edu.monash.fit2099.engine.actions.ActionList;
 import edu.monash.fit2099.engine.actors.Actor;
 import edu.monash.fit2099.engine.positions.Ground;
 import edu.monash.fit2099.engine.positions.Location;
-import game.CoatingTypes;
+import game.Abilities;
+import game.coatings.CoatingTypes;
 import game.actions.CoatAction;
-import game.capabilities.Coatable;
+import game.weapons.WeaponItem;
 
 /**
  * A class representing snow on the ground.
@@ -29,8 +30,10 @@ public class Snow extends Ground {
     public ActionList allowableActions(Actor actor, Location location, String direction) {
         ActionList actionsList = new ActionList();
         if(location.getActor() == actor){
-            for(Coatable item : actor.getItemInventoryAs(Coatable.class)){
-                actionsList.add(new CoatAction(item, CoatingTypes.SNOW, null));
+            for(WeaponItem item : actor.getItemInventoryAs(WeaponItem.class)){
+                if(item.hasAbility(Abilities.CAN_BE_COATED) && item.getCoating() != CoatingTypes.SNOW){
+                    actionsList.add(new CoatAction(item, CoatingTypes.SNOW, null));
+                }
             }
         }
         return actionsList;

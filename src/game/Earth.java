@@ -7,9 +7,9 @@ import edu.monash.fit2099.engine.positions.DefaultGroundCreator;
 import edu.monash.fit2099.engine.positions.GameMap;
 import edu.monash.fit2099.engine.positions.Location;
 import edu.monash.fit2099.engine.positions.World;
-import game.teleportitems.TeleDoor;
-import game.teleportitems.TeleportCube;
-import game.teleportitems.TeleportationCircle;
+import game.items.TeleDoor;
+import game.items.TeleportCube;
+import game.items.TeleportationCircle;
 import game.animals.Bear;
 import game.animals.Deer;
 import game.animals.Wolf;
@@ -122,7 +122,7 @@ public class Earth extends World {
 
         List<Location> oneLocation = new ArrayList<>();
         oneLocation.add(plains.at(0, 0));
-        player.addItemToInventory(new TeleportCube("Teleport Cube",oneLocation));
+//        player.addItemToInventory(new TeleportCube("Teleport Cube",oneLocation));
 
         List<Location> locations1 = new ArrayList<>();
         locations1.add(plains.at(0, 0));

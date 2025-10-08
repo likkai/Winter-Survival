@@ -5,14 +5,8 @@ import edu.monash.fit2099.engine.actors.Actor;
 import edu.monash.fit2099.engine.positions.Exit;
 import edu.monash.fit2099.engine.positions.GameMap;
 import edu.monash.fit2099.engine.positions.Location;
-import game.Abilities;
-import game.CoatingTypes;
 import game.actions.AttackAction;
-import game.capabilities.Coatable;
 import game.statuses.BleedStatus;
-import game.statuses.FrostbittenStatus;
-import game.statuses.PoisonStatus;
-
 import java.util.Random;
 
 /**
@@ -23,7 +17,7 @@ import java.util.Random;
  * @author Ben Chong Wei Heng
  * @version 1.0.0
  */
-public class Axe extends WeaponItem implements Coatable {
+public class Axe extends WeaponItem{
     private final Random random = new Random();
 
     /**
@@ -51,19 +45,8 @@ public class Axe extends WeaponItem implements Coatable {
         String result = super.attack(attacker, target, map);
         if(!result.contains("misses")){
             if(random.nextBoolean()){
-                target.addStatus(new BleedStatus(2, 10));
+                target.addStatus(new BleedStatus());
                 result += " Able to cause bleeding.";
-            }
-            if (this.getCoating() == CoatingTypes.YEWBERRY){
-                target.addStatus(new PoisonStatus(5,4));
-                result += " It also successfully poison the target.";
-            } else if (this.getCoating() == CoatingTypes.SNOW){
-                if (!target.hasAbility(Abilities.COLD_RESISTANT)){
-                    target.addStatus(new FrostbittenStatus(3));
-                    result += " It also successfully frostbitten the target.";
-                } else {
-                    result += " The target was not frostbitten.";
-                }
             }
         }
         return result;
@@ -89,16 +72,5 @@ public class Axe extends WeaponItem implements Coatable {
             }
         }
         return actionsList;
-    }
-
-    /**
-     * Method to show the axe has been coated by the coating types
-     * @param coating the coating that was coat on this weapon
-     * @return A string showing that the weapon being coated with
-     */
-    @Override
-    public String coatedBy(CoatingTypes coating) {
-        setCoating(coating);
-        return this.getClass().getSimpleName() + " is coated with " + coating;
     }
 }

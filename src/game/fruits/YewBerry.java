@@ -5,10 +5,8 @@ import edu.monash.fit2099.engine.actors.Actor;
 import edu.monash.fit2099.engine.actors.attributes.ActorAttributeOperation;
 import edu.monash.fit2099.engine.actors.attributes.BaseAttributes;
 import edu.monash.fit2099.engine.positions.GameMap;
-import game.CoatingTypes;
 import game.actions.CoatAction;
 import game.actions.EatAction;
-import game.capabilities.Coatable;
 
 /**
  * <h1>YewBerry</h1>

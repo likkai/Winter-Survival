@@ -1,7 +1,7 @@
 /**
  * A package to store all positions
  */
-package game.positions;
+package game.grounds;
 
 import game.statuses.BurnStatus;
 

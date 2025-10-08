@@ -16,12 +16,12 @@ public class PoisonStatus implements Status {
     /**
      * The duration that will happen for poison
      */
-    private static final int POISONDURATION = 5;
+    private static final int POISON_DURATION = 5;
 
     /**
      * The damage dealt for poison
      */
-    private static final int POISONDAMAGE = 4;
+    private static final int POISON_DAMAGE = 4;
 
     /**
      * The remaining duration that the poison lasts for
@@ -42,8 +42,8 @@ public class PoisonStatus implements Status {
      * Constructor for the PoisonStatus class
      */
     public PoisonStatus() {
-        this.setDuration(POISONDURATION);
-        this.setDamage(POISONDAMAGE);
+        this.setDuration(POISON_DURATION);
+        this.setDamage(POISON_DAMAGE);
     }
 
     /**
@@ -101,7 +101,7 @@ public class PoisonStatus implements Status {
      * @return the amount of minDuration
      */
     public int getMinDuration(){
-        return duration;
+        return minDuration;
     }
 
     /**

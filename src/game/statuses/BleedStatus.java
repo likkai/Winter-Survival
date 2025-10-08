@@ -15,12 +15,12 @@ public class BleedStatus implements Status {
     /**
      * The duration that will happen for bleeding
      */
-    private static final int BLEEDDURATION = 2;
+    private static final int BLEED_DURATION = 2;
 
     /**
      * The damage dealt for bleeding
      */
-    private static final int BLEEDDAMAGE = 10;
+    private static final int BLEED_DAMAGE = 10;
 
     /**
      * The remaining duration that the bleed lasts for
@@ -41,8 +41,8 @@ public class BleedStatus implements Status {
      * Constructor for the BleedStatus class
      */
     public BleedStatus() {
-        this.setDuration(BLEEDDURATION);
-        this.setDamage(BLEEDDAMAGE);
+        this.setDuration(BLEED_DURATION);
+        this.setDamage(BLEED_DAMAGE);
     }
 
     /**
@@ -100,7 +100,7 @@ public class BleedStatus implements Status {
      * @return the amount of minDuration
      */
     public int getMinDuration(){
-        return duration;
+        return minDuration;
     }
 
     /**

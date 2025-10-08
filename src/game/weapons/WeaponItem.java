@@ -5,13 +5,8 @@ import edu.monash.fit2099.engine.items.Item;
 import edu.monash.fit2099.engine.positions.GameMap;
 import edu.monash.fit2099.engine.weapons.Weapon;
 import game.Abilities;
-import game.coatings.CoatingEffect;
-import game.coatings.CoatingTypes;
-import game.coatings.SnowEffect;
-import game.coatings.YewBerryEffect;
+import game.effects.CoatingEffect;
 
-import java.util.HashMap;
-import java.util.Map;
 import java.util.Random;
 import java.util.function.Supplier;
 
@@ -40,12 +35,7 @@ public abstract class WeaponItem extends Item implements Weapon {
     /**
      * The weaponItem's coating
      */
-    private CoatingTypes coating = null;
-
-    /**
-     * A hashmap called coatingEffects that stores all the effects
-     */
-    private final Map<CoatingTypes, Supplier<CoatingEffect>> coatingEffects = new HashMap<>();
+    private Supplier<CoatingEffect> coating = null;
 
     /**
      * Constructor
@@ -62,8 +52,6 @@ public abstract class WeaponItem extends Item implements Weapon {
         this.damage = damage;
         this.verb = verb;
         this.hitRate = hitRate;
-        coatingEffects.put(CoatingTypes.YEWBERRY, YewBerryEffect::new);
-        coatingEffects.put(CoatingTypes.SNOW, SnowEffect::new);
     }
 
     /**
@@ -71,7 +59,7 @@ public abstract class WeaponItem extends Item implements Weapon {
      *
      * @param coating The coating of the weapon
      */
-    public void setCoating(CoatingTypes coating) {
+    public void setCoating(Supplier<CoatingEffect> coating) {
         if(this.hasAbility(Abilities.CAN_BE_COATED)){
             this.coating = coating;
         }
@@ -80,7 +68,7 @@ public abstract class WeaponItem extends Item implements Weapon {
     /**
      * A getter method to get the weaponItem's coating
      */
-    public CoatingTypes getCoating(){
+    public Supplier<CoatingEffect> getCoating(){
         return coating;
     }
 
@@ -101,12 +89,9 @@ public abstract class WeaponItem extends Item implements Weapon {
         target.hurt(damage);
         String result = String.format("%s %s %s for %d damage.", attacker, verb, target, damage);
 
-        if(coating != null){
-            Supplier<CoatingEffect> supplier = coatingEffects.get(coating);
-            if (supplier != null){
-                CoatingEffect effect = supplier.get();
-                result += effect.apply(target);
-            }
+        if(getCoating() != null){
+            CoatingEffect effect = getCoating().get();
+            result += effect.apply(target);
         }
         return result;
     }

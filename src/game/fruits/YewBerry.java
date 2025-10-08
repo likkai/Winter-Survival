@@ -6,10 +6,13 @@ import edu.monash.fit2099.engine.actors.attributes.ActorAttributeOperation;
 import edu.monash.fit2099.engine.actors.attributes.BaseAttributes;
 import edu.monash.fit2099.engine.positions.GameMap;
 import game.Abilities;
-import game.coatings.CoatingTypes;
+import game.effects.CoatingEffect;
 import game.actions.CoatAction;
 import game.actions.EatAction;
+import game.effects.YewBerryEffect;
 import game.weapons.WeaponItem;
+
+import java.util.function.Supplier;
 
 /**
  * <h1>YewBerry</h1>
@@ -18,6 +21,8 @@ import game.weapons.WeaponItem;
  * @version 1.0.0
  * */
 public class YewBerry extends Fruit{
+
+    public static final Supplier<CoatingEffect> YEWBERRY_SUPPLIER = YewBerryEffect::new;
 
     /**
      * Constructor for this class
@@ -49,8 +54,8 @@ public class YewBerry extends Fruit{
         ActionList actionsList = new ActionList();
         actionsList.add(new EatAction(this));
         for(WeaponItem item : owner.getItemInventoryAs(WeaponItem.class)){
-            if(item.hasAbility(Abilities.CAN_BE_COATED)  && item.getCoating() != CoatingTypes.YEWBERRY){
-                actionsList.add(new CoatAction(item, CoatingTypes.YEWBERRY, this));
+            if(item.hasAbility(Abilities.CAN_BE_COATED)  && item.getCoating() != YEWBERRY_SUPPLIER){
+                actionsList.add(new CoatAction(item, YEWBERRY_SUPPLIER,"YewBerry", this));
             }
         }
         return actionsList;

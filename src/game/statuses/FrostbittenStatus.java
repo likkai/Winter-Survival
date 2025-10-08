@@ -20,7 +20,7 @@ public class FrostbittenStatus implements Status {
     /**
      * The duration that will happen for frostbitten
      */
-    private static final int FROSTDURATION = 3;
+    private static final int FROST_DURATION = 3;
 
     /**
      * The remaining duration that the frost lasts for
@@ -36,7 +36,7 @@ public class FrostbittenStatus implements Status {
      * Constructor for the FrostbittenStatus class
      */
     public FrostbittenStatus() {
-        this.setDuration(FROSTDURATION);
+        this.setDuration(FROST_DURATION);
     }
 
     /**
@@ -80,7 +80,7 @@ public class FrostbittenStatus implements Status {
      * @return the amount of minDuration
      */
     public int getMinDuration(){
-        return duration;
+        return minDuration;
     }
 
     /**

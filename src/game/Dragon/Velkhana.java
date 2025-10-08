@@ -15,20 +15,10 @@ public class Velkhana extends Dragon{
 
     public Velkhana(String name, char displayChar, int hitPoints) {
         super(name, displayChar, hitPoints);
-        this.addStates(new WindState());
-        this.addStates(new IceState());
-        this.addStates(new EarthState());
+        this.addState(new WindState());
+        this.addState(new IceState());
+        this.addState(new EarthState());
     }
 
-    @Override
-    public Action playTurn(ActionList actions, Action lastAction, GameMap map, Display display) {
-        for (State state: getStates()) {
-            Behaviour stateBehaviour = state.getBehaviour();
-            Action action = stateBehaviour.generateAction(this, map);
-            if(action != null)
-                return action;
-        }
-        return new DoNothingAction();
-    }
 
 }

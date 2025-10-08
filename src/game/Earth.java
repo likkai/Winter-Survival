@@ -86,9 +86,9 @@ public class Earth extends World {
         GameMap plains = new GameMap("Plains", groundCreator, map);
         this.addGameMap(plains);
 
-        Tundra plainsTundra = new Tundra("Plains Tundra");
-        Caves plainsCaves = new Caves("Plains Caves");
-        Meadows plainsMeadows = new Meadows("Plains Meadows");
+        Spawners plainsTundra = new Tundra("Plains Tundra");
+        Spawners plainsCaves = new Caves("Plains Caves");
+        Spawners plainsMeadows = new Meadows("Plains Meadows");
 
         plainsTundra.addPool(List.of(
                 () -> new Wolf("Tundra Wolf (Plains) " + GlobalCounter.getNext(), 'e', 100)

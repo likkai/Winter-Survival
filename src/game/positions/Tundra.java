@@ -17,6 +17,8 @@ import java.util.function.Supplier;
  */
 public class Tundra extends Spawners {
 
+    private static final int ADDITIONAL_HEALTH = 10;
+
     /**
      * Constructor for Tundra class
      * @param name the name of the Tundra
@@ -44,7 +46,7 @@ public class Tundra extends Spawners {
                 Actor animal = supplier.get();
 
                 // Animals spawned in Tundra have 10 more HP than usual and are cold resistant
-                animal.modifyStatsMaximum(BaseAttributes.HEALTH, ActorAttributeOperation.INCREASE, 10);
+                animal.modifyStatsMaximum(BaseAttributes.HEALTH, ActorAttributeOperation.INCREASE, ADDITIONAL_HEALTH);
                 animal.enableAbility(Abilities.COLD_RESISTANT);
 
                 location.addActor(animal);

@@ -13,6 +13,16 @@ import edu.monash.fit2099.engine.positions.Location;
 public class BleedStatus implements Status {
 
     /**
+     * The duration that will happen for bleeding
+     */
+    private static final int BLEED_DURATION = 2;
+
+    /**
+     * The damage dealt for bleeding
+     */
+    private static final int BLEED_DAMAGE = 10;
+
+    /**
      * The remaining duration that the bleed lasts for
      */
     private int duration;
@@ -20,7 +30,7 @@ public class BleedStatus implements Status {
     /**
      * The amount of damage dealt in one tick
      */
-    private final int damage;
+    private int damage;
 
     /**
      * The minimum duration that this status can reduce to
@@ -29,12 +39,10 @@ public class BleedStatus implements Status {
 
     /**
      * Constructor for the BleedStatus class
-     * @param duration the remaining duration that the bleed lasts for
-     * @param damage the amount of damage dealt in one tick
      */
-    public BleedStatus(int duration, int damage) {
-        this.duration = duration;
-        this.damage = damage;
+    public BleedStatus() {
+        this.setDuration(BLEED_DURATION);
+        this.setDamage(BLEED_DAMAGE);
     }
 
     /**
@@ -58,12 +66,50 @@ public class BleedStatus implements Status {
     }
 
     /**
+     * A getter for duration
+     * @return the amount of duration
+     */
+    public int getDuration(){
+        return duration;
+    }
+
+    /**
+     * A setter for duration
+     */
+    public void setDuration(int duration){
+        this.duration = duration;
+    }
+
+    /**
+     * A getter for Damage
+     * @return the amount of damage dealt in one tick
+     */
+    public int getDamage(){
+        return duration;
+    }
+
+    /**
+     * A setter for Damage
+     */
+    public void setDamage(int damage){
+        this.damage = damage;
+    }
+
+    /**
+     * A getter for minDuration
+     * @return the amount of minDuration
+     */
+    public int getMinDuration(){
+        return minDuration;
+    }
+
+    /**
      * Indicates whether the target is still bleeding.
      *
      * @return true if the remaining duration is greater than 0, false otherwise
      */
     @Override
     public boolean isStatusActive() {
-        return duration > minDuration;
+        return this.getDuration() > this.getMinDuration();
     }
 }

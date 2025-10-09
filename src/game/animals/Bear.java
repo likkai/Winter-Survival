@@ -6,6 +6,7 @@ import edu.monash.fit2099.engine.actors.attributes.BaseActorAttribute;
 import edu.monash.fit2099.engine.items.Item;
 import edu.monash.fit2099.engine.positions.GameMap;
 import game.Abilities;
+import game.CommonAttributes;
 import game.actions.TameAction;
 import game.behaviours.AttackBehaviour;
 import game.behaviours.FollowBehaviour;
@@ -24,6 +25,10 @@ import game.weapons.Claw;
  */
 public class Bear extends Animal implements Tameable  {
 
+    /**
+     * The initial health level of the bear
+     */
+    private static final int INITIAL_HEALTH = 50;
 
     /**
      * The constructor of the Bear class.
@@ -37,7 +42,7 @@ public class Bear extends Animal implements Tameable  {
         super(name, displayChar, hitPoints);
         setIntrinsicWeapon(new Claw());
         this.addBehaviour(AttackBehaviour.PRIORITY,new AttackBehaviour());
-        this.addNewStatistic(AnimalAttributes.WARMTH_LEVEL, new BaseActorAttribute(50));
+        this.addNewStatistic(CommonAttributes.WARMTH_LEVEL, new BaseActorAttribute(INITIAL_HEALTH));
     }
 
     /**

@@ -6,8 +6,7 @@ import edu.monash.fit2099.engine.actors.attributes.ActorAttributeOperation;
 import edu.monash.fit2099.engine.capabilities.Status;
 import edu.monash.fit2099.engine.positions.Location;
 import game.Abilities;
-import game.animals.AnimalAttributes;
-import game.players.PlayerAttributes;
+import game.CommonAttributes;
 
 
 /**
@@ -16,6 +15,11 @@ import game.players.PlayerAttributes;
  * @version 1.0.0
  */
 public class FrostbittenStatus implements Status {
+
+    /**
+     * The duration that will happen for frostbitten
+     */
+    private static final int FROST_DURATION = 3;
 
     /**
      * The remaining duration that the frost lasts for
@@ -29,10 +33,9 @@ public class FrostbittenStatus implements Status {
 
     /**
      * Constructor for the FrostbittenStatus class
-     * @param duration the remaining duration that the frost lasts for
      */
-    public FrostbittenStatus(int duration) {
-        this.duration = duration;
+    public FrostbittenStatus() {
+        this.setDuration(FROST_DURATION);
     }
 
     /**
@@ -46,14 +49,33 @@ public class FrostbittenStatus implements Status {
         if (location.containsAnActor()) {
             Actor actor = location.getActor();
             if (!actor.hasAbility(Abilities.COLD_RESISTANT)){
-                if(actor.hasStatistic(AnimalAttributes.WARMTH_LEVEL)){
-                    actor.modifyAttribute(AnimalAttributes.WARMTH_LEVEL, ActorAttributeOperation.DECREASE, 1);
-                } else if (actor.hasStatistic(PlayerAttributes.WARMTH_LEVEL)){
-                    actor.modifyAttribute(PlayerAttributes.WARMTH_LEVEL, ActorAttributeOperation.DECREASE, 1);
-                }
+                actor.modifyAttribute(CommonAttributes.WARMTH_LEVEL, ActorAttributeOperation.DECREASE, 1);
             }
             duration--;
         }
+    }
+
+    /**
+     * A getter for duration
+     * @return the amount of duration
+     */
+    public int getDuration(){
+        return duration;
+    }
+
+    /**
+     * A setter for duration
+     */
+    public void setDuration(int duration){
+        this.duration = duration;
+    }
+
+    /**
+     * A getter for minDuration
+     * @return the amount of minDuration
+     */
+    public int getMinDuration(){
+        return minDuration;
     }
 
     /**
@@ -63,6 +85,6 @@ public class FrostbittenStatus implements Status {
      */
     @Override
     public boolean isStatusActive() {
-        return duration > minDuration;
+        return this.getDuration() > this.getMinDuration();
     }
 }

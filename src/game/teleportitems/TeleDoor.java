@@ -1,27 +1,23 @@
 /**
- * A package that stores all items
+ * A package that stores all teleport items
  */
-package game.items;
+package game.teleportitems;
 
 import edu.monash.fit2099.engine.actions.ActionList;
 import edu.monash.fit2099.engine.actors.Actor;
-import edu.monash.fit2099.engine.items.Item;
 import edu.monash.fit2099.engine.positions.GameMap;
 import edu.monash.fit2099.engine.positions.Location;
 import game.capabilities.Teleportable;
-import game.positions.Fire;
+import game.grounds.Fire;
 
 import java.util.List;
 
 /**
- * A class that represents a Tele-Door
+ * A class that represents a TeleD=-Door
+ * @author Lee Zhe Qi
+ * @version 1.0.0
  */
-public class TeleDoor extends Item implements Teleportable {
-
-    /**
-     * The list of locations to teleport to
-     */
-    private final List<Location> destinations;
+public class TeleDoor extends TeleportItem {
 
     /**
      * The radius of the burning tiles
@@ -39,8 +35,23 @@ public class TeleDoor extends Item implements Teleportable {
      * @param destinations the list of locations to teleport to
      */
     public TeleDoor(String name, List<Location> destinations) {
-        super(name,'#',false);
-        this.destinations = destinations;
+        super(name,destinations,'#',false);
+    }
+
+    /**
+     * A getter for RADIUS
+     * @return the radius of the burning tiles
+     */
+    public int getRadius(){
+        return RADIUS;
+    }
+
+    /**
+     * A getter for the FIRE_DURATION
+     * @return the number of turns that the fire lasts for
+     */
+    public int getFireDuration(){
+        return FIRE_DURATION;
     }
 
     /**
@@ -53,7 +64,7 @@ public class TeleDoor extends Item implements Teleportable {
     public ActionList allowableActions(Location location) {
         Actor actor = location.getActor();
         ActionList actionsList = new ActionList();
-        for (Location destination : destinations) {
+        for (Location destination : this.getDestinations()) {
             actionsList.add(Teleportable.generateTeleportAction(destination,actor,this));
         }
         return actionsList;
@@ -62,6 +73,7 @@ public class TeleDoor extends Item implements Teleportable {
 
     /**
      * A method to show the actor teleporting using the Tele-Door
+     * Additionally activates all effects that trigger upon the use of the Tele-Door
      * @param actor the actor using this Tele-Door
      * @param map the map that the actor is in
      * @param destination the destination of the teleportation
@@ -70,7 +82,7 @@ public class TeleDoor extends Item implements Teleportable {
     @Override
     public String teleportedBy(Actor actor, GameMap map, Location destination) {
         setSurroundingsOnFire(destination);
-        return actor + " attempts to teleport to " + destination + " using " + this;
+        return this.getTeleportString(actor,destination);
 
     }
 
@@ -79,8 +91,8 @@ public class TeleDoor extends Item implements Teleportable {
      * @param destination the location that will have all of their surrounding locations burnt
      */
     private void setSurroundingsOnFire(Location destination) {
-        for (Location location: destination.getNearbyLocations(RADIUS)){
-            location.setGround(new Fire(FIRE_DURATION));
+        for (Location location: destination.getNearbyLocations(this.getRadius())){
+            location.setGround(new Fire(this.getFireDuration()));
         }
     }
 }

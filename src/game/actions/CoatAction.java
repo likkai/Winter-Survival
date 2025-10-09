@@ -4,8 +4,11 @@ import edu.monash.fit2099.engine.actions.Action;
 import edu.monash.fit2099.engine.actors.Actor;
 import edu.monash.fit2099.engine.items.Item;
 import edu.monash.fit2099.engine.positions.GameMap;
-import game.CoatingTypes;
-import game.capabilities.Coatable;
+import game.Abilities;
+import game.effects.CoatingEffect;
+import game.weapons.WeaponItem;
+
+import java.util.function.Supplier;
 
 
 /**
@@ -17,14 +20,19 @@ import game.capabilities.Coatable;
 public class CoatAction extends Action {
 
     /**
-     * A coatable object
+     * A weaponItem object
      */
-    private Coatable coatable;
+    private WeaponItem weaponItem;
 
     /**
-     * A coating types used on the coatable
+     * A coating types used on the weaponItem
      */
-    private CoatingTypes coatingTypes;
+    private Supplier<CoatingEffect> coatingTypes;
+
+    /**
+     * The material used
+     */
+    private String material;
 
     /**
      * The item used to coat if present
@@ -33,13 +41,15 @@ public class CoatAction extends Action {
 
     /**
      * A constructor for the CoatAction Class
-     * @param coatable A coatable object
+     * @param weaponItem A weapon being coated
      * @param coatingTypes A coating types used on the coatable
+     * @param material The material used
      * @param itemUsedToCoat The item used to coat if present
      */
-    public CoatAction(Coatable coatable, CoatingTypes coatingTypes, Item itemUsedToCoat) {
-        setCoatable(coatable);
+    public CoatAction(WeaponItem weaponItem, Supplier<CoatingEffect> coatingTypes, String material, Item itemUsedToCoat) {
+        setWeaponItem(weaponItem);
         setCoatingTypes(coatingTypes);
+        setMaterial(material);
         setItemUsedToCoat(itemUsedToCoat);
     }
 
@@ -47,31 +57,31 @@ public class CoatAction extends Action {
      * Getter method for coatable attribute
      * @return A coatable object
      */
-    private Coatable getCoatable() {
-        return coatable;
+    private WeaponItem getWeaponItem() {
+        return weaponItem;
     }
 
     /**
-     * Getter method for coatingTypes attribute
-     * @return A coating types used on the coatable
+     * Getter method for material attribute
+     * @return A material string
      */
-    private CoatingTypes getCoatingTypes(){
-        return coatingTypes;
+    private String getMaterial() {
+        return material;
     }
 
     /**
      * Setter method for coatable attribute
-     * @param coatable A coatable object
+     * @param weaponItem A weaponItem object
      */
-    private void setCoatable(Coatable coatable) {
-        this.coatable = coatable;
+    private void setWeaponItem(WeaponItem weaponItem) {
+        this.weaponItem = weaponItem;
     }
 
     /**
      * Setter method for coatingTypes attribute
      * @param coatingTypes A coating types used on the coatable
      */
-    private void setCoatingTypes(CoatingTypes coatingTypes){
+    private void setCoatingTypes(Supplier<CoatingEffect> coatingTypes){
         this.coatingTypes = coatingTypes;
     }
 
@@ -81,6 +91,14 @@ public class CoatAction extends Action {
      */
     private void setItemUsedToCoat(Item itemUsedToCoat){
         this.itemUsedToCoat = itemUsedToCoat;
+    }
+
+    /**
+     * Setter method for material attribute
+     * @return A material string
+     */
+    private void setMaterial(String material) {
+        this.material = material;
     }
 
     /**
@@ -96,7 +114,10 @@ public class CoatAction extends Action {
         if (itemUsedToCoat != null){
             actor.removeItemFromInventory(itemUsedToCoat);
         }
-        return getCoatable().coatedBy(coatingTypes);
+        if(weaponItem.hasAbility(Abilities.CAN_BE_COATED)){
+            weaponItem.setCoating(coatingTypes);
+        }
+        return getWeaponItem().getClass().getSimpleName() + " has been coated with " + getMaterial();
     }
 
     /**
@@ -106,6 +127,6 @@ public class CoatAction extends Action {
      */
     @Override
     public String menuDescription(Actor actor) {
-        return actor + " will coat " + getCoatable().getClass().getSimpleName() + " with " + getCoatingTypes();
+        return actor + " will coat " + getWeaponItem().getClass().getSimpleName() + " with " + getMaterial();
     }
 }

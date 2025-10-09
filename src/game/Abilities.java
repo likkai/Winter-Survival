@@ -25,4 +25,8 @@ public enum Abilities {
      * Ability to show that this actor is the player
      */
     IS_PLAYER,
+    /**
+     * Ability to show that this weaponItem can be coated
+     */
+    CAN_BE_COATED
 }

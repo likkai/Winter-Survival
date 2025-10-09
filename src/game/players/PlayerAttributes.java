@@ -10,8 +10,4 @@ public enum PlayerAttributes {
      * How hydrated is the player
      */
     HYDRATION_LEVEL,
-    /**
-     * How warm is the player
-     */
-    WARMTH_LEVEL
 }

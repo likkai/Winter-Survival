@@ -6,6 +6,7 @@ import edu.monash.fit2099.engine.actors.attributes.BaseActorAttribute;
 import edu.monash.fit2099.engine.items.Item;
 import edu.monash.fit2099.engine.positions.GameMap;
 import game.Abilities;
+import game.CommonAttributes;
 import game.actions.TameAction;
 import game.behaviours.AttackBehaviour;
 import game.behaviours.CollectFruitBehaviour;
@@ -22,6 +23,10 @@ import game.statuses.TamedStatus;
  */
 public class Deer extends Animal implements Tameable {
 
+    /**
+     * The initial health level of the deer
+     */
+    private static final int INITIAL_HEALTH = 10;
 
     /**
      * The constructor of the Deer class.
@@ -33,7 +38,7 @@ public class Deer extends Animal implements Tameable {
      */
     public Deer(String name, char displayChar, int hitPoints) {
         super(name, displayChar, hitPoints);
-        this.addNewStatistic(AnimalAttributes.WARMTH_LEVEL, new BaseActorAttribute(10));
+        this.addNewStatistic(CommonAttributes.WARMTH_LEVEL, new BaseActorAttribute(INITIAL_HEALTH));
     }
 
     /**

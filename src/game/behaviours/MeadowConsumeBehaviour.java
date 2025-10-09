@@ -23,7 +23,10 @@ import java.util.List;
  */
 public class MeadowConsumeBehaviour implements Behaviour {
 
-    public static final int PRIORITY = 4;
+    /**
+     * The priority of this behaviour.
+     */
+    private static final int PRIORITY = 4;
 
     /**
      * Generate an action to consume fruit or drink from drinkable on the ground if there is any.
@@ -40,6 +43,8 @@ public class MeadowConsumeBehaviour implements Behaviour {
             return null;
 
         // Get fruits on the ground and eat it
+        // In this implementation, Fruit is currently the only edible item
+        // But if expansion is needed, we just implements the Edible interface like how Fruit works now
         Location here = map.locationOf(actor);
         List<Fruit> fruits = here.getItemsAs(Fruit.class);
         for (Fruit fruit : fruits) {
@@ -56,5 +61,13 @@ public class MeadowConsumeBehaviour implements Behaviour {
         }
 
         return null;
+    }
+
+    /**
+     * Get the priority of this behaviour.
+     * @return the priority of this behaviour
+     */
+    public static int getPriority() {
+        return PRIORITY;
     }
 }

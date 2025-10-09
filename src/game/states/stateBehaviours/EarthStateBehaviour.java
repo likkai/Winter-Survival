@@ -20,8 +20,6 @@ import java.util.Random;
  */
 public class EarthStateBehaviour implements Behaviour {
 
-    private final Random random = new Random();
-
     public static final int RADIUS = 5;
     @Override
     public Action generateAction(Actor actor, GameMap map) {
@@ -29,6 +27,7 @@ public class EarthStateBehaviour implements Behaviour {
         Location here = map.locationOf(actor);
         List<Location> nearbyLocations = here.getNearbyLocations(RADIUS);
         if (!nearbyLocations.isEmpty()){
+            Random random = new Random();
             Location randomLocation = nearbyLocations.get(random.nextInt(nearbyLocations.size()));
             return new CreateRockAction(randomLocation);
         }

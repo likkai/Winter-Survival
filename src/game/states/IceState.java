@@ -1,9 +1,6 @@
 package game.states;
 
 import edu.monash.fit2099.engine.actors.Actor;
-import edu.monash.fit2099.engine.actors.attributes.ActorAttributeOperation;
-import edu.monash.fit2099.engine.actors.attributes.BaseAttributes;
-import edu.monash.fit2099.engine.positions.GameMap;
 import game.states.stateBehaviours.IceStateBehaviour;
 
 import java.util.Random;
@@ -16,7 +13,7 @@ import java.util.Random;
  * */
 public class IceState extends State {
 
-    private static final int PROBABILITY = 50;
+    private static final int PROBABILITY = 70;
     public IceState() {
         super(new IceStateBehaviour(),PROBABILITY);
     }

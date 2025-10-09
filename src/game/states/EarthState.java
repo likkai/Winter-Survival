@@ -15,7 +15,7 @@ import java.util.Random;
  * */
 public class EarthState extends State {
 
-    private static final int PROBABILITY = 75;
+    private static final int PROBABILITY = 50;
     public static final int HEALTH_CHANGE = 50;
 
     public EarthState() {

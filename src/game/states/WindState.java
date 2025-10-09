@@ -1,8 +1,6 @@
 package game.states;
 
 import edu.monash.fit2099.engine.actors.Actor;
-import edu.monash.fit2099.engine.actors.Behaviour;
-import edu.monash.fit2099.engine.positions.GameMap;
 import game.states.stateBehaviours.WindStateBehaviour;
 
 import java.util.Random;
@@ -15,7 +13,7 @@ import java.util.Random;
  * */
 public class WindState extends State{
 
-    private static final int PROBABILITY = 25;
+    private static final int PROBABILITY = 60;
     public WindState() {
         super(new WindStateBehaviour(), PROBABILITY);
     }

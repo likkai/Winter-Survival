@@ -1,6 +1,7 @@
 package game.states.stateBehaviours;
 
 import edu.monash.fit2099.engine.actions.Action;
+import edu.monash.fit2099.engine.actions.DoNothingAction;
 import edu.monash.fit2099.engine.actors.Actor;
 import edu.monash.fit2099.engine.actors.Behaviour;
 import edu.monash.fit2099.engine.positions.GameMap;
@@ -32,6 +33,6 @@ public class EarthStateBehaviour implements Behaviour {
             return new CreateRockAction(randomLocation);
         }
 
-        return null;
+        return new DoNothingAction();
     }
 }

@@ -48,9 +48,9 @@ public abstract class Dragon extends Actor {
      */
     private State currentState;
     /**
-     * How many turns has passed
+     * The index of the currentState
      */
-    private int counter = 0;
+    private int currentStateIndex = 0;
 
     /**
      * Getter method with defensive copying for states
@@ -104,17 +104,18 @@ public abstract class Dragon extends Actor {
         if (currentState == null)
         {
             //Get first state if current state is null
-            currentState = getStates()[counter];
+            currentState = getStates()[currentStateIndex];
             currentState.adoptState(this);
+            currentStateIndex = (currentStateIndex + 1) % CAPACITY;
         }
         else{
             //Revert changes in previous state
             if (currentState.nextState(this))
             {
                 //Get next state
-                currentState = getStates()[counter%CAPACITY];
+                currentState = getStates()[currentStateIndex];
                 currentState.adoptState(this);
-                counter++;
+                currentStateIndex = (currentStateIndex + 1) % CAPACITY;
             }
 
         }

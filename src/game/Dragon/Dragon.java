@@ -74,6 +74,7 @@ public abstract class Dragon extends Actor {
         {
             //Get first state if current state is null
             currentState = getStates()[counter];
+            currentState.adoptState(this);
         }
         else{
             //Revert changes in previous state
@@ -81,12 +82,13 @@ public abstract class Dragon extends Actor {
             {
                 //Get next state
                 currentState = getStates()[counter%CAPACITY];
+                currentState.adoptState(this);
+                counter++;
             }
 
         }
-        currentState.adoptState(this);
+
         Behaviour behaviour = currentState.getBehaviour();
-        counter++;
         return behaviour.generateAction(this,map);
     }
 }

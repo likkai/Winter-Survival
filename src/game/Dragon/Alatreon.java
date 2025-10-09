@@ -25,8 +25,8 @@ public class Alatreon extends Dragon{
 
     public Alatreon(String name, char displayChar, int hitPoints) {
         super(name, displayChar, hitPoints);
-        addState(new FireState());
         addState(new LightningState());
+        addState(new FireState());
         addState(new SteelState());
     }
 

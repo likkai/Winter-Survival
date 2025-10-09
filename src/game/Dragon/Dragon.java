@@ -103,24 +103,27 @@ public abstract class Dragon extends Actor {
     public Action playTurn(ActionList actions, Action lastAction, GameMap map, Display display) {
         if (currentState == null)
         {
-            //Get first state if current state is null
-            currentState = getStates()[currentStateIndex];
-            currentState.adoptState(this);
-            currentStateIndex = (currentStateIndex + 1) % CAPACITY;
+            adoptState();
         }
         else{
             //Revert changes in previous state
             if (currentState.nextState(this))
             {
-                //Get next state
-                currentState = getStates()[currentStateIndex];
-                currentState.adoptState(this);
-                currentStateIndex = (currentStateIndex + 1) % CAPACITY;
+                adoptState();
             }
 
         }
 
         Behaviour behaviour = currentState.getBehaviour();
         return behaviour.generateAction(this,map);
+    }
+
+    /**
+     * Private method to adopt the state based on index and increment the currentStateIndex
+     */
+    private void adoptState() {
+        currentState = getStates()[currentStateIndex];
+        currentState.adoptState(this);
+        currentStateIndex = (currentStateIndex + 1) % CAPACITY;
     }
 }

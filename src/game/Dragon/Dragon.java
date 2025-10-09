@@ -27,7 +27,7 @@ public abstract class Dragon extends Actor {
      * @param displayChar the character that will represent the Dragon in the display
      * @param hitPoints The dragon's starting hit point
      */
-    Dragon(String name, char displayChar, int hitPoints) {
+    public Dragon(String name, char displayChar, int hitPoints) {
         super(name, displayChar, hitPoints);
     }
 

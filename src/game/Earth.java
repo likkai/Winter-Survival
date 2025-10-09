@@ -121,8 +121,8 @@ public class Earth extends World {
         gameMap.at(10, 2).addActor(bear2);
         Actor deer2 = new Deer("Deery",'d',50);
         gameMap.at(1, 3).addActor(deer2);
-        gameMap.at(3,3).addActor(new Alatreon("Alatreon",'#',100));
-
+        gameMap.at(3,3).addActor(new Alatreon("Alatreon",'E',100));
+        plains.at(3,3).addActor(new Velkhana("Velkhana",'V',150));
         player.addItemToInventory(new TeleportCube("Teleport Cube",plains.at(0, 0)));
 
         List<Location> locations1 = new ArrayList<>();

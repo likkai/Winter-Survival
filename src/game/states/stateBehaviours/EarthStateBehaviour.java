@@ -20,7 +20,17 @@ import java.util.Random;
  */
 public class EarthStateBehaviour implements Behaviour {
 
+    /**
+     * The radius from the actor where the actor can create the rock
+     */
     public static final int RADIUS = 5;
+
+    /**
+     * Returns a CreateRockAction which create a rock in a random location that is around the actor
+     * @param actor the Actor acting
+     * @param map the GameMap containing the Actor
+     * @return CreateRockAction
+     */
     @Override
     public Action generateAction(Actor actor, GameMap map) {
 

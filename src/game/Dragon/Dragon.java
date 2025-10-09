@@ -7,7 +7,10 @@ import edu.monash.fit2099.engine.actors.Actor;
 import edu.monash.fit2099.engine.actors.Behaviour;
 import edu.monash.fit2099.engine.displays.Display;
 import edu.monash.fit2099.engine.positions.GameMap;
+import game.Abilities;
+import game.actions.AttackAction;
 import game.states.State;
+import game.statuses.TamedStatus;
 
 import java.util.Arrays;
 
@@ -44,6 +47,16 @@ public abstract class Dragon extends Actor {
             statesLength++;
         }
 
+    }
+
+    @Override
+    public ActionList allowableActions(Actor otherActor, String direction, GameMap map) {
+        ActionList actions = new ActionList();
+
+        if (otherActor.hasAbility(Abilities.CAN_ATTACK) && !this.hasStatus(TamedStatus.class)) {
+            actions.add(new AttackAction(this, direction));
+        }
+        return actions;
     }
 
     /**

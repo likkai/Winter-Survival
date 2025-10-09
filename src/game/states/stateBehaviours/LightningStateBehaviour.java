@@ -15,11 +15,6 @@ public class LightningStateBehaviour implements Behaviour {
 
     @Override
     public Action generateAction (Actor actor, GameMap gameMap) {
-        Location here = gameMap.locationOf(actor);
-        List<Location> adjacentLocation = new ArrayList<>();
-        for (Exit exit : here.getExits()) {
-            adjacentLocation.add(exit.getDestination());
-        }
         return new ThunderAction();
     }
 

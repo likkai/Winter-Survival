@@ -7,6 +7,8 @@ import edu.monash.fit2099.engine.positions.DefaultGroundCreator;
 import edu.monash.fit2099.engine.positions.GameMap;
 import edu.monash.fit2099.engine.positions.Location;
 import edu.monash.fit2099.engine.positions.World;
+import game.Dragon.Alatreon;
+import game.Dragon.Velkhana;
 import game.items.TeleDoor;
 import game.items.TeleportCube;
 import game.items.TeleportationCircle;
@@ -119,7 +121,7 @@ public class Earth extends World {
         gameMap.at(10, 2).addActor(bear2);
         Actor deer2 = new Deer("Deery",'d',50);
         gameMap.at(1, 3).addActor(deer2);
-
+        gameMap.at(3,3).addActor(new Alatreon("Alatreon",'#',100));
 
         player.addItemToInventory(new TeleportCube("Teleport Cube",plains.at(0, 0)));
 

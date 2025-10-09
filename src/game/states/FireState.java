@@ -5,6 +5,8 @@ import edu.monash.fit2099.engine.actors.Behaviour;
 import edu.monash.fit2099.engine.positions.GameMap;
 import game.states.stateBehaviours.FireStateBehaviour;
 
+import java.util.Random;
+
 /**
  * <h1>Fire State</h1>
  *
@@ -27,6 +29,7 @@ public class FireState extends State {
     }
 
     public boolean nextState(Actor actor) {
-        return false;
+        Random rand = new Random();
+        return rand.nextInt(getMaxProbability()) < getProbability();
     }
 }

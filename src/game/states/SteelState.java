@@ -7,6 +7,8 @@ import edu.monash.fit2099.engine.actors.attributes.BaseAttributes;
 import edu.monash.fit2099.engine.positions.GameMap;
 import game.states.stateBehaviours.SteelStateBehaviour;
 
+import java.util.Random;
+
 /**
  * <h1>Steel State</h1>
  * TO BE ADDED
@@ -16,10 +18,10 @@ import game.states.stateBehaviours.SteelStateBehaviour;
 
 public class SteelState extends State {
 
-    public static int HEALTH_INCREASE = 50;
+    public static int HEALTH_CHANGE = 50;
 
-    public int getHealthIncrease() {
-        return HEALTH_INCREASE;
+    public int getHealthChange() {
+        return HEALTH_CHANGE;
     }
 
     public SteelState() {
@@ -28,12 +30,16 @@ public class SteelState extends State {
 
     @Override
     public void adoptState(Actor actor) {
-        actor.modifyStatsMaximum(BaseAttributes.HEALTH, ActorAttributeOperation.INCREASE,getHealthIncrease());
-        actor.modifyAttribute(BaseAttributes.HEALTH, ActorAttributeOperation.INCREASE,getHealthIncrease());
+        actor.modifyStatsMaximum(BaseAttributes.HEALTH, ActorAttributeOperation.INCREASE,getHealthChange());
+        actor.modifyAttribute(BaseAttributes.HEALTH, ActorAttributeOperation.INCREASE,getHealthChange());
+        System.out.println("SteelState adopted");
     }
 
 
     public boolean nextState(Actor actor) {
-        return false;
+        Random rand = new Random();
+        actor.modifyAttribute(BaseAttributes.HEALTH, ActorAttributeOperation.DECREASE,getHealthChange());
+        actor.modifyStatsMaximum(BaseAttributes.HEALTH, ActorAttributeOperation.DECREASE,getHealthChange());
+        return rand.nextInt(getMaxProbability()) < getProbability();
     }
 }

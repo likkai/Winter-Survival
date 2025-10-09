@@ -27,7 +27,7 @@ public class InfernoAction extends Action {
     public String execute (Actor actor, GameMap gameMap) {
         for  (Actor hit : actors) {
             hit.hurt(20);
-            return actor + " has been hit by the flames spit out by " + actor.getClass().getName();
+            return hit + " has been hit by the flames spit out by " + actor;
         }
         return actor + " scorches its surroundings with flames";
     }

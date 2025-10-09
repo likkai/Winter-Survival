@@ -6,7 +6,6 @@ import edu.monash.fit2099.engine.actors.Behaviour;
 import edu.monash.fit2099.engine.positions.GameMap;
 import edu.monash.fit2099.engine.positions.Location;
 import game.actions.BlizzardAction;
-import game.actions.CreateRockAction;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -20,7 +19,8 @@ public class IceStateBehaviour implements Behaviour {
         List<Actor> otherActors = new ArrayList<>();
         for (Location location : nearbyLocations) {
             if (location.containsAnActor()){
-                otherActors.add(actor);
+                Actor otherActor = location.getActor();
+                otherActors.add(otherActor);
             }
         }
         return new BlizzardAction(otherActors);

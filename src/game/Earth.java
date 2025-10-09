@@ -122,7 +122,7 @@ public class Earth extends World {
         Actor deer2 = new Deer("Deery",'d',50);
         gameMap.at(1, 3).addActor(deer2);
         gameMap.at(3,3).addActor(new Alatreon("Alatreon",'E',100));
-        plains.at(3,3).addActor(new Velkhana("Velkhana",'V',25));
+        plains.at(3,3).addActor(new Velkhana("Velkhana",'V',150));
         List<Location> oneLocation = new ArrayList<>();
         oneLocation.add(plains.at(0, 0));
         player.addItemToInventory(new TeleportCube("Teleport Cube",oneLocation));

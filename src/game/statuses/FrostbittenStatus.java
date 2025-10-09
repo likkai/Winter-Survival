@@ -17,6 +17,11 @@ import game.CommonAttributes;
 public class FrostbittenStatus implements Status {
 
     /**
+     * The duration that will happen for frostbitten
+     */
+    private static final int FROST_DURATION = 3;
+
+    /**
      * The remaining duration that the frost lasts for
      */
     private int duration;
@@ -27,16 +32,10 @@ public class FrostbittenStatus implements Status {
     private final static int minDuration = 0;
 
     /**
-     * The amount of warmth level to decrease each tick
-     */
-    private final static int WARMTH_DECREASE_AMOUNT = 1;
-
-    /**
      * Constructor for the FrostbittenStatus class
-     * @param duration the remaining duration that the frost lasts for
      */
-    public FrostbittenStatus(int duration) {
-        this.duration = duration;
+    public FrostbittenStatus() {
+        this.setDuration(FROST_DURATION);
     }
 
     /**
@@ -49,10 +48,34 @@ public class FrostbittenStatus implements Status {
     public void tickStatus(GameEntity gameEntity, Location location) {
         if (location.containsAnActor()) {
             Actor actor = location.getActor();
-            if (!actor.hasAbility(Abilities.COLD_RESISTANT))
-                actor.modifyAttribute(CommonAttributes.WARMTH_LEVEL, ActorAttributeOperation.DECREASE, WARMTH_DECREASE_AMOUNT);
+            if (!actor.hasAbility(Abilities.COLD_RESISTANT)){
+                actor.modifyAttribute(CommonAttributes.WARMTH_LEVEL, ActorAttributeOperation.DECREASE, 1);
+            }
             duration--;
         }
+    }
+
+    /**
+     * A getter for duration
+     * @return the amount of duration
+     */
+    public int getDuration(){
+        return duration;
+    }
+
+    /**
+     * A setter for duration
+     */
+    public void setDuration(int duration){
+        this.duration = duration;
+    }
+
+    /**
+     * A getter for minDuration
+     * @return the amount of minDuration
+     */
+    public int getMinDuration(){
+        return minDuration;
     }
 
     /**
@@ -62,6 +85,6 @@ public class FrostbittenStatus implements Status {
      */
     @Override
     public boolean isStatusActive() {
-        return duration > minDuration;
+        return this.getDuration() > this.getMinDuration();
     }
 }

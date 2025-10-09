@@ -5,10 +5,14 @@ import edu.monash.fit2099.engine.actors.Actor;
 import edu.monash.fit2099.engine.actors.attributes.ActorAttributeOperation;
 import edu.monash.fit2099.engine.actors.attributes.BaseAttributes;
 import edu.monash.fit2099.engine.positions.GameMap;
-import game.CoatingTypes;
+import game.Abilities;
+import game.effects.CoatingEffect;
 import game.actions.CoatAction;
 import game.actions.EatAction;
-import game.capabilities.Coatable;
+import game.effects.YewBerryEffect;
+import game.weapons.WeaponItem;
+
+import java.util.function.Supplier;
 
 /**
  * <h1>YewBerry</h1>
@@ -17,6 +21,8 @@ import game.capabilities.Coatable;
  * @version 1.0.0
  * */
 public class YewBerry extends Fruit{
+
+    public static final Supplier<CoatingEffect> YEWBERRY_SUPPLIER = YewBerryEffect::new;
 
     /**
      * Constructor for this class
@@ -47,8 +53,10 @@ public class YewBerry extends Fruit{
     public ActionList allowableActions(Actor owner, GameMap map) {
         ActionList actionsList = new ActionList();
         actionsList.add(new EatAction(this));
-        for(Coatable item : owner.getItemInventoryAs(Coatable.class)){
-            actionsList.add(new CoatAction(item, CoatingTypes.YEWBERRY, this));
+        for(WeaponItem item : owner.getItemInventoryAs(WeaponItem.class)){
+            if(item.hasAbility(Abilities.CAN_BE_COATED)  && item.getCoating() != YEWBERRY_SUPPLIER){
+                actionsList.add(new CoatAction(item, YEWBERRY_SUPPLIER,"YewBerry", this));
+            }
         }
         return actionsList;
     }

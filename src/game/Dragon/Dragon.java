@@ -2,7 +2,6 @@ package game.Dragon;
 
 import edu.monash.fit2099.engine.actions.Action;
 import edu.monash.fit2099.engine.actions.ActionList;
-import edu.monash.fit2099.engine.actions.DoNothingAction;
 import edu.monash.fit2099.engine.actors.Actor;
 import edu.monash.fit2099.engine.actors.Behaviour;
 import edu.monash.fit2099.engine.displays.Display;
@@ -14,20 +13,45 @@ import game.statuses.TamedStatus;
 
 import java.util.Arrays;
 
+/**
+ * <h1>Dragon</h1>
+ * Dragon class to represent Dragon
+ * @author Lim Kian Bong
+ * @version 1.0.0
+ * */
 public abstract class Dragon extends Actor {
 
+    /**
+     * Constructor for the dragon class
+     * @param name The name of the dragon
+     * @param displayChar the character that will represent the Dragon in the display
+     * @param hitPoints The dragon's starting hit point
+     */
     Dragon(String name, char displayChar, int hitPoints) {
         super(name, displayChar, hitPoints);
     }
 
+    /**
+     * Constant to show the capacity of states the dragon can have at most
+     */
     private static final int CAPACITY = 3;
-    private State[] states = new State[CAPACITY];
+    /**
+     * Array of capacity = CAPACITY to store the states the dragon has
+     */
+    private final State[] states = new State[CAPACITY];
     /**
      * This shows how many states are inside states array
      */
     private int statesLength = 0;
+    /**
+     * The current state that the dragon is adopting
+     */
     private State currentState;
+    /**
+     * How many turns has passed
+     */
     private int counter = 0;
+
     /**
      * Getter method with defensive copying for states
      * @return A copied version of states
@@ -36,10 +60,10 @@ public abstract class Dragon extends Actor {
         return Arrays.copyOf(states, states.length);
     }
 
-    public void setStates(State[] states) {
-        this.states = states;
-    }
-
+    /**
+     * Method to add state into states array
+     * @param state The state to be added into states array
+     */
     public void addState(State state) {
         if (statesLength < CAPACITY)
         {
@@ -49,6 +73,13 @@ public abstract class Dragon extends Actor {
 
     }
 
+    /**
+     * Method to shows the list of actions that the otherActor can perform
+     * @param otherActor the Actor that might be performing attack
+     * @param direction  String representing the direction of the other Actor
+     * @param map        current GameMap
+     * @return A list of actions that the otherActor can perform
+     */
     @Override
     public ActionList allowableActions(Actor otherActor, String direction, GameMap map) {
         ActionList actions = new ActionList();

@@ -1,4 +1,4 @@
-package game.Dragon;
+package game.dragons;
 
 import game.states.EarthState;
 import game.states.IceState;

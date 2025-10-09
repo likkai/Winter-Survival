@@ -23,15 +23,17 @@ public class SteelState extends State {
     }
 
     public SteelState() {
-        super (new SteelStateBehaviour());
+        super (new SteelStateBehaviour(),50);
     }
 
+    @Override
     public void adoptState(Actor actor) {
         actor.modifyStatsMaximum(BaseAttributes.HEALTH, ActorAttributeOperation.INCREASE,getHealthIncrease());
         actor.modifyAttribute(BaseAttributes.HEALTH, ActorAttributeOperation.INCREASE,getHealthIncrease());
     }
 
-    public State nextState(Actor actor, GameMap gameMap) {
-        return null;
+
+    public boolean nextState(Actor actor) {
+        return false;
     }
 }

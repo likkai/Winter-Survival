@@ -20,6 +20,7 @@ import java.util.List;
 
 public class FireStateBehaviour implements Behaviour {
 
+    @Override
     public Action generateAction(Actor actor, GameMap gameMap){
         Location here = gameMap.locationOf(actor);
         List<Location> adjacentLocation = here.getNearbyLocations(2);

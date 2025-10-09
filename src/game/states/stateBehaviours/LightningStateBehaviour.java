@@ -13,6 +13,7 @@ import java.util.List;
 
 public class LightningStateBehaviour implements Behaviour {
 
+    @Override
     public Action generateAction (Actor actor, GameMap gameMap) {
         Location here = gameMap.locationOf(actor);
         List<Location> adjacentLocation = new ArrayList<>();

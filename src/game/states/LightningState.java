@@ -18,14 +18,15 @@ import game.states.stateBehaviours.LightningStateBehaviour;
 public class LightningState extends State{
 
     public LightningState() {
-        super (new LightningStateBehaviour());
+        super (new LightningStateBehaviour(),50);
     }
 
+    @Override
     public void adoptState(Actor actor) {
-
+        System.out.println("LightningState adoptState");
     }
 
-    public State nextState(Actor actor, GameMap gameMap) {
-        return null;
+    public boolean nextState(Actor actor) {
+        return false;
     }
 }

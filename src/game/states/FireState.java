@@ -18,14 +18,15 @@ import game.states.stateBehaviours.FireStateBehaviour;
 public class FireState extends State {
 
     public FireState() {
-        super (new FireStateBehaviour());
+        super (new FireStateBehaviour(),50);
     }
 
+    @Override
     public void adoptState(Actor actor) {
-
+        System.out.println("FireState adoptState");
     }
 
-    public State nextState(Actor actor, GameMap gameMap) {
-        return null;
+    public boolean nextState(Actor actor) {
+        return false;
     }
 }

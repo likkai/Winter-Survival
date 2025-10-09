@@ -22,7 +22,7 @@ public class WindState extends State{
 
     @Override
     public void adoptState(Actor actor) {
-
+        System.out.println(actor + "adopted wind State");
     }
 
     @Override

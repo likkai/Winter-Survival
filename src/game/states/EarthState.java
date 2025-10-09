@@ -30,6 +30,7 @@ public class EarthState extends State {
     public void adoptState(Actor actor) {
         actor.modifyStatsMaximum(BaseAttributes.HEALTH, ActorAttributeOperation.INCREASE, getHealthChange());
         actor.modifyAttribute(BaseAttributes.HEALTH, ActorAttributeOperation.INCREASE, getHealthChange());
+        System.out.println(actor + "adopted earth State");
     }
 
     //Make sure to reduce health back to normal after going next state

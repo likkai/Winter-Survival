@@ -23,6 +23,7 @@ public class IceState extends State {
 
     @Override
     public void adoptState(Actor actor) {
+        System.out.println(actor + "adopted Ice State");
     }
 
     @Override

@@ -13,15 +13,21 @@ import java.util.ArrayList;
 import java.util.List;
 
 /**
- * <h1>EarthStateBehaviour</h1>
- * EarthState Behaviour class to represent a behaviour to create a Rock to try to block the player
+ * <h1>FireStateBehaviour</h1>
+ * Fire Behaviour class to represent a behaviour where dragon has Area of Effect attack, attacking all around it
  *
- * @author Lim Kian Bong
+ * @author Ethan Yeng
  * @version 1.0.0
  */
 
 public class FireStateBehaviour implements Behaviour {
 
+    /**
+     * Return move actor action which allows actor to move to a random location in the map with the power of wind
+     * @param actor the Actor acting
+     * @param gameMap the GameMap containing the Actor
+     * @return move actor action
+     */
     @Override
     public Action generateAction(Actor actor, GameMap gameMap) {
         Location here = gameMap.locationOf(actor);

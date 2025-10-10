@@ -17,23 +17,46 @@ import java.util.List;
 
 public class InfernoAction extends Action {
 
-    private List<Actor> actors;
+    /**
+     * A list of actors saved by constructor for actors nearby that can be hit
+     */
+    private final List<Actor> actors;
 
+    /**
+     * A preset number that dictates damage dealt by this action
+     */
+    private static final int dmg = 20;
+
+    /**
+     * Constructor for the action that takes in the list of actors that can be hit
+     * @param actors List of actors that can be hit in the radius
+     */
     public InfernoAction(List<Actor> actors) {
         this.actors = actors;
     }
 
+    /**
+     * Method to attack all around actor with "fire"
+     * @param actor The actor performing the action.
+     * @param gameMap The map the actor is on.
+     * @return A string showing the actor has attacked around it
+     */
     @Override
     public String execute (Actor actor, GameMap gameMap) {
         for  (Actor hit : actors) {
-            hit.hurt(20);
+            hit.hurt(dmg);
             return hit + " has been hit by the flames spit out by " + actor;
         }
         return actor + " scorches its surroundings with flames";
     }
 
+    /**
+     * Menu to describe the ThunderAction performed by dragon
+     * @param actor The actor performing the action.
+     * @return A string saying that the actor can place a rock in this location
+     */
     @Override
     public String menuDescription(Actor actor) {
-        return null;
+        return this.getClass().getName() + "attacks ";
     }
 }

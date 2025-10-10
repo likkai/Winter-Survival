@@ -139,18 +139,19 @@ public class TeleportAction extends Action {
         // Teleport to designated location if success
         if (result) {
             Action moveAction = new MoveActorAction(destination, "to " + direction);
-            return returnString + "\nSuccess! \n"+ moveAction.execute(actor, map);
+            returnString += "\nSuccess! \n"+ moveAction.execute(actor, map);
         } else {
             // Teleport to random location in the map if fail
             Location randomLocation = getRandomDestination(actor,map);
             if (randomLocation != null) {
                 Action action = new MoveActorAction(randomLocation, "to " + randomLocation);
-                return returnString + "\nFailed! " + actor +" now teleports to a random location! \n"+ action.execute(actor, map);
+                returnString += "\nFailed! " + actor +" now teleports to a random location! \n"+ action.execute(actor, map);
             } else {
                 // Do nothing if current map has no available locations
-                return returnString + "\nFailed! " + actor + " remains in the current position! \n";
+                returnString += "\nFailed! " + actor + " remains in the current position! \n";
             }
         }
+        return returnString;
 
     }
 

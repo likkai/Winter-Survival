@@ -8,3 +8,6 @@
      :MM;    :MM;       MM    M     YMM       MM        MM     ,M   MM   `Mb. 
       VF      VF      .JMML..JML.    YM     .JMML.    .JMMmmmmMMM .JMML. .JMM.
 ```
+
+## Contribution Log Link
+https://docs.google.com/spreadsheets/d/10hol0GUli2ld6ko94Z2tfTGOUHipnyaTro2wIoCoqRA/edit?usp=sharing

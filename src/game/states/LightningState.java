@@ -30,7 +30,7 @@ public class LightningState extends State{
      */
     @Override
     public void adoptState(Actor actor) {
-        System.out.println("LightningState adoptState");
+        System.out.printf(actor + " enters Lightning State %n");
     }
 
     /**

@@ -30,7 +30,7 @@ public class FireState extends State {
      */
     @Override
     public void adoptState(Actor actor) {
-        System.out.println("FireState adoptState");
+        System.out.printf(actor + " enters Fire State %n");
     }
 
     /**

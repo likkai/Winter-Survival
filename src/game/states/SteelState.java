@@ -47,7 +47,7 @@ public class SteelState extends State {
         int curr = actor.getAttribute(BaseAttributes.HEALTH);
         actor.modifyStatsMaximum(BaseAttributes.HEALTH, ActorAttributeOperation.INCREASE,getHealthChange());
         actor.modifyAttribute(BaseAttributes.HEALTH, ActorAttributeOperation.UPDATE,curr);
-        System.out.println("SteelState adopted");
+        System.out.printf(actor + " enters Steel State %n");
     }
 
     /**

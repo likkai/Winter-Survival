@@ -35,7 +35,7 @@ public class SteelState extends State {
      * Constructor for the SteelState class
      */
     public SteelState() {
-        super (new SteelStateBehaviour(),50);
+        super (new SteelStateBehaviour(3),50);
     }
 
     /**
@@ -44,8 +44,9 @@ public class SteelState extends State {
      */
     @Override
     public void adoptState(Actor actor) {
+        int curr = actor.getAttribute(BaseAttributes.HEALTH);
         actor.modifyStatsMaximum(BaseAttributes.HEALTH, ActorAttributeOperation.INCREASE,getHealthChange());
-        actor.modifyAttribute(BaseAttributes.HEALTH, ActorAttributeOperation.INCREASE,getHealthChange());
+        actor.modifyAttribute(BaseAttributes.HEALTH, ActorAttributeOperation.UPDATE,curr);
         System.out.println("SteelState adopted");
     }
 
@@ -55,9 +56,19 @@ public class SteelState extends State {
      * @return True if random number is smaller than probability
      */
     public boolean nextState(Actor actor) {
-        Random rand = new Random();
-        actor.modifyAttribute(BaseAttributes.HEALTH, ActorAttributeOperation.DECREASE,getHealthChange());
-        actor.modifyStatsMaximum(BaseAttributes.HEALTH, ActorAttributeOperation.DECREASE,getHealthChange());
-        return rand.nextInt(getMaxProbability()) < getProbability();
+        boolean fullHP;
+        int hp = actor.getAttribute(BaseAttributes.HEALTH);
+        int max = actor.getMaximumAttribute(BaseAttributes.HEALTH);
+        fullHP = (max == hp);
+        if (fullHP) {
+            Random rand = new Random();
+            if (rand.nextInt(getMaxProbability()) < getProbability()) {
+                int curr = actor.getAttribute(BaseAttributes.HEALTH);
+                actor.modifyStatsMaximum(BaseAttributes.HEALTH, ActorAttributeOperation.DECREASE, getHealthChange());
+                actor.modifyAttribute(BaseAttributes.HEALTH, ActorAttributeOperation.UPDATE, curr - getHealthChange());
+                return true;
+            }
+        }
+        return false;
     }
 }

@@ -3,11 +3,12 @@ package game.actions;
 import edu.monash.fit2099.engine.actions.Action;
 import edu.monash.fit2099.engine.actors.Actor;
 import edu.monash.fit2099.engine.positions.GameMap;
+import game.statuses.BurnStatus;
 
 import java.util.List;
 
 /**
- * <h1>Fire Dragon Attack Action</h1>
+ * <h1>Fire Dragon Attack Action / Inferno Action</h1>
  *
  * Effects of Dragon entering fire form
  *
@@ -43,9 +44,10 @@ public class InfernoAction extends Action {
      */
     @Override
     public String execute (Actor actor, GameMap gameMap) {
-        for  (Actor hit : actors) {
+        for (Actor hit : actors) {
             hit.hurt(dmg);
-            return hit + " has been hit by the flames spit out by " + actor;
+            hit.addStatus(new BurnStatus(5,2));
+            System.out.printf(hit + " has been burned by the flames spit out by " + actor + "\n");
         }
         return actor + " scorches its surroundings with flames";
     }

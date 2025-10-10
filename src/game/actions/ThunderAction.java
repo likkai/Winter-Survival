@@ -11,7 +11,7 @@ import java.util.List;
 import java.util.Random;
 
 /**
- * <h1>Lightning Dragon Attack Action</h1>
+ * <h1>Lightning Dragon Attack Action / Thunder Action</h1>
  *
  * Effects of Dragon entering lightning form
  *

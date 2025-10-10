@@ -29,6 +29,7 @@ public abstract class Dragon extends Actor {
      */
     public Dragon(String name, char displayChar, int hitPoints) {
         super(name, displayChar, hitPoints);
+        this.enableAbility(Abilities.COLD_RESISTANT);
     }
 
     /**

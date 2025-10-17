@@ -1,8 +1,8 @@
 package game.grounds;
 
-import edu.monash.fit2099.engine.actors.Actor;
 import edu.monash.fit2099.engine.positions.Location;
 import game.Abilities;
+import game.animals.Animal;
 
 import java.util.List;
 import java.util.function.Supplier;
@@ -36,14 +36,14 @@ public class Meadows extends Spawners {
     public void tick(Location location) {
         super.tick(location);
         rounds++;
-        List<Supplier<Actor>> spawnPool = this.getPool();
+        List<Supplier<Animal>> spawnPool = this.getPool();
 
         // Spawn an animal every 7 rounds with 50% chance
         if (rounds % 7 == 0 && random.nextInt(100) < 50) {
             try {
                 // Use this ability to mutate meadows spawned animals' behaviour (Eat foods on ground)
-                Supplier<Actor> supplier = spawnPool.get(random.nextInt(spawnPool.size()));
-                Actor animal = supplier.get();
+                Supplier<Animal> supplier = spawnPool.get(random.nextInt(spawnPool.size()));
+                Animal animal = supplier.get();
                 animal.enableAbility(Abilities.SPAWNED_BY_MEADOWS);
 
                 location.addActor(animal);

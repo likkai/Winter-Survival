@@ -22,7 +22,7 @@ public class ProtectBehaviour implements Behaviour {
     /**
      * Priority of this behaviour
      */
-    public static final int PRIORITY = 1;
+    private static final int PRIORITY = 1;
     /**
      * The person to be protected
      */
@@ -76,5 +76,13 @@ public class ProtectBehaviour implements Behaviour {
             }
         }
         return null;
+    }
+
+    /**
+     * Get the priority of this behaviour.
+     * @return the priority of this behaviour
+     */
+    public static int getPriority() {
+        return PRIORITY;
     }
 }

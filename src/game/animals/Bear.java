@@ -41,7 +41,7 @@ public class Bear extends Animal implements Tameable  {
     public Bear(String name, char displayChar, int hitPoints) {
         super(name, displayChar, hitPoints);
         setIntrinsicWeapon(new Claw());
-        this.addBehaviour(AttackBehaviour.PRIORITY,new AttackBehaviour());
+        this.addBehaviour(AttackBehaviour.getPriority(),new AttackBehaviour());
         this.addNewStatistic(CommonAttributes.WARMTH_LEVEL, new BaseActorAttribute(INITIAL_WARMTH));
     }
 
@@ -80,9 +80,9 @@ public class Bear extends Animal implements Tameable  {
 
         this.addStatus(new TamedStatus());
         actor.removeItemFromInventory(item);
-        this.removeBehaviour(AttackBehaviour.PRIORITY);
-        this.addBehaviour(FollowBehaviour.PRIORITY, new FollowBehaviour(actor));
-        this.addBehaviour(ProtectBehaviour.PRIORITY,new ProtectBehaviour(actor));
+        this.removeBehaviour(AttackBehaviour.getPriority());
+        this.addBehaviour(FollowBehaviour.getPriority(), new FollowBehaviour(actor));
+        this.addBehaviour(ProtectBehaviour.getPriority(),new ProtectBehaviour(actor));
         actor.addStatus(new TamerStatus());
         return this + " has been tamed by the " + actor + " using " + item;
     }

@@ -27,7 +27,7 @@ public class CollectFruitBehaviour implements Behaviour {
     /**
      * The priority of the behaviour
      */
-    public static final int PRIORITY = 3;
+    private static final int PRIORITY = 3;
     /**
      * The person to give the collected fruits to
      */
@@ -77,5 +77,13 @@ public class CollectFruitBehaviour implements Behaviour {
             }
         }
         return new CollectFruitAction(getTamer(),fruits);
+    }
+
+    /**
+     * Get the priority of this behaviour.
+     * @return the priority of this behaviour
+     */
+    public static int getPriority() {
+        return PRIORITY;
     }
 }

@@ -20,7 +20,7 @@ public class FollowBehaviour implements Behaviour {
     /**
      * Constant to show the Priority of the behaviour
      */
-    public static final int PRIORITY = 2;
+    private static final int PRIORITY = 2;
     /**
      * The target to follow
      */
@@ -75,5 +75,13 @@ public class FollowBehaviour implements Behaviour {
      */
     private int distance(Location a, Location b) {
         return Math.abs(a.x() - b.x()) + Math.abs(a.y() - b.y());
+    }
+
+    /**
+     * Get the priority of this behaviour.
+     * @return the priority of this behaviour
+     */
+    public static int getPriority() {
+        return PRIORITY;
     }
 }

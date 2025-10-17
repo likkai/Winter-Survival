@@ -72,9 +72,9 @@ public class Deer extends Animal implements Tameable {
     public String tamedBy(Actor actor, Item item) {
         this.addStatus(new TamedStatus());
         actor.removeItemFromInventory(item);
-        this.removeBehaviour(AttackBehaviour.PRIORITY);
-        this.addBehaviour(FollowBehaviour.PRIORITY,new FollowBehaviour(actor));
-        this.addBehaviour(CollectFruitBehaviour.PRIORITY,new CollectFruitBehaviour(actor));
+        this.removeBehaviour(AttackBehaviour.getPriority());
+        this.addBehaviour(FollowBehaviour.getPriority(),new FollowBehaviour(actor));
+        this.addBehaviour(CollectFruitBehaviour.getPriority(),new CollectFruitBehaviour(actor));
         return this + " has been tamed by the " + actor + " using " + item;
     }
 

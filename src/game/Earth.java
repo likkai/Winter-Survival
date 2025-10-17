@@ -10,21 +10,14 @@ import edu.monash.fit2099.engine.positions.World;
 import game.animals.Crocodile;
 import game.dragons.Alatreon;
 import game.dragons.Velkhana;
+import game.grounds.*;
 import game.teleportitems.TeleDoor;
 import game.teleportitems.TeleportCube;
 import game.teleportitems.TeleportationCircle;
 import game.animals.Bear;
 import game.animals.Deer;
 import game.animals.Wolf;
-import game.grounds.HazelnutTree;
-import game.grounds.Snow;
-import game.grounds.WildAppleTree;
-import game.grounds.YewBerryTree;
 import game.players.Player;
-import game.grounds.Caves;
-import game.grounds.Meadows;
-import game.grounds.Spawners;
-import game.grounds.Tundra;
 import game.weapons.Axe;
 import game.weapons.Bow;
 import game.weapons.Torch;
@@ -47,6 +40,7 @@ public class Earth extends World {
         groundCreator.registerGround('_', () -> new Tundra("Tundra"));
         groundCreator.registerGround('C', () -> new Caves("Caves"));
         groundCreator.registerGround('w', () -> new Meadows("Meadows"));
+        groundCreator.registerGround('~', () -> new Swamps("Swamps"));
 
         List<String> map = Arrays.asList(
                 "........................................",
@@ -68,6 +62,7 @@ public class Earth extends World {
         Spawners forestTundra = new Tundra("Forest Tundra");
         Spawners forestCaves = new Caves("Forest Caves");
         Spawners forestMeadows = new Meadows("Forest Meadows");
+        Spawners forestSwamps = new Swamps("Forest Swamps");
 
         forestTundra.addPool(List.of(
                 () -> new Bear("Tundra Bear (Forest) " + GlobalCounter.getNext(), 'B', 200)
@@ -81,10 +76,15 @@ public class Earth extends World {
                 () -> new Deer("Meadows Deer (Forest) " + GlobalCounter.getNext(), 'd', 50),
                 () -> new Crocodile("Meadows Crocodile (Forest) " + GlobalCounter.getNext(), '<', 300)
         ));
+        forestSwamps.addPool(List.of(
+                () -> new Deer("Swamp Deer (Forest) " + GlobalCounter.getNext(), 'd', 50),
+                () -> new Crocodile("Swamp Crocodile (Forest) " + GlobalCounter.getNext(), '<', 300)
+        ));
 
         gameMap.at(35, 1).setGround(forestTundra);
         gameMap.at(21, 9).setGround(forestCaves);
         gameMap.at(10, 5).setGround(forestMeadows);
+        gameMap.at(5, 6).setGround(forestSwamps);
 
         // Setup Plains map
         GameMap plains = new GameMap("Plains", groundCreator, map);
@@ -93,6 +93,7 @@ public class Earth extends World {
         Spawners plainsTundra = new Tundra("Plains Tundra");
         Spawners plainsCaves = new Caves("Plains Caves");
         Spawners plainsMeadows = new Meadows("Plains Meadows");
+        Spawners plainsSwamps = new Swamps("Plains Swamps");
 
         plainsTundra.addPool(List.of(
                 () -> new Wolf("Tundra Wolf (Plains) " + GlobalCounter.getNext(), 'e', 100),
@@ -106,10 +107,14 @@ public class Earth extends World {
                 () -> new Bear("Meadows Bear (Plains) " + GlobalCounter.getNext(), 'B', 200),
                 () -> new Deer("Meadows Deer (Plains) " + GlobalCounter.getNext(), 'd', 50)
         ));
+        plainsSwamps.addPool(List.of(
+                () -> new Crocodile("Swamp Crocodile (Plains) " + GlobalCounter.getNext(), '<', 300)
+        ));
 
         plains.at(25, 6).setGround(plainsTundra);
         plains.at(8, 2).setGround(plainsCaves);
         plains.at(13, 5).setGround(plainsMeadows);
+        plains.at(4, 7).setGround(plainsSwamps);
 
         Player player = new Player("Explorer", 'ඞ', 100);
         this.addPlayer(player, gameMap.at(1, 1));

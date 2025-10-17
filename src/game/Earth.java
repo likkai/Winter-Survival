@@ -7,6 +7,7 @@ import edu.monash.fit2099.engine.positions.DefaultGroundCreator;
 import edu.monash.fit2099.engine.positions.GameMap;
 import edu.monash.fit2099.engine.positions.Location;
 import edu.monash.fit2099.engine.positions.World;
+import game.animals.Crocodile;
 import game.dragons.Alatreon;
 import game.dragons.Velkhana;
 import game.teleportitems.TeleDoor;
@@ -77,7 +78,8 @@ public class Earth extends World {
                 () -> new Deer("Cave Deer (Forest) " + GlobalCounter.getNext(), 'd', 50)
         ));
         forestMeadows.addPool(List.of(
-                () -> new Deer("Meadows Deer (Forest) " + GlobalCounter.getNext(), 'd', 50)
+                () -> new Deer("Meadows Deer (Forest) " + GlobalCounter.getNext(), 'd', 50),
+                () -> new Crocodile("Meadows Crocodile (Forest) " + GlobalCounter.getNext(), '<', 300)
         ));
 
         gameMap.at(35, 1).setGround(forestTundra);
@@ -93,7 +95,8 @@ public class Earth extends World {
         Spawners plainsMeadows = new Meadows("Plains Meadows");
 
         plainsTundra.addPool(List.of(
-                () -> new Wolf("Tundra Wolf (Plains) " + GlobalCounter.getNext(), 'e', 100)
+                () -> new Wolf("Tundra Wolf (Plains) " + GlobalCounter.getNext(), 'e', 100),
+                () -> new Crocodile("Tundra Crocodile (Plains) " + GlobalCounter.getNext(), '<', 300)
         ));
         plainsCaves.addPool(List.of(
                 () -> new Bear("Cave Bear (Plains) " + GlobalCounter.getNext(), 'B', 200),

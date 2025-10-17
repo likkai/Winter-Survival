@@ -24,9 +24,9 @@ import game.statuses.TamedStatus;
 public class Deer extends Animal implements Tameable {
 
     /**
-     * The initial health level of the deer
+     * The initial warmth level of the deer
      */
-    private static final int INITIAL_HEALTH = 10;
+    private static final int INITIAL_WARMTH = 10;
 
     /**
      * The constructor of the Deer class.
@@ -38,7 +38,7 @@ public class Deer extends Animal implements Tameable {
      */
     public Deer(String name, char displayChar, int hitPoints) {
         super(name, displayChar, hitPoints);
-        this.addNewStatistic(CommonAttributes.WARMTH_LEVEL, new BaseActorAttribute(INITIAL_HEALTH));
+        this.addNewStatistic(CommonAttributes.WARMTH_LEVEL, new BaseActorAttribute(INITIAL_WARMTH));
     }
 
     /**

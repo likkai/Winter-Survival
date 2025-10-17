@@ -26,9 +26,9 @@ import game.weapons.Claw;
 public class Bear extends Animal implements Tameable  {
 
     /**
-     * The initial health level of the bear
+     * The initial warmth level of the bear
      */
-    private static final int INITIAL_HEALTH = 50;
+    private static final int INITIAL_WARMTH = 50;
 
     /**
      * The constructor of the Bear class.
@@ -42,7 +42,7 @@ public class Bear extends Animal implements Tameable  {
         super(name, displayChar, hitPoints);
         setIntrinsicWeapon(new Claw());
         this.addBehaviour(AttackBehaviour.PRIORITY,new AttackBehaviour());
-        this.addNewStatistic(CommonAttributes.WARMTH_LEVEL, new BaseActorAttribute(INITIAL_HEALTH));
+        this.addNewStatistic(CommonAttributes.WARMTH_LEVEL, new BaseActorAttribute(INITIAL_WARMTH));
     }
 
     /**

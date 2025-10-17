@@ -25,9 +25,9 @@ import game.weapons.Fangs;
 public class Wolf extends  Animal implements Tameable {
 
     /**
-     * The initial health level of the wolf
+     * The initial warmth level of the wolf
      */
-    private static final int INITIAL_HEALTH = 25;
+    private static final int INITIAL_WARMTH = 25;
 
     /**
      * The constructor of the Wolf class.
@@ -41,7 +41,7 @@ public class Wolf extends  Animal implements Tameable {
         super(name, displayChar, hitPoints);
         setIntrinsicWeapon(new Fangs());
         this.addBehaviour(AttackBehaviour.PRIORITY,new AttackBehaviour());
-        this.addNewStatistic(CommonAttributes.WARMTH_LEVEL, new BaseActorAttribute(INITIAL_HEALTH));
+        this.addNewStatistic(CommonAttributes.WARMTH_LEVEL, new BaseActorAttribute(INITIAL_WARMTH));
     }
 
     /**

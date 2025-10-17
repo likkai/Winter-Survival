@@ -14,16 +14,6 @@ import edu.monash.fit2099.engine.positions.Location;
 public class PoisonStatus implements Status {
 
     /**
-     * The duration that will happen for poison
-     */
-    private static final int POISON_DURATION = 5;
-
-    /**
-     * The damage dealt for poison
-     */
-    private static final int POISON_DAMAGE = 4;
-
-    /**
      * The remaining duration that the poison lasts for
      */
     private int duration;
@@ -41,9 +31,9 @@ public class PoisonStatus implements Status {
     /**
      * Constructor for the PoisonStatus class
      */
-    public PoisonStatus() {
-        this.setDuration(POISON_DURATION);
-        this.setDamage(POISON_DAMAGE);
+    public PoisonStatus(int duration, int damage) {
+        this.setDuration(duration);
+        this.setDamage(damage);
     }
 
     /**

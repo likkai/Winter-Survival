@@ -61,6 +61,7 @@ public class Swamps extends Spawners {
                 // Animals spawned in Swamps are poisoned
                 animal.addStatus(new PoisonStatus(POISON_DURATION, POISON_DAMAGE));
 
+                animal.onSpawn(location);
                 location.addActor(animal);
             } catch (Exception ignored) {
             }

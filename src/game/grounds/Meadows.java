@@ -46,6 +46,7 @@ public class Meadows extends Spawners {
                 Animal animal = supplier.get();
                 animal.enableAbility(Abilities.SPAWNED_BY_MEADOWS);
 
+                animal.onSpawn(location);
                 location.addActor(animal);
             } catch (Exception ignored) {
             }

@@ -49,6 +49,7 @@ public class Tundra extends Spawners {
                 animal.modifyStatsMaximum(BaseAttributes.HEALTH, ActorAttributeOperation.INCREASE, ADDITIONAL_HEALTH);
                 animal.enableAbility(Abilities.COLD_RESISTANT);
 
+                animal.onSpawn(location);
                 location.addActor(animal);
             } catch (Exception ignored) {
             }

@@ -41,6 +41,7 @@ public class Caves extends Spawners {
             try {
                 Supplier<Animal> supplier = spawnPool.get(random.nextInt(spawnPool.size()));
                 Animal animal = supplier.get();
+                animal.onSpawn(location);
                 location.addActor(animal);
             } catch (Exception ignored) {
             }

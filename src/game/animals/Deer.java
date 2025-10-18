@@ -4,7 +4,9 @@ import edu.monash.fit2099.engine.actions.ActionList;
 import edu.monash.fit2099.engine.actors.Actor;
 import edu.monash.fit2099.engine.actors.attributes.BaseActorAttribute;
 import edu.monash.fit2099.engine.items.Item;
+import edu.monash.fit2099.engine.positions.Exit;
 import edu.monash.fit2099.engine.positions.GameMap;
+import edu.monash.fit2099.engine.positions.Location;
 import game.Abilities;
 import game.CommonAttributes;
 import game.actions.TameAction;
@@ -12,7 +14,10 @@ import game.behaviours.AttackBehaviour;
 import game.behaviours.CollectFruitBehaviour;
 import game.behaviours.FollowBehaviour;
 import game.capabilities.Tameable;
+import game.fruits.Apple;
 import game.statuses.TamedStatus;
+
+import java.util.List;
 
 /**
  * <h1>Deer</h1>
@@ -78,4 +83,17 @@ public class Deer extends Animal implements Tameable {
         return this + " has been tamed by the " + actor + " using " + item;
     }
 
+    /**
+     * When deer is spawned, an apple is added to one of the exits.
+     * @param location The location where the animal is spawned.
+     */
+    @Override
+    public void onSpawn(Location location) {
+        List<Exit> exits = location.getExits();
+        Exit exit = exits.get(random.nextInt(exits.size()));
+        Location surrounding = exit.getDestination();
+
+        // Add an apple to the exit
+        surrounding.addItem(new Apple());
+    }
 }

@@ -4,7 +4,9 @@ import edu.monash.fit2099.engine.actions.ActionList;
 import edu.monash.fit2099.engine.actors.Actor;
 import edu.monash.fit2099.engine.actors.attributes.BaseActorAttribute;
 import edu.monash.fit2099.engine.items.Item;
+import edu.monash.fit2099.engine.positions.Exit;
 import edu.monash.fit2099.engine.positions.GameMap;
+import edu.monash.fit2099.engine.positions.Location;
 import game.Abilities;
 import game.CommonAttributes;
 import game.actions.TameAction;
@@ -12,6 +14,7 @@ import game.behaviours.AttackBehaviour;
 import game.behaviours.FollowBehaviour;
 import game.behaviours.ProtectBehaviour;
 import game.capabilities.Tameable;
+import game.fruits.YewBerry;
 import game.statuses.TamedStatus;
 import game.statuses.TamerStatus;
 import game.weapons.Claw;
@@ -29,6 +32,11 @@ public class Bear extends Animal implements Tameable  {
      * The initial warmth level of the bear
      */
     private static final int INITIAL_WARMTH = 50;
+
+    /**
+     * The spawn rate of yewberries around the bear upon spawning
+     */
+    private static final int YEWBERRY_SPAWN_RATE = 50;
 
     /**
      * The constructor of the Bear class.
@@ -87,4 +95,18 @@ public class Bear extends Animal implements Tameable  {
         return this + " has been tamed by the " + actor + " using " + item;
     }
 
+    /**
+     * When a bear is spawned, there is a 50% rate of spawning yewberry in each exit.
+     * @param location The location where the animal is spawned.
+     */
+    @Override
+    public void onSpawn(Location location) {
+        int chance = random.nextInt(100);
+        for (Exit exit : location.getExits()) {
+            Location surrounding = exit.getDestination();
+            if (chance < YEWBERRY_SPAWN_RATE) {
+                surrounding.addItem(new YewBerry());
+            }
+        }
+    }
 }

@@ -19,6 +19,7 @@ import game.effects.SpawnEffect;
 import game.statuses.ActorStatus;
 import game.statuses.TamedStatus;
 import java.util.Map;
+import java.util.Random;
 import java.util.TreeMap;
 
 /**
@@ -34,6 +35,7 @@ public abstract class Animal extends Actor implements SpawnEffect {
      * The behaviours that animals can have
      */
     private final Map<Integer, Behaviour> behaviours = new TreeMap<>();
+    protected static final Random random = new Random();
 
     /**
      * The constructor of the Actor class.

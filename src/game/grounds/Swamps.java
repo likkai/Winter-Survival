@@ -7,6 +7,13 @@ import game.statuses.PoisonStatus;
 import java.util.List;
 import java.util.function.Supplier;
 
+/**
+ * Swamps class which can spawn animals.
+ * Animals spawned here is poisoned for 10 rounds.
+ *
+ * @author Brand Chong
+ * @version 1.0.0
+ */
 public class Swamps extends Spawners {
 
     /**
@@ -32,6 +39,13 @@ public class Swamps extends Spawners {
         super('~', name);
     }
 
+    /**
+     * Each Swamp has a 50% chance of spawning an animal every turn.
+     * Animals spawned here are poisoned for 10 rounds.
+     * Will spawn animals from the spawn pool.
+     *
+     * @param location The location of the Spawner
+     */
     @Override
     public void tick(Location location) {
         super.tick(location);

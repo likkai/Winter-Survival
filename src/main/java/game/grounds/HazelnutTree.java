@@ -19,10 +19,6 @@ import java.util.Random;
 public class HazelnutTree extends Tree implements FruitBearable {
 
     /**
-     * How many turns have passed
-     */
-    private int counter;
-    /**
      * How many turns it takes before spawning a hazelnut
      */
     private static final int INTERVAL = 10;
@@ -32,7 +28,6 @@ public class HazelnutTree extends Tree implements FruitBearable {
      */
     public HazelnutTree() {
         super('A', "Hazelnut Tree");
-        this.counter = 0;
     }
 
     /**
@@ -46,13 +41,20 @@ public class HazelnutTree extends Tree implements FruitBearable {
     }
 
     /**
+     * A getter for the INTERVAL
+     * @return the number of turns it takes before spawning an apple
+     */
+    public int getInterval(){
+        return INTERVAL;
+    }
+    /**
      * Method to allow the tree to experience time and drop fruit if it's time
      * @param location The location of the Ground
      */
     @Override
     public void tick(Location location) {
-        counter++;
-        if (counter % INTERVAL == 0)
+        this.incrementAge(Plant.getIncrement());
+        if (this.getAge() % this.getInterval() == 0)
         {
             ArrayList<Location> locations = new ArrayList<>();
             // Get surrounding locations

@@ -13,6 +13,10 @@ import game.fruits.Fruit;
 public interface FruitBearable {
 
     /**
+     * The value of a drop fruit turn that represents the inability to drop fruits for a particular object.
+     */
+    int VALUE_FOR_NO_DROP = 0;
+    /**
      * Method to show that a fruit has been drop by this fruitbearable to a location
      * @param location The location that the fruit will drop at
      * @param fruit The fruit to be dropped

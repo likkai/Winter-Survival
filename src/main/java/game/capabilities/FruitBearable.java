@@ -8,6 +8,7 @@ import game.fruits.Fruit;
  * <h1>FruitBearable</h1>
  * Fruit Bearable interface to represent a FruitBearable
  * @author Lim Kian Bong
+ * @author Lee Zhe Qi
  * @version 1.0.0
  * */
 public interface FruitBearable {

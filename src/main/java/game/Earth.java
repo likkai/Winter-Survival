@@ -9,21 +9,14 @@ import edu.monash.fit2099.engine.positions.Location;
 import edu.monash.fit2099.engine.positions.World;
 import game.dragons.Alatreon;
 import game.dragons.Velkhana;
+import game.grounds.*;
 import game.teleportitems.TeleDoor;
 import game.teleportitems.TeleportCube;
 import game.teleportitems.TeleportationCircle;
 import game.animals.Bear;
 import game.animals.Deer;
 import game.animals.Wolf;
-import game.grounds.HazelnutTree;
-import game.grounds.Snow;
-import game.grounds.WildAppleTree;
-import game.grounds.YewBerryTree;
 import game.players.Player;
-import game.grounds.Caves;
-import game.grounds.Meadows;
-import game.grounds.Spawners;
-import game.grounds.Tundra;
 import game.weapons.Axe;
 import game.weapons.Bow;
 import game.weapons.Torch;
@@ -38,20 +31,35 @@ public class Earth extends World {
     }
 
     public void constructWorld() throws Exception {
-        DefaultGroundCreator groundCreator = new DefaultGroundCreator();
-        groundCreator.registerGround('.', Snow::new);
-        groundCreator.registerGround('T', WildAppleTree::new);
-        groundCreator.registerGround('A', HazelnutTree::new);
-        groundCreator.registerGround('Y', YewBerryTree::new);
-        groundCreator.registerGround('_', () -> new Tundra("Tundra"));
-        groundCreator.registerGround('C', () -> new Caves("Caves"));
-        groundCreator.registerGround('w', () -> new Meadows("Meadows"));
+        DefaultGroundCreator forestGroundCreator = new DefaultGroundCreator();
+        forestGroundCreator.registerGround('.', Snow::new);
+        forestGroundCreator.registerGround('T', WildAppleTree::new);
+        forestGroundCreator.registerGround('A', HazelnutTree::new);
+        forestGroundCreator.registerGround('Y', YewBerryTree::new);
+        forestGroundCreator.registerGround('_', () -> new Tundra("Tundra"));
+        forestGroundCreator.registerGround('C', () -> new Caves("Caves"));
+        forestGroundCreator.registerGround('w', () -> new Meadows("Meadows"));
+        forestGroundCreator.registerGround(',', () -> new WildAppleSprout(3,0,100,new WildAppleSapling(5,2,100,new WildAppleTree())));
+        forestGroundCreator.registerGround('b', () -> new YewBerrySapling(3,0,50,new YewBerryTree()));
+
+
+        DefaultGroundCreator plainsGroundCreator = new DefaultGroundCreator();
+        plainsGroundCreator.registerGround('.', Snow::new);
+        plainsGroundCreator.registerGround('T', WildAppleTree::new);
+        plainsGroundCreator.registerGround('A', HazelnutTree::new);
+        plainsGroundCreator.registerGround('Y', YewBerryTree::new);
+        plainsGroundCreator.registerGround('_', () -> new Tundra("Tundra"));
+        plainsGroundCreator.registerGround('C', () -> new Caves("Caves"));
+        plainsGroundCreator.registerGround('w', () -> new Meadows("Meadows"));
+        plainsGroundCreator.registerGround(',', () -> new WildAppleSprout(3,1,100,new WildAppleTree()));
+        plainsGroundCreator.registerGround('b', () -> new YewBerrySapling(3,2,50,new YewBerryTree()));
+
 
         List<String> map = Arrays.asList(
                 "........................................",
-                "........................................",
+                "..,.....................................",
                 "......TA................................",
-                "......TA................................",
+                "..b...TA................................",
                 "......Y.......T......A........A.........",
                 "................T.......................",
                 "..................Y...........Y.........",
@@ -61,7 +69,7 @@ public class Earth extends World {
         );
 
         // Setup Forest map
-        GameMap gameMap = new GameMap("Forest", groundCreator, map);
+        GameMap gameMap = new GameMap("Forest", forestGroundCreator, map);
         this.addGameMap(gameMap);
 
         Spawners forestTundra = new Tundra("Forest Tundra");
@@ -85,7 +93,7 @@ public class Earth extends World {
         gameMap.at(10, 5).setGround(forestMeadows);
 
         // Setup Plains map
-        GameMap plains = new GameMap("Plains", groundCreator, map);
+        GameMap plains = new GameMap("Plains", plainsGroundCreator, map);
         this.addGameMap(plains);
 
         Spawners plainsTundra = new Tundra("Plains Tundra");

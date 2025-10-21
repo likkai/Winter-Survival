@@ -13,14 +13,11 @@ import java.util.Random;
  * <h1>WildAppleTree</h1>
  * Wild Apple Tree class to represent a wild apple tree
  * @author Lim Kian Bong
+ * @author Lee Zhe Qi
  * @version 1.0.0
  * */
 public class WildAppleTree extends Tree implements FruitBearable {
 
-    /**
-     * How many turns have passed
-     */
-    private int counter;
     /**
      * How many turns it takes before spawning an apple
      */
@@ -30,7 +27,7 @@ public class WildAppleTree extends Tree implements FruitBearable {
      */
     public WildAppleTree() {
         super('T', "Wild Apple Tree");
-        this.counter = 0;
+
     }
     /**
      * Method to show the wild apple tree has dropped a fruit
@@ -41,14 +38,22 @@ public class WildAppleTree extends Tree implements FruitBearable {
     public void dropFruitBy(Location location,Fruit fruit) {
         location.addItem(fruit);
     }
+
+    /**
+     * A getter for the INTERVAL
+     * @return the number of turns it takes before spawning an apple
+     */
+    public int getInterval(){
+        return INTERVAL;
+    }
     /**
      * Method to allow the tree to experience time and drop fruit if it's time
      * @param location The location of the Ground
      */
     @Override
     public void tick(Location location) {
-        counter++;
-        if (counter % INTERVAL == 0)
+        this.incrementAge(Plant.getIncrement());
+        if (this.getAge() % this.getInterval() == 0)
         {
             ArrayList<Location> locations = new ArrayList<>();
             // Get surrounding locations

@@ -19,7 +19,7 @@ public class AttackBehaviour implements Behaviour {
     /**
      * Constant to show the priority of this behaviour
      */
-    public static final int PRIORITY = 1;
+    private static final int PRIORITY = 1;
 
     /**
      * Method to generate attack action on the first target it founds when getting surrounding actors
@@ -39,4 +39,11 @@ public class AttackBehaviour implements Behaviour {
         return null;
     }
 
+    /**
+     * Get the priority of this behaviour.
+     * @return the priority of this behaviour
+     */
+    public static int getPriority() {
+        return PRIORITY;
+    }
 }

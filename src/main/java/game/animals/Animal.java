@@ -15,9 +15,11 @@ import game.actions.AttackAction;
 import game.actions.DieAction;
 import game.behaviours.MeadowConsumeBehaviour;
 import game.behaviours.WanderBehaviour;
+import game.effects.SpawnEffect;
 import game.statuses.ActorStatus;
 import game.statuses.TamedStatus;
 import java.util.Map;
+import java.util.Random;
 import java.util.TreeMap;
 
 /**
@@ -27,12 +29,13 @@ import java.util.TreeMap;
  * @author Lim Kian Bong
  * @version 1.0.0
  */
-public abstract class Animal extends Actor {
+public abstract class Animal extends Actor implements SpawnEffect {
 
     /**
      * The behaviours that animals can have
      */
     private final Map<Integer, Behaviour> behaviours = new TreeMap<>();
+    protected static final Random random = new Random();
 
     /**
      * The constructor of the Actor class.

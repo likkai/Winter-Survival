@@ -25,9 +25,9 @@ import game.weapons.Fangs;
 public class Wolf extends  Animal implements Tameable {
 
     /**
-     * The initial health level of the wolf
+     * The initial warmth level of the wolf
      */
-    private static final int INITIAL_HEALTH = 25;
+    private static final int INITIAL_WARMTH = 25;
 
     /**
      * The constructor of the Wolf class.
@@ -40,8 +40,8 @@ public class Wolf extends  Animal implements Tameable {
     public Wolf(String name, char displayChar, int hitPoints) {
         super(name, displayChar, hitPoints);
         setIntrinsicWeapon(new Fangs());
-        this.addBehaviour(AttackBehaviour.PRIORITY,new AttackBehaviour());
-        this.addNewStatistic(CommonAttributes.WARMTH_LEVEL, new BaseActorAttribute(INITIAL_HEALTH));
+        this.addBehaviour(AttackBehaviour.getPriority(),new AttackBehaviour());
+        this.addNewStatistic(CommonAttributes.WARMTH_LEVEL, new BaseActorAttribute(INITIAL_WARMTH));
     }
 
     /**
@@ -76,9 +76,9 @@ public class Wolf extends  Animal implements Tameable {
     public String tamedBy(Actor actor, Item item) {
         this.addStatus(new TamedStatus());
         actor.removeItemFromInventory(item);
-        this.removeBehaviour(AttackBehaviour.PRIORITY);
-        this.addBehaviour(FollowBehaviour.PRIORITY,new FollowBehaviour(actor));
-        this.addBehaviour(ProtectBehaviour.PRIORITY,new ProtectBehaviour(actor));
+        this.removeBehaviour(AttackBehaviour.getPriority());
+        this.addBehaviour(FollowBehaviour.getPriority(),new FollowBehaviour(actor));
+        this.addBehaviour(ProtectBehaviour.getPriority(),new ProtectBehaviour(actor));
         return this + " has been tamed by the " + actor  + " using " + item;
     }
 }

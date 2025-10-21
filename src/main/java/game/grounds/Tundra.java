@@ -1,10 +1,10 @@
 package game.grounds;
 
-import edu.monash.fit2099.engine.actors.Actor;
 import edu.monash.fit2099.engine.actors.attributes.ActorAttributeOperation;
 import edu.monash.fit2099.engine.actors.attributes.BaseAttributes;
 import edu.monash.fit2099.engine.positions.Location;
 import game.Abilities;
+import game.animals.Animal;
 
 import java.util.List;
 import java.util.function.Supplier;
@@ -37,18 +37,19 @@ public class Tundra extends Spawners {
     public void tick(Location location) {
         super.tick(location);
         int chance = random.nextInt(100);
-        List<Supplier<Actor>> spawnPool = this.getPool();
+        List<Supplier<Animal>> spawnPool = this.getPool();
 
         // Spawn rate is 5%
         if (chance < 5) {
             try {
-                Supplier<Actor> supplier = spawnPool.get(random.nextInt(spawnPool.size()));
-                Actor animal = supplier.get();
+                Supplier<Animal> supplier = spawnPool.get(random.nextInt(spawnPool.size()));
+                Animal animal = supplier.get();
 
                 // Animals spawned in Tundra have 10 more HP than usual and are cold resistant
                 animal.modifyStatsMaximum(BaseAttributes.HEALTH, ActorAttributeOperation.INCREASE, ADDITIONAL_HEALTH);
                 animal.enableAbility(Abilities.COLD_RESISTANT);
 
+                animal.onSpawn(location);
                 location.addActor(animal);
             } catch (Exception ignored) {
             }

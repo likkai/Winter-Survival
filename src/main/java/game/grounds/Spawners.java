@@ -1,8 +1,8 @@
 package game.grounds;
 
-import edu.monash.fit2099.engine.actors.Actor;
 import edu.monash.fit2099.engine.positions.Ground;
 import edu.monash.fit2099.engine.positions.Location;
+import game.animals.Animal;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -22,7 +22,7 @@ public abstract class Spawners extends Ground {
     /**
      * The pool of animals that can be spawned by this Spawner.
      */
-    private final List<Supplier<Actor>> spawnPool = new ArrayList<>();
+    private final List<Supplier<Animal>> spawnPool = new ArrayList<>();
 
     /**
      * Constructor.
@@ -50,7 +50,7 @@ public abstract class Spawners extends Ground {
      *
      * @param animals the list of animal suppliers that can spawn in this Spawner
      */
-    public void addPool(List<Supplier<Actor>> animals) {
+    public void addPool(List<Supplier<Animal>> animals) {
         this.spawnPool.addAll(animals);
     }
 
@@ -58,7 +58,7 @@ public abstract class Spawners extends Ground {
      * Returns a copy of the spawn pool.
      * @return a list of suppliers that can spawn animals
      */
-    protected List<Supplier<Actor>> getPool() {
+    protected List<Supplier<Animal>> getPool() {
         return new ArrayList<>(spawnPool);
     }
 }

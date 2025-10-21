@@ -4,7 +4,9 @@ import edu.monash.fit2099.engine.actions.ActionList;
 import edu.monash.fit2099.engine.actors.Actor;
 import edu.monash.fit2099.engine.actors.attributes.BaseActorAttribute;
 import edu.monash.fit2099.engine.items.Item;
+import edu.monash.fit2099.engine.positions.Exit;
 import edu.monash.fit2099.engine.positions.GameMap;
+import edu.monash.fit2099.engine.positions.Location;
 import game.Abilities;
 import game.CommonAttributes;
 import game.actions.TameAction;
@@ -12,7 +14,10 @@ import game.behaviours.AttackBehaviour;
 import game.behaviours.CollectFruitBehaviour;
 import game.behaviours.FollowBehaviour;
 import game.capabilities.Tameable;
+import game.fruits.Apple;
 import game.statuses.TamedStatus;
+
+import java.util.List;
 
 /**
  * <h1>Deer</h1>
@@ -24,9 +29,9 @@ import game.statuses.TamedStatus;
 public class Deer extends Animal implements Tameable {
 
     /**
-     * The initial health level of the deer
+     * The initial warmth level of the deer
      */
-    private static final int INITIAL_HEALTH = 10;
+    private static final int INITIAL_WARMTH = 10;
 
     /**
      * The constructor of the Deer class.
@@ -38,7 +43,7 @@ public class Deer extends Animal implements Tameable {
      */
     public Deer(String name, char displayChar, int hitPoints) {
         super(name, displayChar, hitPoints);
-        this.addNewStatistic(CommonAttributes.WARMTH_LEVEL, new BaseActorAttribute(INITIAL_HEALTH));
+        this.addNewStatistic(CommonAttributes.WARMTH_LEVEL, new BaseActorAttribute(INITIAL_WARMTH));
     }
 
     /**
@@ -72,10 +77,23 @@ public class Deer extends Animal implements Tameable {
     public String tamedBy(Actor actor, Item item) {
         this.addStatus(new TamedStatus());
         actor.removeItemFromInventory(item);
-        this.removeBehaviour(AttackBehaviour.PRIORITY);
-        this.addBehaviour(FollowBehaviour.PRIORITY,new FollowBehaviour(actor));
-        this.addBehaviour(CollectFruitBehaviour.PRIORITY,new CollectFruitBehaviour(actor));
+        this.removeBehaviour(AttackBehaviour.getPriority());
+        this.addBehaviour(FollowBehaviour.getPriority(),new FollowBehaviour(actor));
+        this.addBehaviour(CollectFruitBehaviour.getPriority(),new CollectFruitBehaviour(actor));
         return this + " has been tamed by the " + actor + " using " + item;
     }
 
+    /**
+     * When deer is spawned, an apple is added to one of the exits.
+     * @param location The location where the animal is spawned.
+     */
+    @Override
+    public void onSpawn(Location location) {
+        List<Exit> exits = location.getExits();
+        Exit exit = exits.get(random.nextInt(exits.size()));
+        Location surrounding = exit.getDestination();
+
+        // Add an apple to the exit
+        surrounding.addItem(new Apple());
+    }
 }

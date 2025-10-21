@@ -9,6 +9,17 @@ import game.statuses.PoisonStatus;
  * @version 1.0.0
  * */
 public class YewBerryEffect implements CoatingEffect{
+
+    /**
+     * The duration of the poison effect
+     */
+    private static final int POISON_DURATION = 5;
+
+    /**
+     * The damage dealt for poison
+     */
+    private static final int POISON_DAMAGE = 4;
+
     /**
      * Method to show that the snow effect is applied on a target
      * @param target the target to apply the effect on
@@ -16,7 +27,7 @@ public class YewBerryEffect implements CoatingEffect{
      */
     @Override
     public String apply(Actor target) {
-        target.addStatus(new PoisonStatus());
+        target.addStatus(new PoisonStatus(POISON_DURATION, POISON_DAMAGE));
         return " It also successfully poison the target.";
     }
 }

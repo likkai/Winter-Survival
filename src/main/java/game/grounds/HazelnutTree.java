@@ -14,6 +14,7 @@ import java.util.Random;
  * <h1>HazelnutTree</h1>
  * Hazelnut Tree class to represent a hazelnut tree
  * @author Lim Kian Bong
+ * @author Lee Zhe Qi
  * @version 1.0.0
  * */
 public class HazelnutTree extends Tree implements FruitBearable {

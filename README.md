@@ -10,3 +10,15 @@
 ```
 Contribution Log
 https://docs.google.com/spreadsheets/d/10hol0GUli2ld6ko94Z2tfTGOUHipnyaTro2wIoCoqRA/edit?usp=sharing
+
+Req3 : Trap
+Scenarios : If actor step on bomb trap, it hurts everyone in a radius. 
+Only animal can step on AnimalTrap, they will be immobilized for some time. 
+If actor step on bounce trap, it will be bounce away in a few radius.
+Classes made: Trap abstract, immobile status , the three concrete trap class
+
+Req 4:Trade
+Scenarios: I can trade with FruitTrader to barter Item for fruit,
+I can trade with MeatTrader to barter Item for Meat,
+I can trade with WeaponTrader to barter Item for Weapon.
+Classes made: Tradeable interface, TradeAction , Trader abstract class, the 3 concrete trader classes

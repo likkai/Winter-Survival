@@ -41,4 +41,13 @@ public abstract class Trap extends Ground implements Trappable {
     public void removeTrap(Location location){
         location.setGround(new Dirt());
     }
+
+    @Override
+    public void tick(Location location) {
+        super.tick(location);
+        if(location.containsAnActor()){
+            Actor actor = location.getActor();
+            trapped(actor, location);
+        }
+    }
 }

@@ -14,6 +14,7 @@ https://docs.google.com/spreadsheets/d/10hol0GUli2ld6ko94Z2tfTGOUHipnyaTro2wIoCo
 # Assignment 2 Latest commit
 685850470536633dc5926b8b55822167266737f0
 
+# Assignment 3
 Req3 : Trap
 Scenarios : If actor step on bomb trap, it hurts everyone in a radius. 
 Only animal can step on AnimalTrap, they will be immobilized for some time. 

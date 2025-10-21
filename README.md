@@ -10,3 +10,6 @@
 ```
 Contribution Log
 https://docs.google.com/spreadsheets/d/10hol0GUli2ld6ko94Z2tfTGOUHipnyaTro2wIoCoqRA/edit?usp=sharing
+
+# Assignment 2 Latest commit
+685850470536633dc5926b8b55822167266737f0

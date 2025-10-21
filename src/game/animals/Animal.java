@@ -80,6 +80,11 @@ public abstract class Animal extends Actor implements SpawnEffect {
      */
     @Override
     public Action playTurn(ActionList actions, Action lastAction, GameMap map, Display display) {
+
+        // Handle multi-turn Actions
+        if (lastAction.getNextAction() != null) {
+            return lastAction.getNextAction();
+        }
         // Check if the animal is still alive
         this.attributesCheck();
         if (!this.isConscious()) {

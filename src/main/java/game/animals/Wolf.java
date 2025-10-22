@@ -4,7 +4,9 @@ import edu.monash.fit2099.engine.actions.ActionList;
 import edu.monash.fit2099.engine.actors.Actor;
 import edu.monash.fit2099.engine.actors.attributes.BaseActorAttribute;
 import edu.monash.fit2099.engine.items.Item;
+import edu.monash.fit2099.engine.positions.Exit;
 import edu.monash.fit2099.engine.positions.GameMap;
+import edu.monash.fit2099.engine.positions.Location;
 import game.Abilities;
 import game.CommonAttributes;
 import game.actions.TameAction;
@@ -12,8 +14,12 @@ import game.behaviours.AttackBehaviour;
 import game.behaviours.FollowBehaviour;
 import game.behaviours.ProtectBehaviour;
 import game.capabilities.Tameable;
+import game.grounds.ResponsiveYewBerryTree;
 import game.statuses.TamedStatus;
 import game.weapons.Fangs;
+
+import java.util.ArrayList;
+import java.util.List;
 
 /**
  * <h1>Wolf</h1>
@@ -80,5 +86,29 @@ public class Wolf extends  Animal implements Tameable {
         this.addBehaviour(FollowBehaviour.getPriority(),new FollowBehaviour(actor));
         this.addBehaviour(ProtectBehaviour.getPriority(),new ProtectBehaviour(actor));
         return this + " has been tamed by the " + actor  + " using " + item;
+    }
+
+    /**
+     * When a wolf is spawned, it will grow a Responsive Yew Berry Tree in one of its surrounding.
+     * Before growing, it will check whether the ground can be entered by actors and does not have the CANNOT_BE_GROWN_ON ability.
+     *
+     * @param location The location where the animal is spawned.
+     */
+    @Override
+    public void onSpawn(Location location) {
+        List<Exit> exits = location.getExits();
+        List<Location> validLocations = new ArrayList<>();
+
+        // The trees cannot be grown on grounds that cannot be entered or those with the CANNOT_BE_GROWN_ON ability.
+        // For example, we cannot grow on a WildAppleTree. Otherwise, it will replace the existing tree.
+        for (Exit exit : exits) {
+            Location destination = exit.getDestination();
+            if (destination.canActorEnter(this) && !destination.getGround().hasAbility(Abilities.CANNOT_BE_GROWN_ON)) {
+                validLocations.add(destination);
+            }
+        }
+
+        Location growLocation = validLocations.get(random.nextInt(validLocations.size()));
+        growLocation.setGround(new ResponsiveYewBerryTree('Y', "Responsive Yew Berry Tree"));
     }
 }

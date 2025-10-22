@@ -36,25 +36,25 @@ public class Earth extends World {
         forestGroundCreator.registerGround('.', Snow::new);
         forestGroundCreator.registerGround('T', WildAppleTree::new);
         forestGroundCreator.registerGround('A', HazelnutTree::new);
-        forestGroundCreator.registerGround('Y', YewBerryTree::new);
+        forestGroundCreator.registerGround('Y', () -> new YewBerryTree('Y', "Yew Berry Tree"));
         forestGroundCreator.registerGround('_', () -> new Tundra("Tundra"));
         forestGroundCreator.registerGround('C', () -> new Caves("Caves"));
         forestGroundCreator.registerGround('w', () -> new Meadows("Meadows"));
         forestGroundCreator.registerGround('~', () -> new Swamps("Swamps"));
         forestGroundCreator.registerGround(',', () -> new WildAppleSprout(3,0,100,new WildAppleSapling(5,2,100,new WildAppleTree())));
-        forestGroundCreator.registerGround('b', () -> new YewBerrySapling(3,0,50,new YewBerryTree()));
+        forestGroundCreator.registerGround('b', () -> new YewBerrySapling(3,0,50,new YewBerryTree('Y', "Yew Berry Tree")));
 
         DefaultGroundCreator plainsGroundCreator = new DefaultGroundCreator();
         plainsGroundCreator.registerGround('.', Snow::new);
         plainsGroundCreator.registerGround('T', WildAppleTree::new);
         plainsGroundCreator.registerGround('A', HazelnutTree::new);
-        plainsGroundCreator.registerGround('Y', YewBerryTree::new);
+        plainsGroundCreator.registerGround('Y', () -> new YewBerryTree('Y', "Yew Berry Tree"));
         plainsGroundCreator.registerGround('_', () -> new Tundra("Tundra"));
         plainsGroundCreator.registerGround('C', () -> new Caves("Caves"));
         plainsGroundCreator.registerGround('w', () -> new Meadows("Meadows"));
         plainsGroundCreator.registerGround('~', () -> new Swamps("Swamps"));
         plainsGroundCreator.registerGround(',', () -> new WildAppleSprout(3,1,100,new WildAppleTree()));
-        plainsGroundCreator.registerGround('b', () -> new YewBerrySapling(3,2,50,new YewBerryTree()));
+        plainsGroundCreator.registerGround('b', () -> new YewBerrySapling(3,2,50,new YewBerryTree('Y', "Yew Berry Tree")));
 
         List<String> map = Arrays.asList(
                 "........................................",

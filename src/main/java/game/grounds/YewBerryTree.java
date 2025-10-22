@@ -21,12 +21,14 @@ public class YewBerryTree extends Tree implements FruitBearable {
      * How many turns it takes before spawning a yew berry
      */
     private static final int INTERVAL = 5;
+
     /**
      * Constructor for this class
      */
-    public YewBerryTree() {
-        super('Y', "Yew Berry Tree");
+    public YewBerryTree(char displayChar, String name) {
+        super(displayChar, name);
     }
+
     /**
      * Method to show the yew berry tree has dropped a fruit
      * @param location The location that the fruit will drop at

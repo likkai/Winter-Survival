@@ -28,5 +28,9 @@ public enum Abilities {
     /**
      * Ability to show that this weaponItem can be coated
      */
-    CAN_BE_COATED
+    CAN_BE_COATED,
+    /**
+     * Ability to show that this Ground cannot be grown on (like a Tree cannot be grown on a Wall)
+     */
+    CANNOT_BE_GROWN_ON,
 }

@@ -3,6 +3,7 @@
  */
 package game.grounds;
 
+import game.Abilities;
 import game.statuses.BurnStatus;
 
 import edu.monash.fit2099.engine.positions.Ground;
@@ -47,6 +48,7 @@ public class Fire extends Ground {
     public Fire(int lifeSpan) {
         super('^', "Fire");
         this.setLifeSpan(lifeSpan);
+        this.enableAbility(Abilities.CANNOT_BE_GROWN_ON);
     }
 
     /**

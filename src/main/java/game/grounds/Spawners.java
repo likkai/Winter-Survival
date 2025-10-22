@@ -2,6 +2,7 @@ package game.grounds;
 
 import edu.monash.fit2099.engine.positions.Ground;
 import edu.monash.fit2099.engine.positions.Location;
+import game.Abilities;
 import game.animals.Animal;
 
 import java.util.ArrayList;
@@ -32,6 +33,7 @@ public abstract class Spawners extends Ground {
      */
     public Spawners(char displayChar, String name) {
         super(displayChar, name);
+        this.enableAbility(Abilities.CANNOT_BE_GROWN_ON);
     }
 
     /**

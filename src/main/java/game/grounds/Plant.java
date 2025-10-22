@@ -4,6 +4,7 @@
 package game.grounds;
 
 import edu.monash.fit2099.engine.positions.Ground;
+import game.Abilities;
 
 /**
  * A class representing Plant
@@ -41,6 +42,7 @@ public abstract class Plant extends Ground {
     public Plant(char displayChar, String name) {
         super(displayChar, name);
         this.setAge(Plant.getStartingAge());
+        this.enableAbility(Abilities.CANNOT_BE_GROWN_ON);
     }
 
     /**

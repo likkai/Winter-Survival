@@ -34,3 +34,6 @@ I can trade with WeaponTrader to barter Item for Weapon.
 When trading, the trader will do a random monologue, and haggle with money that is obtained whenever the 
 player kill anything or trade item for gold
 Classes made: Tradeable interface, TradeAction , Trader abstract class, the 3 concrete trader classes
+
+# TA Endorsement
+Req 3, 4, and 5 are endorsed by TA (Keong Jin)

@@ -4,8 +4,13 @@ import edu.monash.fit2099.engine.actions.ActionList;
 import edu.monash.fit2099.engine.actors.Actor;
 import edu.monash.fit2099.engine.actors.attributes.ActorAttributeOperation;
 import edu.monash.fit2099.engine.positions.GameMap;
+import edu.monash.fit2099.engine.positions.Location;
 import game.Abilities;
 import game.actions.EatAction;
+import game.beacons.Beacon;
+import game.beacons.BeaconEffect;
+import game.beacons.BeaconHealEffect;
+import game.beacons.Beaconable;
 import game.players.PlayerAttributes;
 
 /**
@@ -14,7 +19,7 @@ import game.players.PlayerAttributes;
  * @author Lim Kian Bong
  * @version 1.0.0
  * */
-public class Apple extends Fruit{
+public class Apple extends Fruit implements Beaconable {
 
     /**
      * Constant to show how many healths will be increased when eating this apple
@@ -25,6 +30,7 @@ public class Apple extends Fruit{
      */
     private static final int HYDRATION_INCREASED = 2;
 
+    private static final BeaconEffect BEACON_EFFECT = new BeaconHealEffect();
     /**
      * Constructor for the class
      */
@@ -63,5 +69,18 @@ public class Apple extends Fruit{
         ActionList actionsList = new ActionList();
         actionsList.add(new EatAction(this));
         return actionsList;
+    }
+
+    public static BeaconEffect getBeaconEffect() {
+        return BEACON_EFFECT;
+    }
+
+    @Override
+    public String beaconBy(Actor actor,GameMap map) {
+        Location location = map.locationOf(actor);
+        Beacon beacon = location.getGroundAs(Beacon.class);
+        beacon.setBeaconEffect(getBeaconEffect());
+        actor.removeItemFromInventory(this);
+        return actor + "has used " + this + "to apply " + getBeaconEffect() + " onto the beacon";
     }
 }

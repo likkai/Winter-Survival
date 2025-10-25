@@ -56,7 +56,7 @@ public class Hazelnut extends Fruit implements Beaconable {
         return actionsList;
     }
 
-    private static BeaconEffect getBeaconEffect() {
+    public static BeaconEffect getBeaconEffect() {
         return BEACON_EFFECT;
     }
 

@@ -8,6 +8,8 @@ import edu.monash.fit2099.engine.positions.GameMap;
 import edu.monash.fit2099.engine.positions.Location;
 import edu.monash.fit2099.engine.positions.World;
 import game.animals.Crocodile;
+import game.beacons.BeaconA;
+import game.beacons.ForceField;
 import game.dragons.Alatreon;
 import game.dragons.Velkhana;
 import game.grounds.*;
@@ -33,6 +35,8 @@ public class Earth extends World {
 
     public void constructWorld() throws Exception {
         DefaultGroundCreator forestGroundCreator = new DefaultGroundCreator();
+        forestGroundCreator.registerGround('F', ForceField::new);
+        forestGroundCreator.registerGround('&', BeaconA::new);
         forestGroundCreator.registerGround('.', Snow::new);
         forestGroundCreator.registerGround('T', WildAppleTree::new);
         forestGroundCreator.registerGround('A', HazelnutTree::new);
@@ -45,6 +49,8 @@ public class Earth extends World {
         forestGroundCreator.registerGround('b', () -> new YewBerrySapling(3,0,50,new YewBerryTree('Y', "Yew Berry Tree")));
 
         DefaultGroundCreator plainsGroundCreator = new DefaultGroundCreator();
+        plainsGroundCreator.registerGround('F', ForceField::new);
+        plainsGroundCreator.registerGround('&', BeaconA::new);
         plainsGroundCreator.registerGround('.', Snow::new);
         plainsGroundCreator.registerGround('T', WildAppleTree::new);
         plainsGroundCreator.registerGround('A', HazelnutTree::new);
@@ -65,7 +71,7 @@ public class Earth extends World {
                 "................T.......................",
                 "..................Y...........Y.........",
                 "........................................",
-                "........................................",
+                "...&....................................",
                 "........................................"
         );
 

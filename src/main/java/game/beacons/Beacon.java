@@ -39,6 +39,6 @@ public class Beacon extends Ground {
 
     @Override
     public void tick(Location location) {
-        getBeaconEffect().apply(location);
+        System.out.println(getBeaconEffect().apply(location));
     }
 }

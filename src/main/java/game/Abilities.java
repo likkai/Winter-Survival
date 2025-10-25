@@ -33,4 +33,8 @@ public enum Abilities {
      * Ability to show that this Ground cannot be grown on (like a Tree cannot be grown on a Wall)
      */
     CANNOT_BE_GROWN_ON,
+    /**
+     * Ability to increase damage to other actors
+     */
+    DAMAGE_BUFFED,
 }

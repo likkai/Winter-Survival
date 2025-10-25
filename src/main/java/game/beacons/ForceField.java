@@ -40,10 +40,11 @@ public class ForceField extends Ground {
      */
     @Override
     public void tick(Location location) {
-        if (getDuration() > getMaxDuration()) {
-            location.setGround(new Snow());
+
+        if (getDuration() < getMaxDuration()) {
+            setDuration(getDuration() + 1);
         } else {
-           setDuration(getDuration() + 1);
+            location.setGround(new Snow());
         }
     }
 }

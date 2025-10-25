@@ -7,6 +7,7 @@ import edu.monash.fit2099.engine.positions.Location;
 import game.effects.CoatingEffect;
 
 import java.util.ArrayList;
+import java.util.Collections;
 import java.util.List;
 
 public class BeaconBlockEffect extends BeaconEffect {
@@ -19,24 +20,36 @@ public class BeaconBlockEffect extends BeaconEffect {
     //Done by setting the outermost radius to become all force field ground
     @Override
     public String apply(Location location) {
-        //Get the outermost radius' locations to become a force field ground
+
+        //Referenced from getNearbyLocation method in Location class
         List<Location> outermostRadius = new ArrayList<>();
-        outermostRadius.add(location);
-        for (int i = 0; i <= RADIUS; i++) {
-            List<Location> newRadiusLocations = new ArrayList<>();
-            for (Location loc : outermostRadius) {
-                List<Exit> exits = loc.getExits();
-                for (Exit exit : exits) {
-                    newRadiusLocations.add(exit.getDestination());
+        int currentX = location.x();
+        int currentY = location.y();
+
+        int minX = Math.max(location.map().getXRange().min(), currentX - getRadius());
+        int maxX = Math.min(location.map().getXRange().max(), currentX + getRadius());
+        int minY = Math.max(location.map().getYRange().min(), currentY - getRadius());
+        int maxY = Math.min(location.map().getYRange().max(), currentY + getRadius());
+
+        for (int x = minX; x <= maxX; x++) {
+            for (int y = minY; y <= maxY; y++) {
+                if (x == minX || x == maxX || y == minY || y == maxY) {
+                    Location loc = location.map().at(x, y);
+                    if (loc != null) {
+                        outermostRadius.add(loc);
+                    }
                 }
             }
-            outermostRadius = newRadiusLocations;
         }
-
         for (Location outermostLocation : outermostRadius) {
             outermostLocation.setGround(new ForceField());
         }
 
         return "Force field has been created";
+    }
+
+    @Override
+    public String toString() {
+        return "BeaconBlockEffect";
     }
 }

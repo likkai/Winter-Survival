@@ -125,6 +125,8 @@ public class AttackAction extends Action {
         if (actor.hasAbility(Abilities.DAMAGE_BUFFED))
         {
             getTarget().hurt(getDamageBuff());
+            result += "\n" + getTarget() + " is damaged for additional "  + getDamageBuff()
+            +" as Player has damage buff.";
         }
 
         if (!getTarget().isConscious()) {

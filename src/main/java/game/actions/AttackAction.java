@@ -4,6 +4,7 @@ import edu.monash.fit2099.engine.actions.Action;
 import edu.monash.fit2099.engine.actors.Actor;
 import edu.monash.fit2099.engine.positions.GameMap;
 import edu.monash.fit2099.engine.weapons.Weapon;
+import game.Abilities;
 
 /**
  * <h1>AttackAction</h1>
@@ -29,6 +30,10 @@ public class AttackAction extends Action {
      */
     private Weapon weapon;
 
+    /**
+     * The increase in damage whenever the actor doing AttackAction has this buff
+     */
+    private static final int DAMAGE_BUFF = 2;
     /**
      * Constructor with intrinsic weapon as default
      *
@@ -98,6 +103,14 @@ public class AttackAction extends Action {
     }
 
     /**
+     * Getter method for damage buff
+     * @return The damage buff
+     */
+    private static int getDamageBuff() {
+        return DAMAGE_BUFF;
+    }
+
+    /**
      * Method to attack the target by the actor
      * @param actor The actor performing the action.
      * @param map The map the actor is on.
@@ -109,6 +122,11 @@ public class AttackAction extends Action {
             setWeapon(actor.getIntrinsicWeapon());
         }
         String result = getWeapon().attack(actor, getTarget(), map);
+        if (actor.hasAbility(Abilities.DAMAGE_BUFFED))
+        {
+            getTarget().hurt(getDamageBuff());
+        }
+
         if (!getTarget().isConscious()) {
             result += "\n" + getTarget().unconscious(actor, map);
         }

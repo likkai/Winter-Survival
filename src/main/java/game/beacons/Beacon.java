@@ -17,7 +17,7 @@ public abstract class Beacon extends Ground {
 
     private BeaconEffect beaconEffect;
 
-    private BeaconEffect getBeaconEffect() {
+    public BeaconEffect getBeaconEffect() {
         return beaconEffect;
     }
 

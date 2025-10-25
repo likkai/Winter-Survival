@@ -7,12 +7,12 @@ import edu.monash.fit2099.engine.positions.Location;
 
 import java.util.List;
 
-public class Beacon extends Ground {
+public abstract class Beacon extends Ground {
     /**
      * Constructor.
      */
-    public Beacon() {
-        super('&', "Beacon");
+    public Beacon(String name) {
+        super('&', name);
     }
 
     private BeaconEffect beaconEffect;
@@ -39,6 +39,8 @@ public class Beacon extends Ground {
 
     @Override
     public void tick(Location location) {
-        System.out.println(getBeaconEffect().apply(location));
+        if (getBeaconEffect() != null) {
+            System.out.println(getBeaconEffect().apply(location));
+        }
     }
 }

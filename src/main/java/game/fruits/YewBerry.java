@@ -25,6 +25,9 @@ import java.util.function.Supplier;
 public class YewBerry extends Fruit implements Beaconable {
 
     public static final Supplier<CoatingEffect> YEWBERRY_SUPPLIER = YewBerryEffect::new;
+    /**
+     * The Beacon Effect that all yewberry has, which is BeaconBlockEffect
+     */
     private static final BeaconEffect BEACON_EFFECT = new BeaconBlockEffect();
     /**
      * Constructor for this class
@@ -63,10 +66,22 @@ public class YewBerry extends Fruit implements Beaconable {
         return actionsList;
     }
 
+    /**
+     * Method to get beacon effect
+     * @return the beacon effect
+     */
     public static BeaconEffect getBeaconEffect() {
         return BEACON_EFFECT;
     }
 
+    /**
+     * Method to show that this yewberry has been used to apply on the beacon for the yewberry's
+     * beacon effect
+     * @param actor The actor that owns the beaconable
+     * @param map The map that the actor is on
+     * @return A string showing that the actor has used this beaconable on the beacon
+     *         For the beacon effect
+     */
     @Override
     public String beaconBy(Actor actor,GameMap map) {
         Location location = map.locationOf(actor);

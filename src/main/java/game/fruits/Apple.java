@@ -30,6 +30,9 @@ public class Apple extends Fruit implements Beaconable {
      */
     private static final int HYDRATION_INCREASED = 2;
 
+    /**
+     * The Beacon Effect that all apples has, which is BeaconHealEffect
+     */
     private static final BeaconEffect BEACON_EFFECT = new BeaconHealEffect();
     /**
      * Constructor for the class
@@ -71,10 +74,22 @@ public class Apple extends Fruit implements Beaconable {
         return actionsList;
     }
 
+    /**
+     * Method to get beacon effect
+     * @return the beacon effect
+     */
     public static BeaconEffect getBeaconEffect() {
         return BEACON_EFFECT;
     }
 
+    /**
+     * Method to show that this apple has been used to apply on the beacon for the apple's
+     * beacon effect
+     * @param actor The actor that owns the beaconable
+     * @param map The map that the actor is on
+     * @return A string showing that the actor has used this beaconable on the beacon
+     *         For the beacon effect
+     */
     @Override
     public String beaconBy(Actor actor,GameMap map) {
         Location location = map.locationOf(actor);

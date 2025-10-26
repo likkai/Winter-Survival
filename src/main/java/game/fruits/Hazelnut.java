@@ -22,6 +22,9 @@ public class Hazelnut extends Fruit implements Beaconable {
      */
     private static final int MAX_HEALTH_INCREASED = 1;
 
+    /**
+     * The Beacon Effect that all hazelnut has, which is BeaconDamageBuffEffect
+     */
     private static final BeaconEffect BEACON_EFFECT = new BeaconDamageBuffEffect();
 
     /**
@@ -56,10 +59,22 @@ public class Hazelnut extends Fruit implements Beaconable {
         return actionsList;
     }
 
+    /**
+     * Method to get beacon effect
+     * @return the beacon effect
+     */
     public static BeaconEffect getBeaconEffect() {
         return BEACON_EFFECT;
     }
 
+    /**
+     * Method to show that this hazelnut has been used to apply on the beacon for the hazelnut's
+     * beacon effect
+     * @param actor The actor that owns the beaconable
+     * @param map The map that the actor is on
+     * @return A string showing that the actor has used this beaconable on the beacon
+     *         For the beacon effect
+     */
     @Override
     public String beaconBy(Actor actor,GameMap map) {
         Location location = map.locationOf(actor);

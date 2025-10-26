@@ -12,6 +12,8 @@ import game.beacons.BeaconA;
 import game.beacons.ForceField;
 import game.dragons.Alatreon;
 import game.dragons.Velkhana;
+import game.fruits.Apple;
+import game.fruits.YewBerry;
 import game.grounds.*;
 import game.teleportitems.TeleDoor;
 import game.teleportitems.TeleportCube;
@@ -70,7 +72,7 @@ public class Earth extends World {
                 "......Y.......T......A........A.........",
                 "................T.......................",
                 "..................Y...........Y.........",
-                "........................................",
+                ".........&..............................",
                 "...&....................................",
                 "........................................"
         );
@@ -137,8 +139,10 @@ public class Earth extends World {
         plains.at(4, 7).setGround(plainsSwamps);
 
         Player player = new Player("Explorer", 'ඞ', 100);
-        this.addPlayer(player, gameMap.at(1, 1));
-
+        //1,1
+        this.addPlayer(player, gameMap.at(8, 7));
+        player.addItemToInventory(new YewBerry());
+        player.addItemToInventory(new Apple());
         Actor deer = new Deer("Deer",'d',50);
         gameMap.at(6, 8).addActor(deer);
         Actor bear = new Bear("Bear",'B',200);

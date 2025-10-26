@@ -24,7 +24,7 @@ import static org.junit.jupiter.api.Assertions.*;
 import static org.mockito.Mockito.*;
 
 /**
- * A class to represent the unit test for requirement 4 - Trap
+ * A class to represent the unit test for requirement 4 - Beacon
  * @author Lim Kian Bong
  * @version 1.0.0
  */

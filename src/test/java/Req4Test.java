@@ -23,9 +23,16 @@ import java.util.List;
 import static org.junit.jupiter.api.Assertions.*;
 import static org.mockito.Mockito.*;
 
+/**
+ * A class to represent the unit test for requirement 4 - Trap
+ * @author Lim Kian Bong
+ * @version 1.0.0
+ */
 class Req4Test {
 
-    //Test to see if allowableAction will return BeaconAction if there's no beaconable in inventory
+    /**
+     * Test to see if allowableAction will return BeaconAction if there's no beaconable in inventory
+     */
     @Test
     public void nullBeaconEffectTest()
     {
@@ -40,7 +47,10 @@ class Req4Test {
         ActionList actionList = beacon.allowableActions(actor,location,"");
         assertEquals(0, actionList.size());
     }
-    //Test to see if BeaconAction using Apple correctly sets BeaconHealEffect into BeaconA
+
+    /**
+     * Test to see if BeaconAction using Apple correctly sets BeaconHealEffect into BeaconA
+     */
     @Test
     public void normalBeaconHealEffectTest()
     {
@@ -60,7 +70,9 @@ class Req4Test {
 
     }
 
-    //Test to see if BeaconAction using YewBerry correctly sets BeaconBlockEffect into BeaconA
+    /**
+     *  Test to see if BeaconAction using YewBerry correctly sets BeaconBlockEffect into BeaconA
+     */
     @Test
     public void normalBeaconBlockTest()
     {
@@ -80,7 +92,9 @@ class Req4Test {
 
     }
 
-    //Test to see if BeaconAction using Hazelnut correctly sets BeaconDamageBuffEffect into BeaconA
+    /**
+     * Test to see if BeaconAction using Hazelnut correctly sets BeaconDamageBuffEffect into BeaconA
+     */
     @Test
     public void normalBeaconDamageBuffEffectTest()
     {
@@ -100,9 +114,12 @@ class Req4Test {
     }
 
 
-    //Test to see if DamageBuffStatus will be applied for player that is in Beacon radius which
-    //has BeaconDamageBuffEffect
 
+
+    /**
+     *  Test to see if DamageBuffStatus will be applied for player that is in Beacon radius which
+     *  has BeaconDamageBuffEffect
+     */
     @Test
     public void PlayerBeaconDamageBuffEffectTest()
     {
@@ -120,9 +137,10 @@ class Req4Test {
 
     }
 
-    //Test to see if DamageBuffStatus will be applied for non player that is in Beacon radius which
-    //has BeaconDamageBuffEffect
-
+    /**
+     *     Test to see if DamageBuffStatus will be applied for non player that is in Beacon radius which
+     *     has BeaconDamageBuffEffect
+     */
     @Test
     public void NonPlayerBeaconDamageBuffEffectTest()
     {
@@ -140,8 +158,11 @@ class Req4Test {
 
     }
 
-    //Test to see if DamageBuffStatus will be applied for player that is outside Beacon radius which
-    //has BeaconDamageBuffEffect
+    /**
+     *  Test to see if DamageBuffStatus will be applied for player that is outside Beacon radius which
+     *  has BeaconDamageBuffEffect
+     */
+
 
     @Test
     public void PlayerOutsideRadiusBeaconDamageBuffEffectTest()
@@ -156,9 +177,11 @@ class Req4Test {
 
     }
 
-    //Test to see if healing will be applied for non player that is in Beacon radius which
-    //has BeaconHealEffect
 
+    /**
+     *Test to see if healing will be applied for non player that is in Beacon radius which
+     *has BeaconHealEffect
+     */
     @Test
     public void NonPlayerBeaconHealEffectTest()
     {
@@ -176,9 +199,12 @@ class Req4Test {
 
     }
 
-    //Test to see if healing will be applied for player that is in Beacon radius which
-    //has BeaconHealEffect
 
+
+    /**
+     *  Test to see if healing will be applied for player that is in Beacon radius which
+     *  has BeaconHealEffect
+     */
     @Test
     public void PlayerBeaconHealEffectTest()
     {
@@ -195,9 +221,12 @@ class Req4Test {
         assertEquals(95, player.getAttribute(BaseAttributes.HEALTH));
     }
 
-    //Test to see if healing will be applied for player that is outside Beacon radius which
-    //has BeaconHealEffect
 
+
+    /**
+     *     Test to see if healing will be applied for player that is outside Beacon radius which
+     *     has BeaconHealEffect
+     */
     @Test
     public void PlayerOutsideRadiusBeaconHealEffectTest() {
         Beacon beacon = new BeaconA();
@@ -210,7 +239,9 @@ class Req4Test {
         assertEquals(90, player.getAttribute(BaseAttributes.HEALTH));
     }
 
-    //Test to see if forcefield change to Snow after 3 turns
+    /**
+     * Test to see if forcefield change to Snow after 3 turns
+     */
     @Test
     public void ForceFieldTest()
     {
@@ -228,7 +259,9 @@ class Req4Test {
 
     }
 
-    //Test to see if forcefield is created for beacon with BeaconBlockEffect
+    /**
+     * Test to see if forcefield is created for beacon with BeaconBlockEffect
+     */
     @Test
     public void BeaconBlockEffectTest() throws Exception {
 

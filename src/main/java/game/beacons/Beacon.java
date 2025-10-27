@@ -19,8 +19,9 @@ public abstract class Beacon extends Ground {
     /**
      * Constructor for Beacon
      */
-    public Beacon(String name) {
+    public Beacon(String name,BeaconEffect startingBeaconEffect) {
         super('&', name);
+        setBeaconEffect(startingBeaconEffect);
     }
 
     /**

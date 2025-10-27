@@ -13,6 +13,6 @@ public class BeaconA extends Beacon {
      * Constructor for BeaconA
      */
     public BeaconA() {
-        super("BeaconA");
+        super("BeaconA",new BeaconHealEffect());
     }
 }

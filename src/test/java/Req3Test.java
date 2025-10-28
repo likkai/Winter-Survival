@@ -1,13 +1,11 @@
-import edu.monash.fit2099.engine.actions.Action;
-import edu.monash.fit2099.engine.actions.MoveActorAction;
 import edu.monash.fit2099.engine.actors.Actor;
+import edu.monash.fit2099.engine.displays.Display;
 import edu.monash.fit2099.engine.positions.*;
 import game.Abilities;
 import game.animals.Bear;
 import game.effects.AnimalTrapEffect;
 import game.effects.BombTrapEffect;
 import game.effects.SpringTrapEffect;
-import game.effects.TrapEffect;
 import game.grounds.Snow;
 import game.players.Player;
 import game.statuses.ImmobilizedStatus;
@@ -79,7 +77,7 @@ class Req3Test {
     }
 
     @Test
-    public void validSpringTrapForPlayer() throws Exception{
+    public void validSpringTrap() throws Exception {
         DefaultGroundCreator groundCreator = new DefaultGroundCreator();
         groundCreator.registerGround('.',Snow::new);
         List<String> map = Arrays.asList(
@@ -89,16 +87,23 @@ class Req3Test {
                 ".....",
                 "....."
         );
-        GameMap testMap = new GameMap("testMap", groundCreator, map);
-        Actor player = new Player("TestPlayer",'p',100);
+        GameMap testMap = new GameMap("TestMap", groundCreator, map);
+        World world = new World(new Display()) {};
+        world.addGameMap(testMap);
+
         Trap springTrap = new Trap('S', "Spring trap", SpringTrapEffect::new) {};
-        testMap.at(2,2).setGround(springTrap);
-        testMap.at(2,2).addActor(player);
+        Location locationOfSpringTrap = testMap.at(3,3);
+        locationOfSpringTrap.setGround(springTrap);
+
+        Actor target = new Player("TestPlayer", 'p', 100);
+        world.addPlayer(target, locationOfSpringTrap);
 
         SpringTrapEffect effect = new SpringTrapEffect();
-        String result = effect.apply(player, testMap.at(2,2));
+        String result = effect.apply(target, locationOfSpringTrap);
 
         assertNotNull(result);
         assertTrue(result.contains("thrown"));
+        Location newPlayerLocation = testMap.locationOf(target);
+        assertFalse(newPlayerLocation.x() == 3 && newPlayerLocation.y() == 3);
     }
 }

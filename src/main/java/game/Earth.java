@@ -9,7 +9,6 @@ import edu.monash.fit2099.engine.positions.Location;
 import edu.monash.fit2099.engine.positions.World;
 import game.animals.Crocodile;
 import game.beacons.BeaconA;
-import game.beacons.ForceField;
 import game.dragons.Alatreon;
 import game.dragons.Velkhana;
 import game.fruits.Apple;
@@ -37,7 +36,6 @@ public class Earth extends World {
 
     public void constructWorld() throws Exception {
         DefaultGroundCreator forestGroundCreator = new DefaultGroundCreator();
-        forestGroundCreator.registerGround('F', ForceField::new);
         forestGroundCreator.registerGround('&', BeaconA::new);
         forestGroundCreator.registerGround('.', Snow::new);
         forestGroundCreator.registerGround('T', WildAppleTree::new);
@@ -51,7 +49,6 @@ public class Earth extends World {
         forestGroundCreator.registerGround('b', () -> new YewBerrySapling(3,0,50,new YewBerryTree('Y', "Yew Berry Tree")));
 
         DefaultGroundCreator plainsGroundCreator = new DefaultGroundCreator();
-        plainsGroundCreator.registerGround('F', ForceField::new);
         plainsGroundCreator.registerGround('&', BeaconA::new);
         plainsGroundCreator.registerGround('.', Snow::new);
         plainsGroundCreator.registerGround('T', WildAppleTree::new);
@@ -140,7 +137,8 @@ public class Earth extends World {
 
         Player player = new Player("Explorer", 'ඞ', 100);
         //1,1
-        this.addPlayer(player, gameMap.at(8, 7));
+        //8,7
+        this.addPlayer(player, gameMap.at(8,7));
         player.addItemToInventory(new YewBerry());
         player.addItemToInventory(new Apple());
         Actor deer = new Deer("Deer",'d',50);

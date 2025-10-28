@@ -10,6 +10,9 @@ import edu.monash.fit2099.engine.positions.World;
 import game.animals.Crocodile;
 import game.dragons.Alatreon;
 import game.dragons.Velkhana;
+import game.effects.AnimalTrapEffect;
+import game.effects.BombTrapEffect;
+import game.effects.SpringTrapEffect;
 import game.grounds.*;
 import game.teleportitems.TeleDoor;
 import game.teleportitems.TeleportCube;
@@ -18,6 +21,7 @@ import game.animals.Bear;
 import game.animals.Deer;
 import game.animals.Wolf;
 import game.players.Player;
+import game.traps.Trap;
 import game.weapons.Axe;
 import game.weapons.Bow;
 import game.weapons.Torch;
@@ -134,7 +138,11 @@ public class Earth extends World {
         this.addPlayer(player, gameMap.at(1, 1));
 
         Actor deer = new Deer("Deer",'d',50);
-        gameMap.at(6, 8).addActor(deer);
+        gameMap.at(1, 7).addActor(deer);
+        Actor deer3 = new Deer("Deer3",'d',50);
+        gameMap.at(2, 8).addActor(deer3);
+        Actor deer4 = new Deer("Deer4",'d',50);
+        gameMap.at(2, 6).addActor(deer4);
         Actor bear = new Bear("Bear",'B',200);
         gameMap.at(5, 8).addActor(bear);
         Actor wolf = new Wolf("Wolf",'e',100);
@@ -142,12 +150,19 @@ public class Earth extends World {
         Actor bear2 = new Bear("Kuma",'B',200);
         gameMap.at(10, 2).addActor(bear2);
         Actor deer2 = new Deer("Deery",'d',50);
-        gameMap.at(1, 3).addActor(deer2);
+        gameMap.at(3, 7).addActor(deer2);
         gameMap.at(3,3).addActor(new Alatreon("Alatreon",'E',100));
         plains.at(3,3).addActor(new Velkhana("Velkhana",'V',150));
         List<Location> oneLocation = new ArrayList<>();
         oneLocation.add(plains.at(0, 0));
         player.addItemToInventory(new TeleportCube("Teleport Cube",oneLocation));
+
+        Trap bombTrap = new Trap('z', "Bomb trap", BombTrapEffect::new) {};
+        gameMap.at(5,4).setGround(bombTrap);
+        Trap animalTrap = new Trap('s', "Animal trap", AnimalTrapEffect::new) {};
+        gameMap.at(2,7).setGround(animalTrap);
+        Trap springTrap = new Trap('S', "Spring trap", SpringTrapEffect::new) {};
+        gameMap.at(6,8).setGround(springTrap);
 
         List<Location> locations1 = new ArrayList<>();
         locations1.add(plains.at(0, 0));

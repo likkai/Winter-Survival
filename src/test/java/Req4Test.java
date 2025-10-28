@@ -245,7 +245,7 @@ class Req4Test {
     @Test
     public void ForceFieldTest()
     {
-        Ground forceField = new ForceField();
+        Ground forceField = new ForceField(false);
         GameMap map = mock(GameMap.class);
         Location location = new Location(map,1,1);
         location.setGround(forceField);

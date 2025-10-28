@@ -2,9 +2,6 @@ package game.beacons;
 
 import edu.monash.fit2099.engine.positions.Location;
 
-import java.util.ArrayList;
-import java.util.List;
-
 /**
  * <h1>BeaconBlockEffect</h1>
  * BeaconBlockEffect class to represent a Beacon with blocking effect
@@ -37,7 +34,6 @@ public class BeaconBlockEffect extends BeaconEffect {
     public String apply(Location location) {
 
         //Referenced from getNearbyLocation method in Location class
-        List<Location> outermostRadius = new ArrayList<>();
         int currentX = location.x();
         int currentY = location.y();
 
@@ -48,18 +44,18 @@ public class BeaconBlockEffect extends BeaconEffect {
         //Find the outermost radius' locations to set it into forcefield
         for (int x = minX; x <= maxX; x++) {
             for (int y = minY; y <= maxY; y++) {
-                if (x == minX || x == maxX || y == minY || y == maxY) {
+                if (x == minX || y == minY || y == maxY || x == maxX) {
                     Location loc = location.map().at(x, y);
                     if (loc != null) {
-                        outermostRadius.add(loc);
+                        //isLeftTop is to fix the tick method bug in engine code
+                        boolean isLeftTop;
+                        isLeftTop = (y <= currentY && !(y == currentY && x == maxX));
+                        loc.setGround(new ForceField(isLeftTop));
                     }
                 }
             }
         }
-        //Set the forcefield
-        for (Location outermostLocation : outermostRadius) {
-            outermostLocation.setGround(new ForceField());
-        }
+
 
         return "Force field has been created";
     }

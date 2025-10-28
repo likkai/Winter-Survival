@@ -15,18 +15,45 @@ import game.grounds.Snow;
  */
 public class ForceField extends Ground {
     /**
-     * Constant to represent the maximum duration of the forcefield
+     * Constant to represent the maximum duration of the forcefield to the right or to the
+     * bottom of the forcefield (This is because of the tick method bug in engine)
      */
-    private static final int MAX_DURATION = 3;
+    private static final int MAX_DURATION_RIGHT_BOTTOM = 3;
+
+    /**
+     * Constant to represent the maximum duration of the forcefield to the left or to the
+     * top of forcefield (This is because of the tick method bug in engine)
+     */
+    private static final int MAX_DURATION_LEFT_TOP = 2;
     /**
      * The current duration of the forcefield
      */
-    private int duration;
+    private int duration = 0;
+
+    private boolean isLeftTop;
     /**
      * Constructor.
      */
-    public ForceField() {
+    public ForceField(boolean isLeftTop) {
         super('F', "Force field");
+        setLeftTop(isLeftTop);
+
+    }
+
+    /**
+     * Method to get isLeftTop
+     * @return isLeftTop
+     */
+    public boolean getIsLeftTop() {
+        return isLeftTop;
+    }
+
+    /**
+     * Method to set isLeftTop
+     * @param isLeftTop the new isLeftTop
+     */
+    public void setLeftTop(boolean isLeftTop) {
+        this.isLeftTop = isLeftTop;
     }
 
     /**
@@ -56,11 +83,19 @@ public class ForceField extends Ground {
     }
 
     /**
-     * Method to get the max duration
-     * @return the max duration of the forcefield
+     * Method to get MAX_DURATION_LEFT_TOP
+     * @return MAX_DURATION_LEFT_TOP
      */
-    public static int getMaxDuration() {
-        return MAX_DURATION;
+    public static int getMaxDurationLeftTop() {
+        return MAX_DURATION_LEFT_TOP;
+    }
+
+    /**
+     * Method to get MAX_DURATION_RIGHT_BOTTOM
+     * @return MAX_DURATION_RIGHT_BOTTOM
+     */
+    public static int getMaxDurationRightBottom() {
+        return MAX_DURATION_RIGHT_BOTTOM;
     }
 
     /**
@@ -71,9 +106,17 @@ public class ForceField extends Ground {
     @Override
     public void tick(Location location) {
         setDuration(getDuration() + 1);
-        if (getDuration() >= getMaxDuration()) {
-            location.setGround(new Snow());
+        if (getIsLeftTop()) {
+            if (getDuration() >= getMaxDurationLeftTop()) {
+                location.setGround(new Snow());
+            }
         }
+        else{
+            if (getDuration() >= getMaxDurationRightBottom()) {
+                location.setGround(new Snow());
+            }
+        }
+
 
     }
 }

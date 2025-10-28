@@ -1,18 +1,21 @@
 import edu.monash.fit2099.engine.actions.Action;
+import edu.monash.fit2099.engine.actions.MoveActorAction;
 import edu.monash.fit2099.engine.actors.Actor;
-import edu.monash.fit2099.engine.positions.Exit;
-import edu.monash.fit2099.engine.positions.GameMap;
-import edu.monash.fit2099.engine.positions.Location;
+import edu.monash.fit2099.engine.positions.*;
 import game.Abilities;
+import game.animals.Bear;
 import game.effects.AnimalTrapEffect;
 import game.effects.BombTrapEffect;
 import game.effects.SpringTrapEffect;
 import game.effects.TrapEffect;
+import game.grounds.Snow;
+import game.players.Player;
 import game.statuses.ImmobilizedStatus;
 import game.traps.Trap;
 import game.traps.TrapAbilities;
 import org.junit.jupiter.api.Test;
 
+import java.util.Arrays;
 import java.util.List;
 
 import static org.junit.jupiter.api.Assertions.*;
@@ -42,69 +45,60 @@ class Req3Test {
         verify(target).hurt(40);
         verify(victim).hurt(40);
         assertNotNull(result);
+        assertTrue(result.contains("bomb"));
     }
 
     @Test
     public void validAnimalTrapForNonPlayer(){
-        Actor animal = mock(Actor.class);
+        Actor animal = new Bear("TestBear", 'B', 200);
         Location locationOfAnimalTrap = mock(Location.class);
-
-        when(animal.getItemInventoryAs(any())).thenReturn(List.of());
-        when(animal.getItemInventory()).thenReturn(List.of());
-
-        when(animal.hasAbility(Abilities.IS_PLAYER)).thenReturn(false);
 
         AnimalTrapEffect effect = new AnimalTrapEffect();
         String result = effect.apply(animal, locationOfAnimalTrap);
 
-        verify(animal).enableAbility(TrapAbilities.IMMOBILIZED);
-        verify(animal).addStatus(any(ImmobilizedStatus.class));
+        assertFalse(animal.hasAbility(Abilities.IS_PLAYER));
+        assertTrue(animal.hasAbility(TrapAbilities.IMMOBILIZED));
+        assertTrue(animal.hasStatus(ImmobilizedStatus.class));
         assertNotNull(result);
+        assertTrue(result.contains("successfully"));
     }
 
     @Test
     public void validAnimalTrapForPlayer(){
-        Actor player = mock(Actor.class);
+        Actor player = new Player("TestPlayer",'p',100);
         Location locationOfAnimalTrap = mock(Location.class);
-
-        when(player.getItemInventoryAs(any())).thenReturn(List.of());
-        when(player.getItemInventory()).thenReturn(List.of());
-
-        when(player.hasAbility(Abilities.IS_PLAYER)).thenReturn(true);
 
         AnimalTrapEffect effect = new AnimalTrapEffect();
         String result = effect.apply(player, locationOfAnimalTrap);
 
-        verify(player,never()).enableAbility(TrapAbilities.IMMOBILIZED);
-        verify(player,never()).addStatus(any(ImmobilizedStatus.class));
+        assertTrue(player.hasAbility(Abilities.IS_PLAYER));
+        assertFalse(player.hasAbility(TrapAbilities.IMMOBILIZED));
+        assertFalse(player.hasStatus(ImmobilizedStatus.class));
         assertNotNull(result);
+        assertTrue(result.contains("doesn't"));
     }
 
     @Test
-    public void validSpringTrap(){
-        GameMap map = mock(GameMap.class);
-        Location locationOfBomb = mock(Location.class);
-        Location locationBesideBomb = mock(Location.class);
-        Actor target = mock(Actor.class);
-        Actor victim = mock(Actor.class);
+    public void validSpringTrapForPlayer() throws Exception{
+        DefaultGroundCreator groundCreator = new DefaultGroundCreator();
+        groundCreator.registerGround('.',Snow::new);
+        List<String> map = Arrays.asList(
+                ".....",
+                ".....",
+                ".....",
+                ".....",
+                "....."
+        );
+        GameMap testMap = new GameMap("testMap", groundCreator, map);
+        Actor player = new Player("TestPlayer",'p',100);
+        Trap springTrap = new Trap('S', "Spring trap", SpringTrapEffect::new) {};
+        testMap.at(2,2).setGround(springTrap);
+        testMap.at(2,2).addActor(player);
 
-        when(locationOfBomb.map()).thenReturn(map);
-        when(locationOfBomb.getNearbyLocations(2)).thenReturn(List.of(locationBesideBomb));
+        SpringTrapEffect effect = new SpringTrapEffect();
+        String result = effect.apply(player, testMap.at(2,2));
 
-        when(locationOfBomb.containsAnActor()).thenReturn(true);
-        when(locationOfBomb.getActor()).thenReturn(target);
-
-        when(locationBesideBomb.containsAnActor()).thenReturn(true);
-        when(locationBesideBomb.getActor()).thenReturn(victim);
-
-        BombTrapEffect effect = new BombTrapEffect();
-
-        String result = effect.apply(target, locationOfBomb);
-
-        verify(target).hurt(40);
-        verify(victim).hurt(40);
         assertNotNull(result);
+        assertTrue(result.contains("thrown"));
     }
-
-
 }

@@ -11,8 +11,8 @@ public class AnimalTrapEffect implements TrapEffect{
         if (!target.hasAbility(Abilities.IS_PLAYER)){
             target.enableAbility(TrapAbilities.IMMOBILIZED);
             target.addStatus(new ImmobilizedStatus());
-            return "It successfully immobilized the target.";
+            return target + " has triggered the animal trap. It successfully immobilized the target.";
         }
-        return "It doesn't immobilized the target as it is not an animal.";
+        return target + " has triggered the animal trap but it doesn't immobilized the target as it is not an animal.";
     }
 }

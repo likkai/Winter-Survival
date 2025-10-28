@@ -16,7 +16,7 @@ public class ImmobilizedStatus implements Status {
     /**
      * The duration that will happen for immobilize
      */
-    private static final int IMMOBILIZE_DURATION = 5;
+    private static final int IMMOBILIZE_DURATION = 3;
 
     /**
      * The remaining duration that the immobilize lasts for

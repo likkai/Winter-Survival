@@ -1,6 +1,7 @@
 package game.traps;
 
 import edu.monash.fit2099.engine.actors.Actor;
+import edu.monash.fit2099.engine.displays.Display;
 import edu.monash.fit2099.engine.positions.Ground;
 import edu.monash.fit2099.engine.positions.Location;
 import game.capabilities.Trappable;
@@ -28,11 +29,18 @@ public abstract class Trap extends Ground implements Trappable {
 
     @Override
     public String trapped(Actor actor, Location location) {
+        Display display = new Display();
         if (!active){
             return null;
         }
         TrapEffect effect = getTrapEffect().get();
-        String result = effect.apply(actor, location);
+        String result = null;
+        if (effect != null) {
+            result = effect.apply(actor, location);
+        }
+        if (result != null){
+            display.println(result);
+        }
         active = false;
         removeTrap(location);
         return result;

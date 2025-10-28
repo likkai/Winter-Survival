@@ -24,6 +24,6 @@ public class BombTrapEffect implements TrapEffect{
                 count++;
             }
         }
-        return target + " successfully triggered the bomb trap. " + count + " actor is also affected";
+        return target + " has triggered the bomb trap. " + count + " actor is also affected";
     }
 }

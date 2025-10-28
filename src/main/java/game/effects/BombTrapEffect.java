@@ -3,6 +3,7 @@ package game.effects;
 import edu.monash.fit2099.engine.actors.Actor;
 import edu.monash.fit2099.engine.positions.Location;
 
+import java.util.ArrayList;
 import java.util.List;
 
 public class BombTrapEffect implements TrapEffect{
@@ -13,9 +14,10 @@ public class BombTrapEffect implements TrapEffect{
 
     public String apply(Actor target, Location location){
         List<Location> nearbyLocations = location.getNearbyLocations(BOMB_RADIUS);
-        nearbyLocations.add(location);
+        List<Location> bombTargets = new ArrayList<>(nearbyLocations);
+        bombTargets.add(location);
         int count = 0;
-        for (Location nearby : nearbyLocations){
+        for (Location nearby : bombTargets){
             if(nearby.containsAnActor()){
                 Actor bombTarget = nearby.getActor();
                 bombTarget.hurt(BOMB_DAMAGE);

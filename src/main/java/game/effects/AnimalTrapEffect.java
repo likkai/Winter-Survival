@@ -4,10 +4,12 @@ import edu.monash.fit2099.engine.actors.Actor;
 import edu.monash.fit2099.engine.positions.Location;
 import game.Abilities;
 import game.statuses.ImmobilizedStatus;
+import game.traps.TrapAbilities;
 
 public class AnimalTrapEffect implements TrapEffect{
     public String apply(Actor target, Location location){
         if (!target.hasAbility(Abilities.IS_PLAYER)){
+            target.enableAbility(TrapAbilities.IMMOBILIZED);
             target.addStatus(new ImmobilizedStatus());
             return "It successfully immobilized the target.";
         }

@@ -45,7 +45,6 @@ public class ImmobilizedStatus implements Status {
     public void tickStatus(GameEntity gameEntity, Location location) {
         if (location.containsAnActor()) {
             Actor actor = location.getActor();
-            actor.enableAbility(TrapAbilities.IMMOBILIZED);
             duration--;
             if(duration <= 0){
                 actor.disableAbility(TrapAbilities.IMMOBILIZED);

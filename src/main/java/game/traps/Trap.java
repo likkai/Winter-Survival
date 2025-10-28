@@ -1,11 +1,11 @@
 package game.traps;
 
-import edu.monash.fit2099.demo.forest.Dirt;
 import edu.monash.fit2099.engine.actors.Actor;
 import edu.monash.fit2099.engine.positions.Ground;
 import edu.monash.fit2099.engine.positions.Location;
 import game.capabilities.Trappable;
 import game.effects.TrapEffect;
+import game.grounds.Snow;
 
 import java.util.function.Supplier;
 
@@ -39,7 +39,7 @@ public abstract class Trap extends Ground implements Trappable {
     }
 
     public void removeTrap(Location location){
-        location.setGround(new Dirt());
+        location.setGround(new Snow());
     }
 
     @Override

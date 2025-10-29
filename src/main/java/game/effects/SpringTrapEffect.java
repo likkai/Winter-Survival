@@ -24,7 +24,7 @@ public class SpringTrapEffect implements TrapEffect{
         Exit randomExit = exits.get(random.nextInt(exits.size()));
         Location destination = randomExit.getDestination();
 
-        if(!destination.canActorEnter(target) || destination.containsAnActor()){
+        if(!destination.canActorEnter(target) || destination.containsAnActor() || destination.getGround().blocksThrownObjects()){
             return target + " triggered the spring trap but there is no way to go.";
         }
 

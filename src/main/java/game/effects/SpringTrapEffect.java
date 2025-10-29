@@ -9,12 +9,29 @@ import edu.monash.fit2099.engine.positions.Location;
 import java.util.List;
 import java.util.Random;
 
+/**
+ * SpringTrapEffect class to represent a SpringTrapEffect that implements TrapEffect.
+ * @author Ben Chong Wei Heng
+ * @version 1.0.0
+ * */
 public class SpringTrapEffect implements TrapEffect{
 
+    /**
+     * The distance that the spring trap can bounce
+     */
     private static final int SPRING_DISTANCE = 3;
 
     private final Random random = new Random();
 
+    /**
+     * This method checks if there are any available positions it can bounce to.
+     * If there are, it will choose the random available positions and bounce to it.
+     * The bouncing distance is 3
+     *
+     * @param target the actor that triggered the trap
+     * @param location the location of the trap
+     * @return A string that shows what happens after it triggered the trap
+     */
     public String apply(Actor target, Location location){
         GameMap map = location.map();
         List<Exit> exits = location.getExits();

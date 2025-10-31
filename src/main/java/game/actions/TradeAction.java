@@ -4,6 +4,7 @@ import edu.monash.fit2099.engine.actions.Action;
 import edu.monash.fit2099.engine.actors.Actor;
 import edu.monash.fit2099.engine.positions.GameMap;
 import game.capabilities.Tradeable;
+import game.npc.Trader;
 
 /**
  * Action class for trading to be used by player and traders
@@ -13,25 +14,19 @@ import game.capabilities.Tradeable;
 
 public class TradeAction extends Action {
 
-    private Tradeable tradeable;
+    private final Trader trader;
+    private final Tradeable offered;
 
-    public TradeAction(Tradeable tradeable) {
-        setTradeable(tradeable);
-    }
-
-    public void setTradeable(Tradeable tradeable) {
-        this.tradeable = tradeable;
-    }
-
-    public Tradeable getTradeable() {
-        return tradeable;
+    public TradeAction(Trader trader, Tradeable offered) {
+        this.trader = trader;
+        this.offered = offered;
     }
 
     public String execute(Actor actor, GameMap map) {
-        return "TradeAction.execute";
+        return trader.performTrade(actor, offered, map);
     }
 
     public String menuDescription(Actor actor) {
-        return "";
+        return actor + " trades " + offered.getClass().getSimpleName() + " with " + trader.getClass().getName();
     }
 }

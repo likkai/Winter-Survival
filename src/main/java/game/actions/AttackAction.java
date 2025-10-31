@@ -4,6 +4,7 @@ import edu.monash.fit2099.engine.actions.Action;
 import edu.monash.fit2099.engine.actors.Actor;
 import edu.monash.fit2099.engine.positions.GameMap;
 import edu.monash.fit2099.engine.weapons.Weapon;
+import game.items.Meat;
 
 /**
  * <h1>AttackAction</h1>
@@ -110,6 +111,7 @@ public class AttackAction extends Action {
         }
         String result = getWeapon().attack(actor, getTarget(), map);
         if (!getTarget().isConscious()) {
+            actor.addItemToInventory(new Meat("meat",'m',true));
             result += "\n" + getTarget().unconscious(actor, map);
         }
 

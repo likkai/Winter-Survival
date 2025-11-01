@@ -4,6 +4,7 @@ import com.google.genai.Client;
 import com.google.genai.types.GenerateContentResponse;
 import edu.monash.fit2099.engine.actions.Action;
 import edu.monash.fit2099.engine.actions.ActionList;
+import edu.monash.fit2099.engine.actions.DoNothingAction;
 import edu.monash.fit2099.engine.actors.Actor;
 import edu.monash.fit2099.engine.displays.Display;
 import edu.monash.fit2099.engine.items.Item;
@@ -11,6 +12,7 @@ import edu.monash.fit2099.engine.positions.Exit;
 import edu.monash.fit2099.engine.positions.GameMap;
 import edu.monash.fit2099.engine.positions.Location;
 import game.Abilities;
+import game.actions.DialogueAction;
 import game.fruits.YewBerry;
 
 public class FruitTrader extends Trader {
@@ -32,6 +34,7 @@ public class FruitTrader extends Trader {
             return this.name + ": You do not have meat to trade for.";
         }
 
+        player.removeItemFromInventory(item);
         for (int i = 0; i < fruitPerMeat; i++) {
             player.addItemToInventory(new YewBerry());
         }
@@ -42,24 +45,39 @@ public class FruitTrader extends Trader {
     @Override
     public Action playTurn (ActionList actions, Action LastAction, GameMap gameMap, Display display) {
 
-        Client client = new Client();
-        GenerateContentResponse r1 = client.models.generateContent(
-                "gemini-2.5-flash",
-                "You are representing a npc fruit trader, that wants to barter for meat using fruits from the player. Give me a sentence a couple of words long, trying to get their interest",
-                null
-        );
+        Actor adjacentPlayer = null;
+        String dialogue = "Coating berries for meat, deal?";
 
         Location here = gameMap.locationOf(this);
         for (Exit exits : here.getExits()) {
             Location here2 = exits.getDestination();
             if (here2.containsAnActor()) {
-                Actor player = here.getActor();
+                Actor player = here2.getActor();
                 if (player.hasAbility(Abilities.IS_PLAYER)) {
-                    //random voice lines
-                    return null;
+                    adjacentPlayer = player;
                 }
             }
         }
-        return null;
+
+        if (adjacentPlayer == null) {
+            return new DoNothingAction();
+        }
+
+        try {
+            Client client = new Client();
+            GenerateContentResponse r1 = client.models.generateContent(
+                    "gemini-2.5-flash",
+                    "You are representing a npc fruit trader, that wants to barter for meat using fruits from the player. Give me a sentence a couple of words long, trying to get their interest",
+                    null
+            );
+
+            if (r1 != null) {
+                dialogue = r1.text();
+            }
+        } catch (Exception e) {
+            dialogue = this.name + ": Coating Berries for meat? Come Trade!!";
+        }
+
+        return new DialogueAction(dialogue);
     }
 }

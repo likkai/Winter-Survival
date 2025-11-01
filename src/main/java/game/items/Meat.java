@@ -11,7 +11,6 @@ import game.Abilities;
 import game.CommonAttributes;
 import game.actions.EatAction;
 import game.actions.TradeAction;
-import game.fruits.YewBerry;
 import game.npc.TradeTag;
 import game.npc.TradeType;
 import game.npc.Trader;
@@ -59,10 +58,9 @@ public class Meat extends Item implements game.capabilities.Edible {
             for (Exit exit: here.getExits()) {
                 Location destination = exit.getDestination();
                 if (destination.containsAnActor()) {
-                    Actor trader = destination.getActor();
+                    Trader trader = destination.getActorAs(Trader.class);
                     if (trader.hasAbility(TradeTag.TRADER)) {
-                        //CHECK AGAIN
-                        actionList.add(new TradeAction((Trader)trader, this));
+                        actionList.add(new TradeAction(trader, this));
                     }
                 }
             }

@@ -14,6 +14,8 @@ import edu.monash.fit2099.engine.positions.Location;
 import game.Abilities;
 import game.actions.DialogueAction;
 import game.fruits.YewBerry;
+import game.items.Edible;
+import game.items.Meat;
 
 public class FruitTrader extends Trader {
 
@@ -34,12 +36,16 @@ public class FruitTrader extends Trader {
             return this.name + ": You do not have meat to trade for.";
         }
 
-        player.removeItemFromInventory(item);
-        for (int i = 0; i < fruitPerMeat; i++) {
-            player.addItemToInventory(new YewBerry());
+        if (item.hasAbility(Edible.RAW) && !item.hasAbility(Edible.COOKED)){
+            player.removeItemFromInventory(item);
+            for (int i = 0; i < fruitPerMeat; i++) {
+                player.addItemToInventory(new YewBerry());
+            }
+            return this.name + ": Pleasure doing business, you've received " + fruitPerMeat + " Yew berries";
+        } else {
+            return this + ": I only want to trade for raw meat.";
         }
 
-        return this.name + ": Pleasure doing business, you've received " + fruitPerMeat + " Yew berries";
     }
 
     @Override

@@ -4,6 +4,7 @@ import edu.monash.fit2099.engine.actions.Action;
 import edu.monash.fit2099.engine.actions.ActionList;
 import edu.monash.fit2099.engine.actors.Actor;
 import edu.monash.fit2099.engine.displays.Display;
+import edu.monash.fit2099.engine.items.Item;
 import edu.monash.fit2099.engine.positions.GameMap;
 import game.capabilities.Tradeable;
 
@@ -17,9 +18,10 @@ public abstract class Trader extends Actor {
 
     public Trader(String name, char DisplayChar, int hp) {
         super(name, DisplayChar, hp);
+        this.enableAbility(TradeTag.TRADER);
     }
 
-    public abstract String performTrade(Actor actor, Tradeable offered, GameMap gameMap);
+    public abstract String performTrade(Actor actor, Item offered, GameMap gameMap);
 
     public Action playTurn (ActionList actions, Action LastAction, GameMap gameMap, Display display) {
         return null;

@@ -4,12 +4,17 @@ import edu.monash.fit2099.engine.actions.ActionList;
 import edu.monash.fit2099.engine.actors.Actor;
 import edu.monash.fit2099.engine.actors.attributes.ActorAttributeOperation;
 import edu.monash.fit2099.engine.items.Item;
+import edu.monash.fit2099.engine.positions.Exit;
 import edu.monash.fit2099.engine.positions.GameMap;
+import edu.monash.fit2099.engine.positions.Location;
 import game.Abilities;
 import game.CommonAttributes;
 import game.actions.EatAction;
-import game.capabilities.Tradeable;
-import game.players.PlayerAttributes;
+import game.actions.TradeAction;
+import game.fruits.YewBerry;
+import game.npc.TradeTag;
+import game.npc.TradeType;
+import game.npc.Trader;
 
 /**
  * Meat Class to represent class for meat item which can be traded with traders
@@ -19,12 +24,13 @@ import game.players.PlayerAttributes;
 
 public class Meat extends Item implements game.capabilities.Edible {
 
-    private static int HEALTH_INCREASED = 40;
-    private static int WARMTH_INCREASE = 10;
+    private static final int HEALTH_INCREASED = 40;
+    private static final int WARMTH_INCREASE = 10;
 
     public Meat(String name, char DisplayChar, boolean Portable) {
         super(name, DisplayChar, Portable);
         this.enableAbility(Edible.RAW);
+        this.enableAbility(TradeType.MEAT);
     }
 
     public String ateBy(Actor actor) {
@@ -46,6 +52,20 @@ public class Meat extends Item implements game.capabilities.Edible {
         ActionList actionList = new ActionList();
         if(this.hasAbility(Edible.COOKED)) {
             actionList.add(new EatAction(this));
+        }
+
+        if (owner != null) {
+            Location here = map.locationOf(owner);
+            for (Exit exit: here.getExits()) {
+                Location destination = exit.getDestination();
+                if (destination.containsAnActor()) {
+                    Actor trader = destination.getActor();
+                    if (trader.hasAbility(TradeTag.TRADER)) {
+                        //CHECK AGAIN
+                        actionList.add(new TradeAction((Trader)trader, this));
+                    }
+                }
+            }
         }
         return actionList;
     }

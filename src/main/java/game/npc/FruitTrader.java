@@ -1,5 +1,7 @@
 package game.npc;
 
+import com.google.genai.Client;
+import com.google.genai.types.GenerateContentResponse;
 import edu.monash.fit2099.engine.actions.Action;
 import edu.monash.fit2099.engine.actions.ActionList;
 import edu.monash.fit2099.engine.actors.Actor;
@@ -9,9 +11,7 @@ import edu.monash.fit2099.engine.positions.Exit;
 import edu.monash.fit2099.engine.positions.GameMap;
 import edu.monash.fit2099.engine.positions.Location;
 import game.Abilities;
-import game.capabilities.Tradeable;
 import game.fruits.YewBerry;
-import game.items.Meat;
 
 public class FruitTrader extends Trader {
 
@@ -20,6 +20,7 @@ public class FruitTrader extends Trader {
     public FruitTrader() {
         super("Knox Barker", 'K', 1000);
     }
+
 
     @Override
     public String performTrade(Actor player, Item item, GameMap gameMap) {
@@ -40,6 +41,14 @@ public class FruitTrader extends Trader {
 
     @Override
     public Action playTurn (ActionList actions, Action LastAction, GameMap gameMap, Display display) {
+
+        Client client = new Client();
+        GenerateContentResponse r1 = client.models.generateContent(
+                "gemini-2.5-flash",
+                "You are representing a npc fruit trader, that wants to barter for meat using fruits from the player. Give me a sentence a couple of words long, trying to get their interest",
+                null
+        );
+
         Location here = gameMap.locationOf(this);
         for (Exit exits : here.getExits()) {
             Location here2 = exits.getDestination();

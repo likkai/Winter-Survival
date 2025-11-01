@@ -17,7 +17,7 @@ import game.fruits.YewBerry;
 
 public class FruitTrader extends Trader {
 
-    private static final int fruitPerMeat = 5;
+    private static final int fruitPerMeat = 3;
 
     public FruitTrader() {
         super("Knox Barker", 'K', 1000);
@@ -67,7 +67,10 @@ public class FruitTrader extends Trader {
             Client client = new Client();
             GenerateContentResponse r1 = client.models.generateContent(
                     "gemini-2.5-flash",
-                    "You are representing a npc fruit trader, that wants to barter for meat using fruits from the player. Give me a sentence a couple of words long, trying to get their interest",
+                    "You are representing a npc Fruit trader, that wants to barter for meat using Fruits that can be " +
+                            "used for coating weapons from the player. Give me a sentence about 10-15 words long, trying " +
+                            "to get the interest of adventurers in the area. For example 'Hi adventurer, would you like " +
+                            "to trade a piece of meat that you have for a couple of yew berries?'",
                     null
             );
 

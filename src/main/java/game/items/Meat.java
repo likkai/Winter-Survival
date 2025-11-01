@@ -26,10 +26,15 @@ public class Meat extends Item implements game.capabilities.Edible {
     private static final int HEALTH_INCREASED = 40;
     private static final int WARMTH_INCREASE = 10;
 
-    public Meat(String name, char DisplayChar, boolean Portable) {
+
+    public Meat(String name, char DisplayChar, boolean Portable, Edible edible) {
         super(name, DisplayChar, Portable);
-        this.enableAbility(Edible.RAW);
         this.enableAbility(TradeType.MEAT);
+        if (edible == game.items.Edible.RAW) {
+            this.enableAbility(game.items.Edible.RAW);
+        } else if (edible == game.items.Edible.COOKED) {
+            this.enableAbility(game.items.Edible.COOKED);
+        }
     }
 
     public String ateBy(Actor actor) {
@@ -59,7 +64,7 @@ public class Meat extends Item implements game.capabilities.Edible {
                 Location destination = exit.getDestination();
                 if (destination.containsAnActor()) {
                     Trader trader = destination.getActorAs(Trader.class);
-                    if (trader.hasAbility(TradeTag.TRADER)) {
+                    if (trader != null && trader.hasAbility(TradeTag.TRADER)) {
                         actionList.add(new TradeAction(trader, this));
                     }
                 }

@@ -12,6 +12,7 @@ import game.dragons.Alatreon;
 import game.dragons.Velkhana;
 import game.grounds.*;
 import game.npc.FruitTrader;
+import game.npc.MeatTrader;
 import game.teleportitems.TeleDoor;
 import game.teleportitems.TeleportCube;
 import game.teleportitems.TeleportationCircle;
@@ -170,6 +171,6 @@ public class Earth extends World {
         gameMap.at(0, 2).addItem(new Bow());
         gameMap.at(1, 2).addItem(new Torch());
 
-        gameMap.at(1,0).addActor(new FruitTrader());
+        gameMap.at(1,0).addActor(new MeatTrader());
     }
 }

@@ -11,6 +11,9 @@ import game.animals.Crocodile;
 import game.beacons.BeaconA;
 import game.dragons.Alatreon;
 import game.dragons.Velkhana;
+import game.effects.AnimalTrapEffect;
+import game.effects.BombTrapEffect;
+import game.effects.SpringTrapEffect;
 import game.fruits.Apple;
 import game.fruits.YewBerry;
 import game.grounds.*;
@@ -21,6 +24,7 @@ import game.animals.Bear;
 import game.animals.Deer;
 import game.animals.Wolf;
 import game.players.Player;
+import game.traps.Trap;
 import game.weapons.Axe;
 import game.weapons.Bow;
 import game.weapons.Torch;
@@ -156,6 +160,13 @@ public class Earth extends World {
         List<Location> oneLocation = new ArrayList<>();
         oneLocation.add(plains.at(0, 0));
         player.addItemToInventory(new TeleportCube("Teleport Cube",oneLocation));
+
+        Trap bombTrap = new Trap('z', "Bomb trap", BombTrapEffect::new) {};
+        gameMap.at(5,4).setGround(bombTrap);
+        Trap animalTrap = new Trap('s', "Animal trap", AnimalTrapEffect::new) {};
+        gameMap.at(2,7).setGround(animalTrap);
+        Trap springTrap = new Trap('S', "Spring trap", SpringTrapEffect::new) {};
+        gameMap.at(6,8).setGround(springTrap);
 
         List<Location> locations1 = new ArrayList<>();
         locations1.add(plains.at(0, 0));

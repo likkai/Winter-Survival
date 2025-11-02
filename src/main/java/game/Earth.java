@@ -17,6 +17,7 @@ import game.effects.SpringTrapEffect;
 import game.fruits.Apple;
 import game.fruits.YewBerry;
 import game.grounds.*;
+import game.npc.WeaponTrader;
 import game.teleportitems.TeleDoor;
 import game.teleportitems.TeleportCube;
 import game.teleportitems.TeleportationCircle;
@@ -187,5 +188,7 @@ public class Earth extends World {
         gameMap.at(2, 1).addItem(new Axe());
         gameMap.at(0, 2).addItem(new Bow());
         gameMap.at(1, 2).addItem(new Torch());
+
+        gameMap.at(1,0).addActor(new WeaponTrader());
     }
 }

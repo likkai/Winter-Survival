@@ -15,6 +15,8 @@ import game.CommonAttributes;
 import game.actions.DieAction;
 import game.items.BedRoll;
 import game.items.Bottle;
+import game.items.Edible;
+import game.items.Meat;
 import game.statuses.ActorStatus;
 import game.weapons.BareFist;
 
@@ -51,6 +53,7 @@ public class Player extends Actor {
         Item bottle = new Bottle("Good Bottle", 'o', true);
         this.addItemToInventory(bedroll);
         this.addItemToInventory(bottle);
+        this.addItemToInventory(new Meat("Meat", '[', true, Edible.RAW));
         this.enableAbility(Abilities.CAN_ATTACK);
         this.enableAbility(Abilities.IS_PLAYER);
     }

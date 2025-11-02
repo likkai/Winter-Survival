@@ -22,12 +22,30 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.Random;
 
+/**
+ * WeaponTrader class extending off abstract trader class to represent Weapon Trader NPC
+ *
+ * @author Ethan Yeng Ke Zhong
+ * @version 1.0.0
+ */
+
 public class WeaponTrader extends Trader{
 
+    /**
+     * Constructor for Weapon Trader NPC
+     */
     public WeaponTrader() {
         super("Godfrey Knight", 'G', 1000);
     }
 
+    /**
+     * Method to simulate action of performing trade, to be called by TradeAction class for each individual NPC
+     *
+     * @param actor Player interacting with the NPC
+     * @param offered Item offered by player to trade with
+     * @param gameMap Map containing the Player and NPC
+     * @return
+     */
     @Override
     public String performTrade(Actor actor, Item offered, GameMap gameMap) {
 
@@ -53,6 +71,16 @@ public class WeaponTrader extends Trader{
         }
     }
 
+    /**
+     * Implements Gemini API to create voicelines and dialogue to interest the player during the game
+     *
+     * @param actions collection of possible Actions for this Actor
+     * @param LastAction The Action this Actor took last turn. Can do
+     * interesting things in conjunction with Action.getNextAction()
+     * @param gameMap the map containing the Actor
+     * @param display the I/O object to which messages may be written
+     * @return
+     */
     @Override
     public Action playTurn(ActionList actions, Action LastAction, GameMap gameMap, Display display){
 

@@ -15,17 +15,37 @@ import game.Abilities;
 import game.actions.DialogueAction;
 import game.fruits.YewBerry;
 import game.items.Edible;
-import game.items.Meat;
+
+/**
+ * FruitTrader class extending off abstract trader class to represent Fruit Trader NPC
+ *
+ * @author Ethan Yeng Ke Zhong
+ * @version 1.0.0
+ */
 
 public class FruitTrader extends Trader {
 
+    /**
+     * Set integer of number of fruit to be given to player, when trading with a piece of meat
+     */
     private static final int fruitPerMeat = 3;
 
+    /**
+     * Constructor for fruit trader NPC
+     */
     public FruitTrader() {
         super("Knox Barker", 'K', 1000);
     }
 
 
+    /**
+     * Method to simulate action of performing trade, to be called by TradeAction class for each individual NPC
+     *
+     * @param player Player interacting with the NPC
+     * @param item Item offered by player to trade with
+     * @param gameMap Map containing the Player and NPC
+     * @return
+     */
     @Override
     public String performTrade(Actor player, Item item, GameMap gameMap) {
         if(!item.hasAbility(TradeType.MEAT)) {
@@ -48,6 +68,16 @@ public class FruitTrader extends Trader {
 
     }
 
+    /**
+     * Implements Gemini API to create voicelines and dialogue to interest the player during the game
+     *
+     * @param actions collection of possible Actions for this Actor
+     * @param LastAction The Action this Actor took last turn. Can do
+     * interesting things in conjunction with Action.getNextAction()
+     * @param gameMap the map containing the Actor
+     * @param display the I/O object to which messages may be written
+     * @return
+     */
     @Override
     public Action playTurn (ActionList actions, Action LastAction, GameMap gameMap, Display display) {
 

@@ -17,16 +17,31 @@ import game.npc.Trader;
 
 /**
  * Meat Class to represent class for meat item which can be traded with traders
- * @author Ethan
+ *
+ * @author Ethan Yeng Ke Zhong
  * @version 1.0.0
  */
 
 public class Meat extends Item implements game.capabilities.Edible {
 
+    /**
+     * An integer set to determine amount of HP increased when consuming cooked meat/steak
+     */
     private static final int HEALTH_INCREASED = 40;
+
+    /**
+     * An integer set to determine amount of warmth increased when consuming cooked meat/steak
+     */
     private static final int WARMTH_INCREASE = 10;
 
-
+    /**
+     * Constructor for Meat object alongside the state of it (Raw/Cooked)
+     *
+     * @param name Name of object to be seen by player
+     * @param DisplayChar Display character to be shown when placed on map
+     * @param Portable Boolean to determine if can be placed on map
+     * @param edible State of Meat, being raw or cooked
+     */
     public Meat(String name, char DisplayChar, boolean Portable, Edible edible) {
         super(name, DisplayChar, Portable);
         this.enableAbility(TradeType.MEAT);
@@ -37,6 +52,12 @@ public class Meat extends Item implements game.capabilities.Edible {
         }
     }
 
+    /**
+     * Method to simulate consuming food, increasing stats and HP
+     *
+     * @param actor the actor that owns the edible
+     * @return
+     */
     public String ateBy(Actor actor) {
         actor.heal(HEALTH_INCREASED);
         String outcome = actor + " ate this " + this + " and regained health";
@@ -51,6 +72,13 @@ public class Meat extends Item implements game.capabilities.Edible {
         return outcome;
     }
 
+    /**
+     * Method to return list of actions that is allowed when owner is in possesion of this item
+     *
+     * @param owner the actor that owns the item
+     * @param map the map where the actor is performing the action on
+     * @return
+     */
     @Override
     public ActionList allowableActions(Actor owner, GameMap map) {
         ActionList actionList = new ActionList();

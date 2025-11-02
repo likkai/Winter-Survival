@@ -14,18 +14,44 @@ import game.npc.Trader;
 
 public class TradeAction extends Action {
 
+    /**
+     * Intended target to trade with when calling action
+     */
     private final Trader trader;
+
+    /**
+     * Intended object to trade using (What player wants to trade using)
+     */
     private final Item offered;
 
+    /**
+     * Constructor for TradeAction
+     *
+     * @param trader npc intended to trade with by player
+     * @param offered offered item to trade with by player
+     */
     public TradeAction(Trader trader, Item offered) {
         this.trader = trader;
         this.offered = offered;
     }
 
+    /**
+     * Method to start trading action between player and npc trader, calling trade method in trader class
+     *
+     * @param actor The actor performing the action.
+     * @param map The map the actor is on.
+     * @return
+     */
     public String execute(Actor actor, GameMap map) {
         return trader.performTrade(actor, offered, map);
     }
 
+    /**
+     * A string to be printed back in the menu
+     *
+     * @param actor The actor performing the action.
+     * @return
+     */
     public String menuDescription(Actor actor) {
         return actor + " trades " + offered.getClass().getSimpleName() + " with " + trader.getClass().getName();
     }

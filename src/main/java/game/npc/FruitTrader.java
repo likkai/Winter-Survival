@@ -44,7 +44,7 @@ public class FruitTrader extends Trader {
      * @param player Player interacting with the NPC
      * @param item Item offered by player to trade with
      * @param gameMap Map containing the Player and NPC
-     * @return
+     * @return return response line from NPC
      */
     @Override
     public String performTrade(Actor player, Item item, GameMap gameMap) {
@@ -76,7 +76,7 @@ public class FruitTrader extends Trader {
      * interesting things in conjunction with Action.getNextAction()
      * @param gameMap the map containing the Actor
      * @param display the I/O object to which messages may be written
-     * @return
+     * @return return action taken by NPC
      */
     @Override
     public Action playTurn (ActionList actions, Action LastAction, GameMap gameMap, Display display) {

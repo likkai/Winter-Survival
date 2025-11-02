@@ -56,7 +56,7 @@ public class Meat extends Item implements game.capabilities.Edible {
      * Method to simulate consuming food, increasing stats and HP
      *
      * @param actor the actor that owns the edible
-     * @return
+     * @return return String of effect of food
      */
     public String ateBy(Actor actor) {
         actor.heal(HEALTH_INCREASED);
@@ -77,7 +77,7 @@ public class Meat extends Item implements game.capabilities.Edible {
      *
      * @param owner the actor that owns the item
      * @param map the map where the actor is performing the action on
-     * @return
+     * @return list of actions given to the player
      */
     @Override
     public ActionList allowableActions(Actor owner, GameMap map) {

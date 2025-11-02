@@ -33,7 +33,7 @@ public abstract class Trader extends Actor {
      * @param actor Player interacting with the NPC
      * @param offered Item offered by player to trade with
      * @param gameMap Map containing the Player and NPC
-     * @return
+     * @return return response line from NPC
      */
     public abstract String performTrade(Actor actor, Item offered, GameMap gameMap);
 
@@ -45,7 +45,7 @@ public abstract class Trader extends Actor {
      * interesting things in conjunction with Action.getNextAction()
      * @param gameMap the map containing the Actor
      * @param display the I/O object to which messages may be written
-     * @return
+     * @return return action taken by NPC
      */
     public Action playTurn (ActionList actions, Action LastAction, GameMap gameMap, Display display) {
         return null;

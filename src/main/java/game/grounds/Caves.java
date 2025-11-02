@@ -1,6 +1,7 @@
 package game.grounds;
 
 import edu.monash.fit2099.engine.positions.Location;
+import game.RandomElement;
 import game.animals.Animal;
 
 import java.util.List;
@@ -39,7 +40,11 @@ public class Caves extends Spawners {
         // Spawn an animal every 5 rounds
         if (rounds % 5 == 0) {
             try {
-                Supplier<Animal> supplier = spawnPool.get(random.nextInt(spawnPool.size()));
+                Supplier<Animal> supplier = RandomElement.choice(spawnPool);
+                if (supplier == null) {
+                    return;
+                }
+
                 Animal animal = supplier.get();
                 animal.onSpawn(location);
                 location.addActor(animal);

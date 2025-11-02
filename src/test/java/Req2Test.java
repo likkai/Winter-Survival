@@ -1,9 +1,12 @@
-import edu.monash.fit2099.engine.GameEngineException;
+import edu.monash.fit2099.engine.actors.Actor;
 import edu.monash.fit2099.engine.positions.Exit;
 import edu.monash.fit2099.engine.positions.Location;
 import game.animals.Animal;
+import game.animals.Bear;
+import game.animals.Crocodile;
 import game.animals.Deer;
 import game.fruits.Apple;
+import game.fruits.YewBerry;
 import game.grounds.Spawners;
 import game.grounds.Swamps;
 import game.statuses.PoisonStatus;
@@ -48,6 +51,14 @@ class Req2Test {
 
         swamp.tick(spawnerLocation);
         verify(animal).addStatus(argThat(status -> status instanceof PoisonStatus));
+
+        // addActor should be called when animal is added to the map
+        // No error should be thrown under normal condition
+        try {
+            verify(spawnerLocation).addActor(any());
+        } catch (Exception e) {
+            fail("addActor throws exception: " + e.getMessage());
+        }
     }
 
     /**
@@ -77,8 +88,8 @@ class Req2Test {
         // addActor should never be called since there is no actor nearby
         // No error should be thrown under normal condition
         try {
-            verify(exitLocation, never()).addActor(any());
-        } catch (GameEngineException e) {
+            verify(spawnerLocation, never()).addActor(any());
+        } catch (Exception e) {
             fail("addActor throws exception: " + e.getMessage());
         }
     }
@@ -158,7 +169,184 @@ class Req2Test {
         // Returning no exits to test no exit case
         when(spawnerLocation.getExits()).thenReturn(List.of());
 
-        // Verify that no apple is added when there are no exits
+        // Verify that no apple is added and no errors when there are no exits
         deer.onSpawn(spawnerLocation);
+    }
+
+    /**
+     * Test what would happen to the surrounding when a bear is spawned in a spawner.
+     * This test focuses on checking whether fruits will spawn when the chance exceeds the threshold.
+     */
+    @Test
+    public void testBearSpawnEffectWithFruit() {
+        // Create mocks for required classes
+        Location spawnerLocation = mock(Location.class);
+        Exit exit1 = mock(Exit.class);
+        Exit exit2 = mock(Exit.class);
+        Exit exit3 = mock(Exit.class);
+        Location exitLocation1 = mock(Location.class);
+        Location exitLocation2 = mock(Location.class);
+        Location exitLocation3 = mock(Location.class);
+        Random random = mock(Random.class, withSettings().withoutAnnotations());
+
+        when(spawnerLocation.getExits()).thenReturn(List.of(exit1, exit2, exit3));
+        when(exit1.getDestination()).thenReturn(exitLocation1);
+        when(exit2.getDestination()).thenReturn(exitLocation2);
+        when(exit3.getDestination()).thenReturn(exitLocation3);
+
+        // Return a low value to simulate high chance of spawning yewberries
+        when(random.nextInt(100)).thenReturn(0);
+
+        // Create a real Bear for calling its onSpawn method
+        Bear bear = new Bear("Testing Bear", 'B', 200);
+        bear.setRandom(random);
+
+        // Verify that addItem is called appropriately based on random chance
+        bear.onSpawn(spawnerLocation);
+        verify(exitLocation1).addItem(argThat(item -> item instanceof YewBerry));
+        verify(exitLocation2).addItem(argThat(item -> item instanceof YewBerry));
+        verify(exitLocation3).addItem(argThat(item -> item instanceof YewBerry));
+    }
+
+    /**
+     * Test what would happen to the surrounding when a bear is spawned in a spawner.
+     * This test focuses on checking nothing will spawn when the chance is lower than the threshold.
+     */
+    @Test
+    public void testBearSpawnEffectNoFruit() {
+        // Create mocks for required classes
+        Location spawnerLocation = mock(Location.class);
+        Exit exit1 = mock(Exit.class);
+        Exit exit2 = mock(Exit.class);
+        Exit exit3 = mock(Exit.class);
+        Location exitLocation1 = mock(Location.class);
+        Location exitLocation2 = mock(Location.class);
+        Location exitLocation3 = mock(Location.class);
+        Random random = mock(Random.class, withSettings().withoutAnnotations());
+
+        when(spawnerLocation.getExits()).thenReturn(List.of(exit1, exit2, exit3));
+        when(exit1.getDestination()).thenReturn(exitLocation1);
+        when(exit2.getDestination()).thenReturn(exitLocation2);
+        when(exit3.getDestination()).thenReturn(exitLocation3);
+
+        // Return a high value to simulate low chance of spawning yewberries
+        when(random.nextInt(100)).thenReturn(100);
+
+        // Create a real Bear for calling its onSpawn method
+        Bear bear = new Bear("Testing Bear", 'B', 200);
+        bear.setRandom(random);
+        bear.onSpawn(spawnerLocation);
+
+        // Verify that addItem is called appropriately based on random chance
+        verify(exitLocation1, never()).addItem(argThat(item -> item instanceof YewBerry));
+        verify(exitLocation2, never()).addItem(argThat(item -> item instanceof YewBerry));
+        verify(exitLocation3, never()).addItem(argThat(item -> item instanceof YewBerry));
+    }
+
+    /**
+     * Test what would happen to the surrounding when a bear is spawned in a spawner.
+     * This test focuses on when there is no exit.
+     */
+    @Test
+    public void testBearSpawnEffectNoExit() {
+        // Create mocks for required classes
+        Location spawnerLocation = mock(Location.class);
+        Random random = mock(Random.class, withSettings().withoutAnnotations());
+
+        when(spawnerLocation.getExits()).thenReturn(List.of());
+
+        // Return a low value to simulate high chance of spawning yewberries
+        when(random.nextInt(100)).thenReturn(0);
+
+        // Create a real Bear for calling its onSpawn method
+        Bear bear = new Bear("Testing Bear", 'B', 200);
+        bear.setRandom(random);
+
+        // Verify that no yewberries are added and no errors when there are no exits
+        bear.onSpawn(spawnerLocation);
+    }
+
+    /**
+     * Test what would happen to the surrounding when a crocodile is spawned in a spawner.
+     * This test focuses on when there is no actor nearby.
+     */
+    @Test
+    public void testCrocodileSpawnEffectNoActor() {
+        // Create mocks for required classes
+        Location spawnerLocation = mock(Location.class);
+        Exit exit = mock(Exit.class);
+        Location exitLocation = mock(Location.class);
+        Actor actor = mock(Actor.class);
+
+        when(spawnerLocation.getExits()).thenReturn(List.of(exit));
+        when(exit.getDestination()).thenReturn(exitLocation);
+        when(exitLocation.getActor()).thenReturn(null);
+
+        // Create a real Crocodile for calling its onSpawn method
+        Crocodile crocodile = new Crocodile("Testing Crocodile", '<', 300);
+        crocodile.onSpawn(spawnerLocation);
+
+        // Verify that no poison status is added since there is no actor nearby
+        verify(actor, never()).addStatus(any());
+    }
+
+    /**
+     * Test what would happen to the surrounding when a crocodile is spawned in a spawner.
+     * This test focuses on when there is an actor nearby.
+     */
+    @Test
+    public void testCrocodileSpawnEffectOneActor() {
+        // Create mocks for required classes
+        Location spawnerLocation = mock(Location.class);
+        Exit exit = mock(Exit.class);
+        Location exitLocation = mock(Location.class);
+        Actor actor = mock(Actor.class);
+
+        when(spawnerLocation.getExits()).thenReturn(List.of(exit));
+        when(exit.getDestination()).thenReturn(exitLocation);
+        when(exitLocation.getActor()).thenReturn(actor);
+
+        // Create a real Crocodile for calling its onSpawn method
+        Crocodile crocodile = new Crocodile("Testing Crocodile", '<', 300);
+        crocodile.onSpawn(spawnerLocation);
+
+        // Verify that poison status is added to the nearby actor
+        verify(actor).addStatus(argThat(status -> status instanceof PoisonStatus));
+    }
+
+    /**
+     * Test what would happen to the surrounding when a crocodile is spawned in a spawner.
+     * This test focuses on when there are many actors nearby.
+     */
+    @Test
+    public void testCrocodileSpawnEffectManyActors() {
+        // Create mocks for required classes
+        Location spawnerLocation = mock(Location.class);
+        Exit exit1 = mock(Exit.class);
+        Exit exit2 = mock(Exit.class);
+        Exit exit3 = mock(Exit.class);
+        Location exitLocation1 = mock(Location.class);
+        Location exitLocation2 = mock(Location.class);
+        Location exitLocation3 = mock(Location.class);
+        Actor actor1 = mock(Actor.class);
+        Actor actor2 = mock(Actor.class);
+        Actor actor3 = mock(Actor.class);
+
+        when(spawnerLocation.getExits()).thenReturn(List.of(exit1, exit2, exit3));
+        when(exit1.getDestination()).thenReturn(exitLocation1);
+        when(exit2.getDestination()).thenReturn(exitLocation2);
+        when(exit3.getDestination()).thenReturn(exitLocation3);
+        when(exitLocation1.getActor()).thenReturn(actor1);
+        when(exitLocation2.getActor()).thenReturn(actor2);
+        when(exitLocation3.getActor()).thenReturn(actor3);
+
+        // Create a real Crocodile for calling its onSpawn method
+        Crocodile crocodile = new Crocodile("Testing Crocodile", '<', 300);
+        crocodile.onSpawn(spawnerLocation);
+
+        // Verify that poison status is added to all nearby actors
+        verify(actor1).addStatus(argThat(status -> status instanceof PoisonStatus));
+        verify(actor2).addStatus(argThat(status -> status instanceof PoisonStatus));
+        verify(actor3).addStatus(argThat(status -> status instanceof PoisonStatus));
     }
 }

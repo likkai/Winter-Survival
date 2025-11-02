@@ -35,7 +35,7 @@ public abstract class Animal extends Actor implements SpawnEffect {
      * The behaviours that animals can have
      */
     private final Map<Integer, Behaviour> behaviours = new TreeMap<>();
-    protected static final Random random = new Random();
+    protected static Random random = new Random();
 
     /**
      * The constructor of the Actor class.
@@ -134,5 +134,13 @@ public abstract class Animal extends Actor implements SpawnEffect {
                 + this.getAttribute(CommonAttributes.WARMTH_LEVEL) + "/"
                 + this.getMaximumAttribute(CommonAttributes.WARMTH_LEVEL)
                 + ")";
+    }
+
+    /**
+     * Sets the random object used in Animal.
+     * @param random the random object to set
+     */
+    public void setRandom(Random random) {
+        Animal.random = random;
     }
 }

@@ -1,5 +1,7 @@
 package game.beacons;
 
+import game.effects.BeaconHealEffect;
+
 /**
  * <h1>BeaconA</h1>
  * Concrete BeaconA class to represent a real Beacon called BeaconA

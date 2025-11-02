@@ -1,4 +1,4 @@
-package game.beacons;
+package game.effects;
 
 import edu.monash.fit2099.engine.positions.Location;
 
@@ -45,5 +45,5 @@ public abstract class BeaconEffect {
      * @param location The location of the beacon
      * @return A String showing that the effect has been applied
      */
-    abstract String apply(Location location);
+    public abstract String apply(Location location);
 }

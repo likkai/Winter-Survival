@@ -8,6 +8,9 @@ import edu.monash.fit2099.engine.positions.GameMap;
 import edu.monash.fit2099.engine.positions.Location;
 import game.actions.EatAction;
 import game.beacons.*;
+import game.capabilities.Beaconable;
+import game.effects.BeaconDamageBuffEffect;
+import game.effects.BeaconEffect;
 
 /**
  * <h1>Hazelnut</h1>

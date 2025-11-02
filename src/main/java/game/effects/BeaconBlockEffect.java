@@ -1,6 +1,7 @@
-package game.beacons;
+package game.effects;
 
 import edu.monash.fit2099.engine.positions.Location;
+import game.grounds.ForceField;
 
 /**
  * <h1>BeaconBlockEffect</h1>

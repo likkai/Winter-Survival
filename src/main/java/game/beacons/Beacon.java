@@ -5,6 +5,9 @@ import edu.monash.fit2099.engine.actors.Actor;
 import edu.monash.fit2099.engine.displays.Display;
 import edu.monash.fit2099.engine.positions.Ground;
 import edu.monash.fit2099.engine.positions.Location;
+import game.actions.BeaconAction;
+import game.capabilities.Beaconable;
+import game.effects.BeaconEffect;
 
 import java.util.List;
 
@@ -19,7 +22,7 @@ public abstract class Beacon extends Ground {
     /**
      * Constructor for Beacon
      */
-    public Beacon(String name,BeaconEffect startingBeaconEffect) {
+    public Beacon(String name, BeaconEffect startingBeaconEffect) {
         super('&', name);
         setBeaconEffect(startingBeaconEffect);
     }

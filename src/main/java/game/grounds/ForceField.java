@@ -1,10 +1,9 @@
-package game.beacons;
+package game.grounds;
 
 import edu.monash.fit2099.engine.actors.Actor;
 import edu.monash.fit2099.engine.positions.Ground;
 import edu.monash.fit2099.engine.positions.Location;
 import game.Abilities;
-import game.grounds.Snow;
 
 /**
  * <h1>ForceField</h1>

@@ -8,9 +8,9 @@ import edu.monash.fit2099.engine.positions.Location;
 import game.Abilities;
 import game.actions.EatAction;
 import game.beacons.Beacon;
-import game.beacons.BeaconEffect;
-import game.beacons.BeaconHealEffect;
-import game.beacons.Beaconable;
+import game.effects.BeaconEffect;
+import game.effects.BeaconHealEffect;
+import game.capabilities.Beaconable;
 import game.players.PlayerAttributes;
 
 /**

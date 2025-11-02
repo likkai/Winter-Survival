@@ -1,4 +1,4 @@
-package game.beacons;
+package game.effects;
 
 import edu.monash.fit2099.engine.actors.Actor;
 import edu.monash.fit2099.engine.positions.Location;
@@ -8,29 +8,41 @@ import java.util.ArrayList;
 import java.util.List;
 
 /**
- * <h1>BeaconDamageBuffEffect</h1>
- * BeaconDamageBuffEffect class to represent a Beacon with damage buff effect
+ * <h1>BeaconHealEffect</h1>
+ * BeaconHealEffect class to represent a Beacon with healing effect
  *
  * @author Lim Kian Bong
  * @version 1.0.0
  */
-public class BeaconDamageBuffEffect extends BeaconEffect {
+public class BeaconHealEffect extends BeaconEffect {
 
     /**
-     * Constant to represent the radius of this effect
+     * Constant to represent the radius of the effect
      */
-    private static final int RADIUS = 3;
+    private static final int RADIUS = 5;
+    /**
+     * Constant to represent the amount of healing done per tick of effect
+     */
+    private static final int HEAL = 5;
 
     /**
      * Constructor for this class
      */
-    public BeaconDamageBuffEffect() {
+    public BeaconHealEffect() {
         super(RADIUS);
     }
+
     /**
-     * Method to apply the damage buff effect
-     * This will make player that is in the radius to have damage buff status
-     * which increase player's damage
+     * Method to get the amount of healing done per tick of effect
+     * @return the amount of healing done per tick of effect
+     */
+    public static int getHEAL() {
+        return HEAL;
+    }
+
+    /**
+     * Method to apply the heal effect
+     * Player in the radius will be healed
      * @param location The location of the beacon
      * @return A String showing that the effect has been applied
      */
@@ -45,20 +57,20 @@ public class BeaconDamageBuffEffect extends BeaconEffect {
                 Actor actor = nearbyLocation.getActor();
                 if (actor.hasAbility(Abilities.IS_PLAYER))
                 {
-                    actor.addStatus(new DamageBuffStatus());
-                    return "Player has been given damage buff from beacon";
+                    actor.heal(getHEAL());
+                    return "Player is healed by the beacon";
                 }
             }
         }
-        return "No player in the beacon's radius to apply damage buff";
+        return "No player in the beacon's radius to be healed";
     }
 
     /**
-     * Method to describe the beacon damage buff effect
-     * @return the description of the effect
+     * Method to describe the effect
+     * @return The description of the effect
      */
     @Override
     public String toString() {
-        return "BeaconDamageBuffEffect";
+        return "BeaconHealEffect";
     }
 }

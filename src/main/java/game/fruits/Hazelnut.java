@@ -5,7 +5,12 @@ import edu.monash.fit2099.engine.actors.Actor;
 import edu.monash.fit2099.engine.actors.attributes.ActorAttributeOperation;
 import edu.monash.fit2099.engine.actors.attributes.BaseAttributes;
 import edu.monash.fit2099.engine.positions.GameMap;
+import edu.monash.fit2099.engine.positions.Location;
 import game.actions.EatAction;
+import game.beacons.*;
+import game.capabilities.Beaconable;
+import game.effects.BeaconDamageBuffEffect;
+import game.effects.BeaconEffect;
 
 /**
  * <h1>Hazelnut</h1>
@@ -13,12 +18,17 @@ import game.actions.EatAction;
  * @author Lim Kian Bong
  * @version 1.0.0
  * */
-public class Hazelnut extends Fruit{
+public class Hazelnut extends Fruit implements Beaconable {
 
     /**
      * Constant to show how much max health will be increased when eating this hazelnut
      */
     private static final int MAX_HEALTH_INCREASED = 1;
+
+    /**
+     * The Beacon Effect that all hazelnut has, which is BeaconDamageBuffEffect
+     */
+    private static final BeaconEffect BEACON_EFFECT = new BeaconDamageBuffEffect();
 
     /**
      * Constructor for this class
@@ -50,5 +60,30 @@ public class Hazelnut extends Fruit{
         ActionList actionsList = new ActionList();
         actionsList.add(new EatAction(this));
         return actionsList;
+    }
+
+    /**
+     * Method to get beacon effect
+     * @return the beacon effect
+     */
+    public static BeaconEffect getBeaconEffect() {
+        return BEACON_EFFECT;
+    }
+
+    /**
+     * Method to show that this hazelnut has been used to apply on the beacon for the hazelnut's
+     * beacon effect
+     * @param actor The actor that owns the beaconable
+     * @param map The map that the actor is on
+     * @return A string showing that the actor has used this beaconable on the beacon
+     *         For the beacon effect
+     */
+    @Override
+    public String beaconBy(Actor actor,GameMap map) {
+        Location location = map.locationOf(actor);
+        Beacon beacon = location.getGroundAs(Beacon.class);
+        beacon.setBeaconEffect(getBeaconEffect());
+        actor.removeItemFromInventory(this);
+        return actor + "has used " + this + "to apply " + getBeaconEffect() + " onto the beacon";
     }
 }

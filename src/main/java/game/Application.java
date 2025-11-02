@@ -1,8 +1,10 @@
 package game;
 
+import com.google.genai.Client;
 import edu.monash.fit2099.engine.displays.Display;
 
 public class Application {
+
     public static void main(String[] args) {
         Display terminalDisplay = new Display();
         Earth earth = new Earth(terminalDisplay);

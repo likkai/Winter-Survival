@@ -8,12 +8,16 @@ import edu.monash.fit2099.engine.positions.GameMap;
 import edu.monash.fit2099.engine.positions.Location;
 import edu.monash.fit2099.engine.positions.World;
 import game.animals.Crocodile;
+import game.beacons.BeaconA;
 import game.dragons.Alatreon;
 import game.dragons.Velkhana;
 import game.effects.AnimalTrapEffect;
 import game.effects.BombTrapEffect;
 import game.effects.SpringTrapEffect;
+import game.fruits.Apple;
+import game.fruits.YewBerry;
 import game.grounds.*;
+import game.npc.WeaponTrader;
 import game.teleportitems.TeleDoor;
 import game.teleportitems.TeleportCube;
 import game.teleportitems.TeleportationCircle;
@@ -37,6 +41,7 @@ public class Earth extends World {
 
     public void constructWorld() throws Exception {
         DefaultGroundCreator forestGroundCreator = new DefaultGroundCreator();
+        forestGroundCreator.registerGround('&', BeaconA::new);
         forestGroundCreator.registerGround('.', Snow::new);
         forestGroundCreator.registerGround('T', WildAppleTree::new);
         forestGroundCreator.registerGround('A', HazelnutTree::new);
@@ -49,6 +54,7 @@ public class Earth extends World {
         forestGroundCreator.registerGround('b', () -> new YewBerrySapling(3,0,50,new YewBerryTree('Y', "Yew Berry Tree")));
 
         DefaultGroundCreator plainsGroundCreator = new DefaultGroundCreator();
+        plainsGroundCreator.registerGround('&', BeaconA::new);
         plainsGroundCreator.registerGround('.', Snow::new);
         plainsGroundCreator.registerGround('T', WildAppleTree::new);
         plainsGroundCreator.registerGround('A', HazelnutTree::new);
@@ -68,8 +74,8 @@ public class Earth extends World {
                 "......Y.......T......A........A.........",
                 "................T.......................",
                 "..................Y...........Y.........",
-                "........................................",
-                "........................................",
+                ".........&..............................",
+                "...&....................................",
                 "........................................"
         );
 
@@ -135,8 +141,11 @@ public class Earth extends World {
         plains.at(4, 7).setGround(plainsSwamps);
 
         Player player = new Player("Explorer", 'ඞ', 100);
-        this.addPlayer(player, gameMap.at(1, 1));
-
+        //1,1
+        //8,7
+        this.addPlayer(player, gameMap.at(8,7));
+        player.addItemToInventory(new YewBerry());
+        player.addItemToInventory(new Apple());
         Actor deer = new Deer("Deer",'d',50);
         gameMap.at(6, 8).addActor(deer);
         Actor bear = new Bear("Bear",'B',200);
@@ -179,5 +188,7 @@ public class Earth extends World {
         gameMap.at(2, 1).addItem(new Axe());
         gameMap.at(0, 2).addItem(new Bow());
         gameMap.at(1, 2).addItem(new Torch());
+
+        gameMap.at(1,0).addActor(new WeaponTrader());
     }
 }

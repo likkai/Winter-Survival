@@ -26,7 +26,16 @@ import static org.mockito.Mockito.mock;
 import static org.mockito.Mockito.verify;
 import static org.mockito.Mockito.when;
 
+/**
+ * A class to represent the unit test for requirement 3
+ * @author Ben Chong Wei Heng
+ * @version 1.0.0
+ */
 class Req3Test {
+
+    /**
+     * A method to test if the bomb trap is working correctly
+     */
     @Test
     public void validBombTrap(){
         // Sets up the target, victim and the location of the trap
@@ -57,6 +66,9 @@ class Req3Test {
         assertTrue(result.contains("bomb"));
     }
 
+    /**
+     * A method to test if the bomb trap is working for invalid options
+     */
     @Test
     public void invalidBombTrap(){
         // Sets up the map and the location of the trap
@@ -74,6 +86,9 @@ class Req3Test {
         assertTrue(result.contains("Invalid"));
     }
 
+    /**
+     * A method to test if the animal trap is working correctly for non-player
+     */
     @Test
     public void validAnimalTrapForNonPlayer(){
         // Sets up the target and the location of the trap
@@ -91,6 +106,9 @@ class Req3Test {
         assertTrue(result.contains("successfully"));
     }
 
+    /**
+     * A method to test if the animal trap is working correctly for player
+     */
     @Test
     public void validAnimalTrapForPlayer(){
         // Sets up the target and the location of the trap
@@ -108,6 +126,9 @@ class Req3Test {
         assertTrue(result.contains("doesn't"));
     }
 
+    /**
+     * A method to test if the correctness of ImmobilizedStatus
+     */
     @Test
     public void validImmobilizedStatus(){
         // Sets up the target and the location of the trap
@@ -135,6 +156,9 @@ class Req3Test {
         assertFalse(status.isStatusActive());
     }
 
+    /**
+     * A method to test if the spring trap is working correctly
+     */
     @Test
     public void validSpringTrap() throws Exception {
         DefaultGroundCreator groundCreator = new DefaultGroundCreator();
@@ -167,6 +191,9 @@ class Req3Test {
         assertFalse(newPlayerLocation.x() == 3 && newPlayerLocation.y() == 3);
     }
 
+    /**
+     * A method to test if the spring trap is working when there are no exits
+     */
     @Test
     public void noExitSpringTrap() {
         Location locationOfSpringTrap = mock(Location.class);
@@ -181,6 +208,10 @@ class Req3Test {
         assertTrue(result.contains("no way to go"));
     }
 
+    /**
+     * A method to test if the spring trap is working when all the location beside the
+     * trap is blocked
+     */
     @Test
     public void blockedSpringTrap() throws Exception {
         DefaultGroundCreator groundCreator = new DefaultGroundCreator();
@@ -225,6 +256,9 @@ class Req3Test {
         assertTrue(newPlayerLocation.x() == 3 && newPlayerLocation.y() == 3);
     }
 
+    /**
+     * A method to test if the trap is removed after triggering it
+     */
     @Test
     public void validTrapRemoval(){
         GameMap map = mock(GameMap.class);

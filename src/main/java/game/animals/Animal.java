@@ -18,6 +18,8 @@ import game.behaviours.WanderBehaviour;
 import game.effects.SpawnEffect;
 import game.statuses.ActorStatus;
 import game.statuses.TamedStatus;
+import game.traps.TrapAbilities;
+
 import java.util.Map;
 import java.util.Random;
 import java.util.TreeMap;
@@ -80,11 +82,23 @@ public abstract class Animal extends Actor implements SpawnEffect {
      */
     @Override
     public Action playTurn(ActionList actions, Action lastAction, GameMap map, Display display) {
+        // Handle multi-turn Actions
+        if (lastAction != null) {
+            Action next = lastAction.getNextAction();
+            if(next != null){
+                return next;
+            }
+        }
+
         // Check if the animal is still alive
         this.attributesCheck();
         if (!this.isConscious()) {
             String description = this.unconscious(map);
             return new DieAction(description);
+        }
+
+        if (this.hasAbility(TrapAbilities.IMMOBILIZED)){
+            return new DoNothingAction();
         }
 
         for (Behaviour behaviour : behaviours.values()) {

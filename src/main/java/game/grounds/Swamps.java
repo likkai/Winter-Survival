@@ -1,6 +1,8 @@
 package game.grounds;
 
+import edu.monash.fit2099.engine.positions.Exit;
 import edu.monash.fit2099.engine.positions.Location;
+import game.RandomElement;
 import game.animals.Animal;
 import game.statuses.PoisonStatus;
 
@@ -50,12 +52,25 @@ public class Swamps extends Spawners {
     public void tick(Location location) {
         super.tick(location);
         int chance = random.nextInt(100);
+        boolean actorNearby = false;
         List<Supplier<Animal>> spawnPool = this.getPool();
 
+        // Check for nearby actors
+        for (Exit exit : location.getExits()) {
+            if (exit.getDestination().containsAnActor()) {
+                actorNearby = true;
+                break;
+            }
+        }
+
         // Spawn rate is 50%
-        if (chance < SPAWN_RATE) {
+        if (actorNearby && chance < SPAWN_RATE) {
             try {
-                Supplier<Animal> supplier = spawnPool.get(random.nextInt(spawnPool.size()));
+                Supplier<Animal> supplier = RandomElement.choice(spawnPool);
+                if (supplier == null) {
+                    return;
+                }
+
                 Animal animal = supplier.get();
 
                 // Animals spawned in Swamps are poisoned

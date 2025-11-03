@@ -2,6 +2,7 @@ package game.grounds;
 
 import edu.monash.fit2099.engine.positions.Location;
 import game.Abilities;
+import game.RandomElement;
 import game.animals.Animal;
 
 import java.util.List;
@@ -42,7 +43,11 @@ public class Meadows extends Spawners {
         if (rounds % 7 == 0 && random.nextInt(100) < 50) {
             try {
                 // Use this ability to mutate meadows spawned animals' behaviour (Eat foods on ground)
-                Supplier<Animal> supplier = spawnPool.get(random.nextInt(spawnPool.size()));
+                Supplier<Animal> supplier = RandomElement.choice(spawnPool);
+                if (supplier == null) {
+                    return;
+                }
+
                 Animal animal = supplier.get();
                 animal.enableAbility(Abilities.SPAWNED_BY_MEADOWS);
 

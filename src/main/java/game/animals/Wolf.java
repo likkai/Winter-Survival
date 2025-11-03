@@ -9,6 +9,7 @@ import edu.monash.fit2099.engine.positions.GameMap;
 import edu.monash.fit2099.engine.positions.Location;
 import game.Abilities;
 import game.CommonAttributes;
+import game.RandomElement;
 import game.actions.TameAction;
 import game.behaviours.AttackBehaviour;
 import game.behaviours.FollowBehaviour;
@@ -108,7 +109,11 @@ public class Wolf extends  Animal implements Tameable {
             }
         }
 
-        Location growLocation = validLocations.get(random.nextInt(validLocations.size()));
+        Location growLocation = RandomElement.choice(validLocations);
+        if (growLocation == null) {
+            return;
+        }
+
         growLocation.setGround(new ResponsiveYewBerryTree('Y', "Responsive Yew Berry Tree"));
     }
 }

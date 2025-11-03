@@ -6,7 +6,6 @@ import game.RandomElement;
 import game.fruits.YewBerry;
 
 import java.util.List;
-import java.util.Random;
 
 /**
  * A class representing a Responsive Yew Berry Tree that behaves like a regular Yew Berry Tree.
@@ -16,8 +15,6 @@ import java.util.Random;
  * @version 1.0.0
  */
 public class ResponsiveYewBerryTree extends YewBerryTree {
-
-    private static final Random random = new Random();
 
     /**
      * Constructor.

@@ -53,6 +53,6 @@ public class TradeAction extends Action {
      * @return returns a description in the menu
      */
     public String menuDescription(Actor actor) {
-        return actor + " trades " + offered.getClass().getSimpleName() + " with " + trader.getClass().getName();
+        return actor + " trades " + offered.getClass().getSimpleName() + " with " + trader;
     }
 }

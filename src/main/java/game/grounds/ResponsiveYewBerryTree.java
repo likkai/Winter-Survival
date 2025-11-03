@@ -2,6 +2,7 @@ package game.grounds;
 
 import edu.monash.fit2099.engine.positions.Exit;
 import edu.monash.fit2099.engine.positions.Location;
+import game.RandomElement;
 import game.fruits.YewBerry;
 
 import java.util.List;
@@ -47,7 +48,11 @@ public class ResponsiveYewBerryTree extends YewBerryTree {
 
         // Drop fruit to a random location if there is an actor nearby
         if (actorNearby) {
-            Exit randomExit = exits.get(random.nextInt(exits.size()));
+            Exit randomExit = RandomElement.choice(exits);
+            if (randomExit == null) {
+                return;
+            }
+
             Location randomLocation = randomExit.getDestination();
             randomLocation.addItem(new YewBerry());
         }

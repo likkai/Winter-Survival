@@ -18,7 +18,7 @@ import java.util.function.Supplier;
  */
 public abstract class Spawners extends Ground {
 
-    protected static final Random random = new Random();
+    protected static Random random = new Random();
 
     /**
      * The pool of animals that can be spawned by this Spawner.
@@ -62,5 +62,13 @@ public abstract class Spawners extends Ground {
      */
     protected List<Supplier<Animal>> getPool() {
         return new ArrayList<>(spawnPool);
+    }
+
+    /**
+     * Sets the random object used in Spawners.
+     * @param random the random object to set
+     */
+    public void setRandom(Random random) {
+        Spawners.random = random;
     }
 }

@@ -9,6 +9,7 @@ import edu.monash.fit2099.engine.positions.GameMap;
 import edu.monash.fit2099.engine.positions.Location;
 import game.Abilities;
 import game.CommonAttributes;
+import game.RandomElement;
 import game.actions.TameAction;
 import game.behaviours.AttackBehaviour;
 import game.behaviours.CollectFruitBehaviour;
@@ -90,7 +91,13 @@ public class Deer extends Animal implements Tameable {
     @Override
     public void onSpawn(Location location) {
         List<Exit> exits = location.getExits();
-        Exit exit = exits.get(random.nextInt(exits.size()));
+        Exit exit = RandomElement.choice(exits);
+
+        // If there are no available exits, nothing happens
+        if (exit == null) {
+            return;
+        }
+
         Location surrounding = exit.getDestination();
 
         // Add an apple to the exit

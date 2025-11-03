@@ -1,12 +1,12 @@
 import edu.monash.fit2099.engine.actors.Actor;
 import edu.monash.fit2099.engine.positions.Exit;
+import edu.monash.fit2099.engine.positions.Ground;
 import edu.monash.fit2099.engine.positions.Location;
-import game.animals.Animal;
-import game.animals.Bear;
-import game.animals.Crocodile;
-import game.animals.Deer;
+import game.Abilities;
+import game.animals.*;
 import game.fruits.Apple;
 import game.fruits.YewBerry;
+import game.grounds.ResponsiveYewBerryTree;
 import game.grounds.Spawners;
 import game.grounds.Swamps;
 import game.statuses.PoisonStatus;
@@ -264,6 +264,102 @@ class Req2Test {
 
         // Verify that no yewberries are added and no errors when there are no exits
         bear.onSpawn(spawnerLocation);
+    }
+
+    /**
+     * Test what would happen to the surrounding when a wolf is spawned in a spawner.
+     * This test focuses on when there are multiple exits and only one exit has the tree spawned.
+     */
+    @Test
+    public void testWolfSpawnEffectNormal() {
+        // Create mocks for required classes
+        Location spawnerLocation = mock(Location.class);
+        Exit exit1 = mock(Exit.class);
+        Exit exit2 = mock(Exit.class);
+        Location exitLocation1 = mock(Location.class);
+        Location exitLocation2 = mock(Location.class);
+        Ground ground1 = mock(Ground.class);
+        Ground ground2 = mock(Ground.class);
+
+        when(spawnerLocation.getExits()).thenReturn(List.of(exit1, exit2));
+        when(exit1.getDestination()).thenReturn(exitLocation1);
+        when(exit2.getDestination()).thenReturn(exitLocation2);
+        when(exitLocation1.canActorEnter(any())).thenReturn(true);
+        when(exitLocation2.canActorEnter(any())).thenReturn(true);
+        when(exitLocation1.getGround()).thenReturn(ground1);
+        when(exitLocation2.getGround()).thenReturn(ground2);
+        when(ground1.hasAbility(Abilities.CANNOT_BE_GROWN_ON)).thenReturn(false);
+        when(ground2.hasAbility(Abilities.CANNOT_BE_GROWN_ON)).thenReturn(false);
+
+        // Create a real Wolf for calling its onSpawn method
+        Wolf wolf = new Wolf("Testing Wolf", 'e', 100);
+        wolf.onSpawn(spawnerLocation);
+
+        // Verify that only one Responsive Yew Berry Tree is added to one of the exits
+        int treeCount = 0;
+        for (Location location : List.of(exitLocation1, exitLocation2)) {
+            try {
+                verify(location).setGround(argThat(ground -> ground instanceof ResponsiveYewBerryTree));
+                treeCount++;
+            } catch (AssertionError ignored) {
+            }
+        }
+        assertEquals(1, treeCount, "Exactly one ResponsiveYewBerryTree should be added to one of the exits.");
+    }
+
+    /**
+     * Test what would happen to the surrounding when a wolf is spawned in a spawner.
+     * This test focuses on when there is no exit.
+     */
+    @Test
+    public void testWolfSpawnEffectNoExit() {
+        // Create mocks for required classes
+        Location spawnerLocation = mock(Location.class);
+
+        when(spawnerLocation.getExits()).thenReturn(List.of());
+
+        // Create a real Wolf for calling its onSpawn method
+        Wolf wolf = new Wolf("Testing Wolf", 'e', 100);
+
+        // Verify that no trees are added and no errors when there are no exits
+        wolf.onSpawn(spawnerLocation);
+    }
+
+    /**
+     * Test what would happen to the surrounding when a wolf is spawned in a spawner.
+     * This test focuses on when there are multiple exits but those exits cannot be grown on.
+     */
+    @Test
+    public void testWolfSpawnEffectInvalidGround() {
+        // Create mocks for required classes
+        Location spawnerLocation = mock(Location.class);
+        Exit exit1 = mock(Exit.class);
+        Exit exit2 = mock(Exit.class);
+        Location exitLocation1 = mock(Location.class);
+        Location exitLocation2 = mock(Location.class);
+        Ground ground1 = mock(Ground.class);
+        Ground ground2 = mock(Ground.class);
+
+        when(spawnerLocation.getExits()).thenReturn(List.of(exit1, exit2));
+        when(exit1.getDestination()).thenReturn(exitLocation1);
+        when(exit2.getDestination()).thenReturn(exitLocation2);
+        when(exitLocation1.getGround()).thenReturn(ground1);
+        when(exitLocation2.getGround()).thenReturn(ground2);
+        when(ground1.hasAbility(Abilities.CANNOT_BE_GROWN_ON)).thenReturn(true);
+        when(ground2.hasAbility(Abilities.CANNOT_BE_GROWN_ON)).thenReturn(true);
+
+        // Remain true because the main focus of this test is to check on the CANNOT_BE_GROWN_ON ability
+        when(exitLocation1.canActorEnter(any())).thenReturn(true);
+        when(exitLocation2.canActorEnter(any())).thenReturn(true);
+
+        // Create a real Wolf for calling its onSpawn method
+        Wolf wolf = new Wolf("Testing Wolf", 'e', 100);
+        wolf.onSpawn(spawnerLocation);
+
+        // Verify that no Responsive Yew Berry Tree is added to any of the exits
+        for (Location location : List.of(exitLocation1, exitLocation2)) {
+            verify(location, never()).setGround(argThat(ground -> ground instanceof ResponsiveYewBerryTree));
+        }
     }
 
     /**

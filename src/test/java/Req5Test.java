@@ -1,31 +1,31 @@
-
-package game.npc;
-
 import edu.monash.fit2099.engine.actions.Action;
 import edu.monash.fit2099.engine.actions.ActionList;
+import edu.monash.fit2099.engine.items.Item;
 import edu.monash.fit2099.engine.positions.Exit;
 import edu.monash.fit2099.engine.positions.GameMap;
 import edu.monash.fit2099.engine.positions.Location;
-import game.actions.TradeAction;
-import game.actions.DialogueAction;
 import game.items.Meat;
 import game.items.Edible;
 import game.fruits.YewBerry;
+import game.npc.FruitTrader;
+import game.npc.MeatTrader;
+import game.npc.TradeType;
 import game.players.Player;
 import org.junit.jupiter.api.Test;
-
 import java.util.List;
 
 import static org.junit.jupiter.api.Assertions.*;
         import static org.mockito.Mockito.*;
 
 /**
- * Tests for trading logic and nearby-player detection for traders.
+ * A class to represent the unit test for requirement 5 - Trader
+ * @author Ethan Yeng Ke Zhong
+ * @version 1.0.0
  */
 public class Req5Test {
 
     /**
-     * Meat constructor should set edible capability correctly and include TradeType.MEAT.
+     * Meat Constructor should have the correct ability when initialised
      */
     @Test
     public void meatFlagsTest() {
@@ -43,7 +43,8 @@ public class Req5Test {
     }
 
     /**
-     * FruitTrader should remove one raw meat and give the player 5 YewBerries.
+     * FruitTrader should remove one raw meat from player inventory and give the player 3 YewBerries
+     * or however many set beforehand.
      */
     @Test
     public void fruitTraderGivesFruitsForMeat() {
@@ -52,13 +53,17 @@ public class Req5Test {
         player.addItemToInventory(raw);
 
         FruitTrader trader = new FruitTrader();
-
-        // call performTrade directly (no map logic required for FruitTrader implementation)
         String result = trader.performTrade(player, raw, mock(GameMap.class));
 
-        // After trade, raw should be removed and 5 YewBerries added (or dropped if inventory full).
-        long berryCount = player.getItemInventory().stream().filter(i -> i instanceof YewBerry).count();
+        // after trade, raw meat should be removed and 3 YewBerries added
+        int berryCount = 0;
+        for (Item item : player.getItemInventory()) {
+            if (item.getClass().getSimpleName().equals("YewBerry")) {
+                berryCount++;
+            }
+        }
 
+        // one more check
         assertEquals(3, berryCount, "Player should receive 3 YewBerries from the FruitTrader");
         assertFalse(player.getItemInventory().contains(raw), "Raw meat should be removed from player's inventory");
         assertNotNull(result);
@@ -67,26 +72,29 @@ public class Req5Test {
     }
 
     /**
-     * MeatTrader should accept raw meat and return cooked meat; it should refuse already-cooked meat.
+     * MeatTrader should only accept raw meat and return cooked meat/steak and should refuse already-cooked meat/steak.
      */
     @Test
     public void meatTraderRawToCookedAndRejectCookedTest() {
         Player player = new Player("Chef", 'C', 100);
         Meat raw = new Meat("Raw Meat", '~', true, Edible.RAW);
         Meat cooked = new Meat("Cooked Meat", '~', true, Edible.COOKED);
-
         MeatTrader mt = new MeatTrader();
 
-        // Offer raw -> should be removed and replaced with cooked
+        // raw meat removed and cooked meat added
         player.addItemToInventory(raw);
         String r1 = mt.performTrade(player, raw, mock(GameMap.class));
         assertFalse(player.getItemInventory().contains(raw), "Raw meat should have been removed after trade");
-        boolean hasCookedNow = player.getItemInventory().stream().anyMatch(i -> i instanceof Meat && i.hasAbility(Edible.COOKED));
+        boolean hasCookedNow = player.getItemInventory().stream().anyMatch(i -> i.hasAbility(Edible.COOKED));
         assertTrue(hasCookedNow, "Player should receive cooked meat from the MeatTrader");
         assertNotNull(r1);
 
-        // Offer cooked -> should be refused and not removed
-        player.getItemInventory().clear();
+        // clear inventory
+        for (Item item : List.copyOf(player.getItemInventory())) {
+            player.removeItemFromInventory(item);
+        }
+
+        // check if trader takes cooked meat
         player.addItemToInventory(cooked);
         String r2 = mt.performTrade(player, cooked, mock(GameMap.class));
         assertTrue(player.getItemInventory().contains(cooked), "Cooked meat should remain in inventory after refusal");
@@ -95,39 +103,50 @@ public class Req5Test {
     }
 
     /**
-     * Meat.allowableActions should add a TradeAction when a Trader is adjacent.
+     * Ensure TradeAction shows up in MenuList when Player is Near Trader
      */
     @Test
     public void meatAllowableActionsAddsTradeActionWhenTraderAdjacent() {
-        // real player & meat
+        // real player & meat & trader for IO issues
         Player player = new Player("Buyer", 'B', 100);
         Meat raw = new Meat("Raw Meat", '~', true, Edible.RAW);
         player.addItemToInventory(raw);
-
-        // real trader instance
         FruitTrader fruitTrader = new FruitTrader();
 
-        // mock map, owner location and trader location and an Exit
+        // mock GameMap but use real Location instances that hold a reference to that map
         GameMap map = mock(GameMap.class);
-        Location ownerLoc = mock(Location.class);
-        Location traderLoc = mock(Location.class);
-        Exit exit = mock(Exit.class);
 
-        when(map.locationOf(player)).thenReturn(ownerLoc);
-        when(ownerLoc.getExits()).thenReturn(List.of(exit));
+        // create real Locations tied to the mocked map to get exits
+        Location ownerLoc = new Location(map, 2, 2);
+        Location traderLoc = new Location(map, 2, 3);
+        Exit exit = mock(Exit.class);
         when(exit.getDestination()).thenReturn(traderLoc);
-        when(traderLoc.containsAnActor()).thenReturn(true);
-        // provide Trader view from location (getActorAs used in your code)
-        when(traderLoc.getActorAs(Trader.class)).thenReturn(fruitTrader);
+
+        // temporary copy for reference
+        Location ownerLocSpy = spy(ownerLoc);
+        doReturn(List.of(exit)).when(ownerLocSpy).getExits();
+        when(map.locationOf(player)).thenReturn(ownerLocSpy);
+
+        // now set up the GameMap so that the trader location appears to contain an actor
+        when(map.isAnActorAt(traderLoc)).thenReturn(true);
+        when(map.getActorAt(traderLoc)).thenReturn(fruitTrader);
 
         ActionList actions = raw.allowableActions(player, map);
 
-        // Should contain at least one TradeAction
+        boolean hasTrade = false;
+        for (Action a : actions) {
+            if (a != null && a.getClass().getSimpleName().equals("TradeAction")) {
+                hasTrade = true;
+                break;
+            }
+        }
+
+        assertTrue(hasTrade, "allowableActions from Meat class must include a TradeAction when a Trader is adjacent");
     }
 
     /**
-     * Trader.playTurn should return a DialogueAction (fallback dialogue) when a player is nearby.
-     * This avoids relying on the GenAI service for the test and ensures a non-null Action is returned.
+     * playTurn method in Trader should return failsafe dialogue without
+     * relying on GeminiAPI just in case it has error
      */
     @Test
     public void traderPlayTurnReturnsDialogueActionWhenPlayerNearby() {
@@ -139,24 +158,23 @@ public class Req5Test {
         Exit exit = mock(Exit.class);
         Location playerLoc = mock(Location.class);
 
-        // Place traderLoc as the location of trader
+        // trader location
         when(map.locationOf(fruitTrader)).thenReturn(traderLoc);
 
-        // Setup exits: traderLoc -> playerLoc
+        // set up exits
         when(traderLoc.getExits()).thenReturn(List.of(exit));
         when(exit.getDestination()).thenReturn(playerLoc);
 
-        // Make playerLoc contain an actor which is the player
+        // player Location
         when(playerLoc.containsAnActor()).thenReturn(true);
         when(playerLoc.getActor()).thenReturn(player);
-        when(player.hasAbility(game.Abilities.IS_PLAYER)).thenReturn(true);
+        player.enableAbility(game.Abilities.IS_PLAYER);
 
         Action action = fruitTrader.playTurn(mock(ActionList.class), null, map, null);
         assertNotNull(action, "playTurn must return a non-null Action when player is nearby");
-        assertTrue(action instanceof DialogueAction, "When player is nearby, trader should return a DialogueAction (or equivalent)");
-        // executing DialogueAction should not throw and should return a string message
+        assertEquals("DialogueAction",  action.getClass().getSimpleName(),  "Trader should return DialogueAction when Actor is near");
         String result = action.execute(player, map);
         assertNotNull(result);
-        assertFalse(result.trim().isEmpty(), "DialogueAction.execute must return a non-empty message");
+        assertFalse(result.trim().isEmpty(), "execute method in DialogueAction must return a non-empty message");
     }
 }

@@ -1,8 +1,14 @@
+import edu.monash.fit2099.engine.actions.Action;
+import edu.monash.fit2099.engine.actions.ActionList;
 import edu.monash.fit2099.engine.actors.Actor;
+import edu.monash.fit2099.engine.actors.attributes.BaseAttributes;
+import edu.monash.fit2099.engine.displays.Display;
 import edu.monash.fit2099.engine.positions.Exit;
+import edu.monash.fit2099.engine.positions.GameMap;
 import edu.monash.fit2099.engine.positions.Ground;
 import edu.monash.fit2099.engine.positions.Location;
 import game.Abilities;
+import game.CommonAttributes;
 import game.animals.*;
 import game.fruits.Apple;
 import game.fruits.YewBerry;
@@ -10,13 +16,13 @@ import game.grounds.ResponsiveYewBerryTree;
 import game.grounds.Spawners;
 import game.grounds.Swamps;
 import game.statuses.PoisonStatus;
+import game.weapons.Jaws;
 import org.junit.jupiter.api.Test;
 
 import java.util.List;
 import java.util.Random;
 
-import static org.junit.jupiter.api.Assertions.assertEquals;
-import static org.junit.jupiter.api.Assertions.fail;
+import static org.junit.jupiter.api.Assertions.*;
 import static org.mockito.Mockito.*;
 
 /**
@@ -444,5 +450,30 @@ class Req2Test {
         verify(actor1).addStatus(argThat(status -> status instanceof PoisonStatus));
         verify(actor2).addStatus(argThat(status -> status instanceof PoisonStatus));
         verify(actor3).addStatus(argThat(status -> status instanceof PoisonStatus));
+    }
+
+    /**
+     * Test the initialisation and dead of a crocodile.
+     */
+    @Test
+    public void testCrocodileInit() {
+        // Create mocks for required classes
+        Action action = mock(Action.class);
+        ActionList actionList = mock(ActionList.class);
+        GameMap gameMap = mock(GameMap.class);
+        Display display = mock(Display.class);
+
+        // Use spy instead of mock here to test real methods
+        Crocodile crocodile = spy(new Crocodile("Testing Crocodile", '<', 300));
+
+        // Test the basic attributes of the crocodile
+        assertEquals(300, crocodile.getAttribute(BaseAttributes.HEALTH));
+        assertEquals(55, crocodile.getAttribute(CommonAttributes.WARMTH_LEVEL));
+        assertInstanceOf(Jaws.class, crocodile.getIntrinsicWeapon());
+
+        // Test what would happen if the crocodile is unconscious
+        crocodile.hurt(Integer.MAX_VALUE);
+        crocodile.playTurn(actionList, action, gameMap, display);
+        verify(crocodile).unconscious(gameMap);
     }
 }

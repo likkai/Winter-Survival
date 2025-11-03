@@ -1,6 +1,5 @@
 package game.grounds;
 
-import game.capabilities.FruitBearable;
 import game.fruits.Apple;
 import game.fruits.Fruit;
 
@@ -9,7 +8,7 @@ import game.fruits.Fruit;
  * @author Lee Zhe Qi
  * @version 1.0.0
  */
-public class WildAppleSapling extends Sapling implements FruitBearable {
+public class WildAppleSapling extends Sapling {
 
 
     /**

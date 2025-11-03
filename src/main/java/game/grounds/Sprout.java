@@ -8,7 +8,7 @@ import game.fruits.Fruit;
 import java.util.*;
 
 /**
- * A class representing Sapling
+ * A class representing Sprout
  * @author Lee Zhe Qi
  * @version 1.0.0
  */

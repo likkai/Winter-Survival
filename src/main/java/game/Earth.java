@@ -17,6 +17,8 @@ import game.effects.SpringTrapEffect;
 import game.fruits.Apple;
 import game.fruits.YewBerry;
 import game.grounds.*;
+import game.npc.FruitTrader;
+import game.npc.MeatTrader;
 import game.npc.WeaponTrader;
 import game.teleportitems.TeleDoor;
 import game.teleportitems.TeleportCube;
@@ -143,7 +145,7 @@ public class Earth extends World {
         Player player = new Player("Explorer", 'ඞ', 100);
         //1,1
         //8,7
-        this.addPlayer(player, gameMap.at(8,7));
+        this.addPlayer(player, gameMap.at(1,1));
         player.addItemToInventory(new YewBerry());
         player.addItemToInventory(new Apple());
         Actor deer = new Deer("Deer",'d',50);
@@ -189,6 +191,8 @@ public class Earth extends World {
         gameMap.at(0, 2).addItem(new Bow());
         gameMap.at(1, 2).addItem(new Torch());
 
-        gameMap.at(1,0).addActor(new WeaponTrader());
+        gameMap.at(7,0).addActor(new WeaponTrader());
+        gameMap.at(8,0).addActor(new FruitTrader());
+        gameMap.at(9,0).addActor(new MeatTrader());
     }
 }
